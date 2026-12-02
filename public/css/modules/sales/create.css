@@ -47,7 +47,7 @@ body.dark-mode .cart-empty-cell {
 /* ---- Área táctil de botones de acción (a11y, WCAG 2.5.5) ---- */
 /* Los botones sueltos del wizard ("Nuevo/Buscar cliente/producto", el
    colapsar de la card de datos) no van en btn-group ni en .card-tools, así
-   que la regla global de ui-components.css no los cubre. Solo en touch. */
+   que la regla global de a11y-contrast.css no los cubre. Solo en touch. */
 @media (pointer: coarse) {
 
     #formVenta .tab-pane .btn-sm {

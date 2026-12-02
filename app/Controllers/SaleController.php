@@ -63,7 +63,11 @@ class SaleController extends Controller
                 'metodos_activos' => (new PaymentMethod())->active(),
                 'csrf_token' => Auth::generateCsrfToken(),
                 'pageStyles' => ['/css/modules/sales/create.css'],
-                'pageScripts' => ['/js/modules/sales/sales-create.js'],
+                'pageScripts' => [
+                    '/js/modules/sales/sales-create.js',
+                    '/js/modules/sales/sales-client.js',
+                    '/js/modules/sales/sales-payment.js',
+                ],
             ]
         ), true, ['datatable', 'validation']);
     }
