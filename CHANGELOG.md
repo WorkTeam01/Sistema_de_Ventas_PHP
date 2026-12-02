@@ -7,6 +7,12 @@ y este proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ---
 
+## [Unreleased]
+
+### Agregado
+
+- **Datos de demostración** (`database/seed_demo.php`): carga un minimarket boliviano con 6 meses de historial hasta el día en que se corre (ventas con y sin cliente, pagos mixtos, compras, clientes, proveedores y productos bajo el stock mínimo) y dos usuarios demo. Es idempotente, se limpia con `--clean`, solo toca sus propias filas y se niega a correr con `APP_ENV` de producción o una `APP_URL` que no sea `localhost`. Sin cambios de esquema ni de código de la app; ver [docs/guides/desarrollo.md](docs/guides/desarrollo.md).
+
 ## [1.20.0] - 2026-11-09
 
 Hardening de cabeceras, caché y escritura de modelos. Sin cambios de esquema ni migraciones.

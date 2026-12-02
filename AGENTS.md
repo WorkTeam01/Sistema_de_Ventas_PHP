@@ -56,7 +56,7 @@ app/Middleware/   AuthMiddleware, GuestMiddleware, PermissionMiddleware (`can:pe
 views/            layouts/, partials y una carpeta por módulo
 routes/web.php    todas las rutas: método + ruta + controller + middleware (fuente de verdad)
 public/           index.php (front controller), .htaccess, css/ js/ por core, modules, lib, plugins
-database/         schema.sql, seeder.sql (desarrollo), seeder_produccion.sql (solo catálogo), migrations/
+database/         schema.sql, seeder.sql (desarrollo), seeder_produccion.sql (solo catálogo), seed_demo.php (datos demo, solo local), migrations/
 ```
 
 Todo pasa por `public/index.php` → `Router` → middleware → controller → modelo. `{id}` solo admite dígitos (otro valor responde 404); `{token}` admite alfanuméricos, `-` y `_`. Si cambias el catálogo en `seeder.sql`, replícalo en `seeder_produccion.sql`. Árbol completo con el rol de cada archivo: [docs/guides/arquitectura.md](docs/guides/arquitectura.md).

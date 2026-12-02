@@ -60,6 +60,31 @@ Usuarios de prueba que crea el seeder de desarrollo:
 - `vendedor@sistema.com` / `vendedor123`
 - `comprador@sistema.com` / `comprador123`
 
+### Datos de demostración (minimarket)
+
+`database/seed_demo.php` carga un minimarket boliviano con 6 meses de historial hasta hoy: 22 productos de
+abarrotes, bebidas, snacks, limpieza y cuidado personal; unos 1400 ventas (con y sin cliente, algunas con dos
+métodos de pago), compras de reposición, 14 clientes, 3 proveedores y varios productos bajo el stock mínimo. Las
+fechas son relativas al día en que lo corres y cada mes vende más de lo que compra.
+
+```bash
+php database/seed_demo.php           # carga; si ya había una carga anterior, la reemplaza
+php database/seed_demo.php --clean   # quita solo lo que cargó este script
+```
+
+- Necesita un esquema ya importado con roles y métodos de pago (`schema.sql` y `seeder.sql` o `seeder_produccion.sql`).
+- Crea los usuarios `demo.admin@demo.local` (Administrador) y `demo.vendedor@demo.local` (Vendedor), ambos con
+  contraseña `demo1234`.
+- Se niega a correr si `APP_ENV` es `production`, `prod` o `staging`, o si `APP_URL` no apunta a `localhost`.
+- No borra datos ajenos: reconoce lo suyo por el prefijo `DM-` en el código de producto y por el dominio
+  `@demo.local` en usuarios, clientes y proveedores. Los datos de `seeder.sql` siguen ahí, así que el panel los
+  mezcla con los de abarrotes; para ver solo el minimarket, importa `schema.sql` y `seeder_produccion.sql` en una
+  base vacía y corre el script.
+- Escribe con SQL directo y no con los modelos: los modelos fechan siempre con `NOW()` y aquí hace falta un
+  historial con fechas pasadas. Reproduce sus invariantes (precio congelado por línea, total igual a la suma de
+  las líneas y de los pagos, stock que cuadra con compras y ventas) y no registra auditoría.
+- Las reservas del POS que usó para numerar las ventas no se borran con `--clean`: su secuencia no debe retroceder.
+
 ---
 
 ## Configuración (.env)
