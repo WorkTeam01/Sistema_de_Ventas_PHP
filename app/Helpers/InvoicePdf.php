@@ -127,10 +127,7 @@ class InvoicePdf
     <tr>
         <td style="text-align: center; width: 180px">
             <img src="' . $logoPath . '" alt="Logo" width="70px"><br><br>
-            <b>' . mb_strtoupper(htmlspecialchars(APP_NAME, ENT_QUOTES, 'UTF-8')) . '</b><br>
-            Tercer anillo interno, Av. Bush<br>
-            3113646 - 78569885<br>
-            SANTA CRUZ - BOLIVIA
+            <b>' . mb_strtoupper(htmlspecialchars(APP_NAME, ENT_QUOTES, 'UTF-8')) . '</b>' . BusinessInfo::contactHtml() . '
         </td>
         <td style="width: 179px"></td>
         <td style="font-size: 16px; width: 300px"><br><br><br><br>
