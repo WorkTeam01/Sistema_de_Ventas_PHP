@@ -11,7 +11,7 @@
 
 Cubre el ciclo completo: punto de venta con facturación en PDF, compras a proveedores, control de inventario, reportes por período y acceso por roles y permisos.
 
-![Versión](https://img.shields.io/badge/Versión-1.20.0-blue)
+![Versión](https://img.shields.io/badge/Versión-1.21.0-blue)
 ![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-5.7%2B-4479A1?logo=mysql&logoColor=white)
 ![AdminLTE](https://img.shields.io/badge/AdminLTE-3.2.0-3c8dbc)
@@ -170,6 +170,9 @@ DB_PASS=
 APP_URL=http://localhost/Sistema_de_Ventas_PHP/public
 APP_TIMEZONE=America/La_Paz   # también se aplica como zona horaria de la sesión de MySQL
 APP_NAME=Operta               # nombre del producto en el menú, el título, los PDF y los correos
+BUSINESS_ADDRESS="Av. Ejemplo 123"   # encabezado de la factura y del comprobante de compra (con espacios, entre comillas)
+BUSINESS_PHONES="3000000 - 70000000"
+BUSINESS_CITY="SANTA CRUZ - BOLIVIA"
 APP_DEBUG=false
 SESSION_LIFETIME=60
 REMEMBER_LIFETIME=14
