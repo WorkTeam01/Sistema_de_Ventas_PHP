@@ -72,10 +72,15 @@ retroactivos. El detalle vive en [CHANGELOG.md](../CHANGELOG.md)._
     ignorado, sin soporte de proxies); `Auth::check()` una vez por petición; lista blanca de columnas en
     `Model::create/update` (18 modelos, denegado por defecto); auditoría de escrituras de stock ampliada.
     Sin cambios de esquema. → CHANGELOG 1.20.0
+26. **Demo, marca y nombre del producto** — `database/seed_demo.php` (minimarket con 6 meses de historial,
+    solo local), nombre configurable con `APP_NAME` («Operta»; sin la clave se mantiene «Sistema de Ventas»),
+    logotipo en `docs/brand/` y en la app (menú, login, favicon y PDF) y README reorganizado. Sin spec propia
+    (sin cambios de esquema). → CHANGELOG [Unreleased]
 
 ## Siguiente 🔜
 
 - **Pendiente sin spec (flujo directo)**
+  - Dirección y teléfonos del encabezado de la factura y del comprobante de compra: hoy están fijos en `InvoicePdf` y `PurchaseReportPdf`; deberían salir de `.env` para instalar el sistema a otro negocio.
   - Chart.js 2.9.4 (la 4.x exige reescribir la configuración de los gráficos) y saltos de major de jQuery/DataTables (rompen AdminLTE 3.2): solo con spec.
 - **Pendiente de spec**
   - `utf8` → `utf8mb4`: toca el esquema (SDD completo, con backup y cuidado de índices únicos `VARCHAR`).

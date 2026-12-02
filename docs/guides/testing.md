@@ -49,7 +49,7 @@ composer test:coverage    # con reporte de cobertura (requiere PCOV)
 - Solo para casos que dependen de funciones de fecha del motor MySQL/MariaDB (`CURDATE()`, `NOW()`, `YEAR()`,
   `DATE_FORMAT()`, etc.) que SQLite no soporta o soporta con semántica distinta.
 - Local: copiar `.env.testing.example` a `.env.testing` y ajustar credenciales; `tests/bootstrap.php` la carga
-  automáticamente si existe. Sin ese archivo (o si el servidor no responde), el test se salta con
+  automáticamente si existe; también define `APP_NAME`, que en la app sale de `public/index.php`. Sin ese archivo (o si el servidor no responde), el test se salta con
   `markTestSkipped()` en vez de fallar — la suite completa sigue corriendo sin exigir MariaDB instalada.
 - El trait recrea la BD de test (`DROP`/`CREATE DATABASE` + `database/schema.sql`) en cada `setUp()`/`tearDown()`
   sobre **una sola BD de nombre fijo** (`DB_TEST_NAME`, p. ej. `sistemadeventas_test`), nunca la de desarrollo: el

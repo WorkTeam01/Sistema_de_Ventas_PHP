@@ -89,11 +89,13 @@ DB_USER=usuario_propio
 DB_PASS=contraseña_fuerte
 APP_URL=https://tudominio.com        # sin /public si el docroot ya es public/
 APP_TIMEZONE=America/La_Paz
+APP_NAME=Operta                       # nombre en el menú, el título, los PDF y los correos; sin la clave se usa «Sistema de Ventas»
 APP_VERSION=1.20.0                    # súbela en cada despliegue: invalida la caché de CSS/JS
 APP_DEBUG=false
 HSTS_MAX_AGE=86400                    # opcional; solo se envía si APP_URL es https://
 ```
 
+- `database/seed_demo.php` es solo para local: se niega a correr con `APP_ENV` de producción o una `APP_URL` que no sea `localhost`; en producción carga solo `seeder_produccion.sql`.
 - `APP_DEBUG=false` siempre. Con `true` el enlace de restablecimiento se escribe en el log de PHP.
 - Correo (restablecer contraseña): `MAIL_*` con una **Contraseña de Aplicación** de Google.
 - `chmod 640 .env` y propietario el usuario del servidor web.

@@ -11,7 +11,18 @@ y este proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ### Agregado
 
-- **Datos de demostración** (`database/seed_demo.php`): carga un minimarket boliviano con 6 meses de historial hasta el día en que se corre (ventas con y sin cliente, pagos mixtos, compras, clientes, proveedores y productos bajo el stock mínimo) y dos usuarios demo. Es idempotente, se limpia con `--clean`, solo toca sus propias filas y se niega a correr con `APP_ENV` de producción o una `APP_URL` que no sea `localhost`. Sin cambios de esquema ni de código de la app; ver [docs/guides/desarrollo.md](docs/guides/desarrollo.md).
+- **Datos de demostración** (`database/seed_demo.php`): carga un minimarket boliviano con 6 meses de historial hasta el día en que se corre (ventas con y sin cliente, pagos mixtos, compras, clientes, proveedores y productos bajo el stock mínimo) y dos usuarios demo. Es idempotente, se limpia con `--clean`, solo toca sus propias filas y se niega a correr con `APP_ENV` de producción o una `APP_URL` que no sea `localhost`. El script no cambia el esquema; ver [docs/guides/desarrollo.md](docs/guides/desarrollo.md).
+- **Logotipo de Operta** en `docs/brand/` (SVG con el texto convertido a trazos): símbolo, logotipo horizontal para fondo claro y versión para fondo oscuro. El README lo usa en la cabecera y elige la versión según el tema de GitHub.
+
+### Cambiado
+
+- **Logotipo de Operta dentro de la aplicación**: el menú lateral, el encabezado móvil, el login y la recuperación de contraseña usan el nuevo símbolo (PNG con transparencia, ya no recortado en círculo); la pestaña del navegador y las páginas de error usan un favicon SVG con respaldo PNG; la factura y el comprobante de compra llevan el símbolo a 256 px en lugar del JPG de 64 px. Se eliminan `logo.png`, `logo_2.png` y `Logo.jpg`, y el texto alternativo del encabezado móvil deja de nombrar a otro negocio.
+- **Nombre del producto configurable** (`APP_NAME` en `.env`): el menú lateral, el título de la pestaña, el pie de página, el login, los PDF (autor y encabezado de factura y de compras) y el correo de restablecimiento usan ese nombre. `.env.example` trae `Operta`; sin la clave se mantiene «Sistema de Ventas», así que una instalación existente no cambia de marca al actualizar.
+
+### Corregido
+
+- README: la cabecera pasa a ser el logotipo con navegación, las características van antes de las capturas, se añade el paso de datos de demostración y se corrigen dos afirmaciones de seguridad desactualizadas (contraseña mínima de 8 caracteres y límite de intentos de login por correo e IP, ajustable por `.env`).
+- La marca del menú lateral decía «Pagina principal» sin tilde; ahora dice «Página principal». El README lista los módulos Devoluciones y Métodos de pago.
 
 ## [1.20.0] - 2026-11-09
 

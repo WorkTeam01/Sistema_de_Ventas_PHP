@@ -41,6 +41,7 @@ Permite registrar ventas, compras a proveedores, gestionar el almacén y emitir 
 | [docs/guides/despliegue.md](docs/guides/despliegue.md)                                       | Despliegue en producción                                                         |
 | [docs/app-flow.md](docs/app-flow.md) · [docs/ux-brief.md](docs/ux-brief.md)                  | Recorridos de usuario y criterios de UX (derivados de las specs con `/sdd:docs`) |
 | [docs/constitution.md](docs/constitution.md) · [docs/roadmap.md](docs/roadmap.md) · `specs/` | Principios, estado y especificaciones (SDD)                                      |
+| `docs/brand/`                                                                                | Logotipos de Operta en SVG (símbolo y versiones para fondo claro y oscuro)       |
 
 ---
 
@@ -55,7 +56,7 @@ app/Services/     EmailService (PHPMailer)
 app/Middleware/   AuthMiddleware, GuestMiddleware, PermissionMiddleware (`can:permiso`)
 views/            layouts/, partials y una carpeta por módulo
 routes/web.php    todas las rutas: método + ruta + controller + middleware (fuente de verdad)
-public/           index.php (front controller), .htaccess, css/ js/ por core, modules, lib, plugins
+public/           index.php (front controller), .htaccess, css/ js/ por core, modules, lib, plugins, img/ (logotipo y favicon de Operta)
 database/         schema.sql, seeder.sql (desarrollo), seeder_produccion.sql (solo catálogo), seed_demo.php (datos demo, solo local), migrations/
 ```
 
@@ -170,7 +171,7 @@ Auth::can('permiso') / Auth::isAdmin()        // isAdmin() = can('is_superadmin'
 
 - jQuery + DataTables sin AJAX (datos desde PHP) + SweetAlert2. Nunca `Swal.fire`/`onclick` inline: usa `AlertUtils`/`ToastUtils` de `public/js/core/sweetalert-utils.js`.
 - Patrones de CRUD: página dedicada de confirmación (products, users), formulario inline (purchases) y modal + AJAX (roles, categories, suppliers, clients, payment-methods). Assets por vista con `$pageStyles`/`$pageScripts`; el JS de cada módulo va en `public/js/modules/[modulo]/`.
-- Todas las vistas usan `renderWithLayout()`, llevan breadcrumb y **no contienen lógica de negocio** (totales y sumas se calculan en Controller/Model). `BASE_URL` y `APP_CURRENCY_SYMBOL` están disponibles globalmente: no hardcodear `"Bs."` ni llamar `CURRENCY_SYMBOL` a una constante (colisiona con `intl`).
+- Todas las vistas usan `renderWithLayout()`, llevan breadcrumb y **no contienen lógica de negocio** (totales y sumas se calculan en Controller/Model). `BASE_URL`, `APP_NAME` y `APP_CURRENCY_SYMBOL` están disponibles globalmente: no hardcodear el nombre del producto ni `"Bs."` ni llamar `CURRENCY_SYMBOL` a una constante (colisiona con `intl`).
 - Accesibilidad: axe-core sin violaciones en claro y oscuro; título de modal `<h2 class="modal-title h5">`; `aria-label` en todo botón o enlace de solo icono; cada `<label>` con `for`/`id`.
 - Librerías fijadas por compatibilidad: jQuery se queda en 3.x (AdminLTE 3.2 y Bootstrap 4 no funcionan con 4.x), DataTables/Buttons/Responsive en su serie 1.x/2.x con integración bs4, y Chart.js en 2.9.x (la 4.x cambia por completo la configuración de los gráficos). Subir cualquiera exige un smoke test en navegador de las tablas, las exportaciones y los gráficos; Dependabot no las gestiona (están copiadas en `public/`).
 - Cache-busting: los assets propios llevan `?v=<?= APP_VERSION ?>`; tras un fix de CSS/JS, sube `APP_VERSION` en `.env`.
@@ -259,4 +260,4 @@ Comandos: `/sdd:constitution` · `/sdd:spec` · `/sdd:clarify` · `/sdd:plan` ·
 
 ---
 
-_Última actualización: 2026-11-09 — 1.20.0. Historial completo en [CHANGELOG.md](CHANGELOG.md)._
+_Última actualización: 2026-12-01 — 1.20.0 (+ Unreleased). Historial completo en [CHANGELOG.md](CHANGELOG.md)._

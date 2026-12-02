@@ -53,6 +53,12 @@
 - **Cache-busting**: los layouts anexan `?v=<?= APP_VERSION ?>` a todos los assets propios (CSS/JS de `core/` y
   cada entrada de `$pageStyles` / `$pageScripts`). Tras un fix de CSS/JS, subir `APP_VERSION` en `.env` para forzar
   la recarga en navegadores de usuarios. Los vendors (`lib/`, `plugins/`) no llevan query string.
+- **Marca**: el nombre del producto sale de `APP_NAME` (menú, título, pie, login y PDF); nunca se escribe a mano en una
+  vista. El símbolo vive en `public/img/` (`operta-mark.png` para el menú lateral, el encabezado móvil y el login;
+  `operta-mark.svg` y `operta-favicon.png` como favicon; `operta-mark-pdf.png`, sin transparencia, para TCPDF). Es un
+  cuadrado redondeado con transparencia: no lleva `img-circle`. En el login usa `.login-mark` (sombra con `drop-shadow`,
+  que sigue la forma, y sin animación con `prefers-reduced-motion`). Las imágenes decorativas llevan `alt=""`; los SVG
+  fuente y el logotipo completo están en `docs/brand/`.
 
 ## Vistas MVC
 

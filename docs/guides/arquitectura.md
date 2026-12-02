@@ -104,11 +104,14 @@ Sistema_de_Ventas_PHP/
 │   │   ├── modules/          ← JS por módulo (auth/login.js, users/users-index.js, …)
 │   │   ├── lib/              ← Vendors JS (jquery/, bootstrap/, adminlte/)
 │   │   └── plugins/          ← Plugins JS (sweetalert2/)
+│   ├── img/                  ← Marca (operta-mark.svg/.png para menú y login, operta-favicon.png, operta-mark-pdf.png para los PDF) y fotos
 │   └── templates/            ← AdminLTE fuente completa (no modificar)
+├── docs/brand/               ← Logotipos de Operta en SVG (símbolo y logotipo para fondo claro y oscuro)
 └── database/
     ├── schema.sql
     ├── seeder.sql            ← desarrollo: catálogo + datos demo + usuarios de prueba
-    └── seeder_produccion.sql ← solo catálogo (roles, permisos, métodos de pago); al cambiar el catálogo en seeder.sql, replicarlo aquí
+    ├── seeder_produccion.sql ← solo catálogo (roles, permisos, métodos de pago); al cambiar el catálogo en seeder.sql, replicarlo aquí
+    └── seed_demo.php         ← datos de demostración de un minimarket (solo local; se niega a correr en producción)
 ```
 
 ## Enrutamiento

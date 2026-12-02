@@ -1,8 +1,15 @@
 <div align="center">
 
-# Sistema de Ventas — PHP & MySQL
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/operta-logo-dark.svg">
+    <img src="docs/brand/operta-logo.svg" alt="Operta" height="72">
+  </picture>
+</h1>
 
-Sistema web de gestión de ventas para pequeñas y medianas empresas. Cubre el ciclo completo: compras a proveedores, control de inventario, punto de venta con facturación PDF y reportes por período.
+**Sistema web de ventas e inventario para pequeñas y medianas empresas**
+
+Cubre el ciclo completo: punto de venta con facturación en PDF, compras a proveedores, control de inventario, reportes por período y acceso por roles y permisos.
 
 ![Versión](https://img.shields.io/badge/Versión-1.20.0-blue)
 ![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)
@@ -13,9 +20,35 @@ Sistema web de gestión de ventas para pequeñas y medianas empresas. Cubre el c
 ![Tests](https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/actions/workflows/tests.yml/badge.svg)
 ![Licencia](https://img.shields.io/badge/Licencia-MIT-green)
 
+[Características](#características) · [Capturas](#capturas) · [Instalación](#instalación) · [Seguridad](#seguridad) · [Documentación](#documentación-para-desarrolladores) · [Changelog](CHANGELOG.md)
+
 </div>
 
+> **Operta** es el nombre del producto y se configura con `APP_NAME` en `.env`; el repositorio se llama `Sistema_de_Ventas_PHP`.
+
 ---
+
+## Características
+
+| Módulo              | Descripción                                                                                                       |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| **Almacén**         | Gestión de productos con stock, precios, imágenes y categorías                                                    |
+| **Ventas**          | POS wizard (Cliente → Carrito → Cobro), venta sin cliente ("Consumidor final"), cobro único/mixto y facturas PDF  |
+| **Compras**         | Registro de compras a proveedores con actualización automática de stock                                           |
+| **Devoluciones**    | Devoluciones parciales de ventas con reingreso de stock y registro de quién las hizo                              |
+| **Métodos de pago** | Catálogo configurable de formas de pago para el cobro único o mixto                                               |
+| **Inventario**      | Alertas de stock bajo, barras de progreso y ajustes manuales con historial                                        |
+| **Reportes**        | Ventas, compras, top productos y clientes por período; export PDF / CSV / Excel                                   |
+| **Auditoría**       | Registro de operaciones sensibles (creación, edición, eliminación, login, exportaciones y más) con KPIs y filtros |
+| **Clientes**        | Base de datos de clientes con historial de compras                                                                |
+| **Proveedores**     | Gestión de proveedores y datos de contacto                                                                        |
+| **Usuarios**        | Administración de cuentas con roles y permisos granulares                                                         |
+| **Permisos**        | Catálogo de permisos y asignación por rol (RBAC) desde la UI, sin editar el seeder                                |
+| **Perfil**          | Edición de datos y cambio de contraseña para cualquier rol                                                        |
+
+---
+
+## Capturas
 
 ### Dashboard
 
@@ -46,22 +79,6 @@ Catálogo de productos con stock, categoría y precio de venta; alertas visuales
 Historial de compras a proveedores, con actualización automática de stock al registrar cada una.
 
 ![Compras](docs/screenshots/screenshot-compras.png)
-
-## Características
-
-| Módulo          | Descripción                                                                                                       |
-| --------------- | ----------------------------------------------------------------------------------------------------------------- |
-| **Almacén**     | Gestión de productos con stock, precios, imágenes y categorías                                                    |
-| **Ventas**      | POS wizard (Cliente → Carrito → Cobro), venta sin cliente ("Consumidor final"), cobro único/mixto y facturas PDF  |
-| **Compras**     | Registro de compras a proveedores con actualización automática de stock                                           |
-| **Inventario**  | Alertas de stock bajo, barras de progreso y ajustes manuales con historial                                        |
-| **Reportes**    | Ventas, compras, top productos y clientes por período; export PDF / CSV / Excel                                   |
-| **Auditoría**   | Registro de operaciones sensibles (creación, edición, eliminación, login, exportaciones y más) con KPIs y filtros |
-| **Clientes**    | Base de datos de clientes con historial de compras                                                                |
-| **Proveedores** | Gestión de proveedores y datos de contacto                                                                        |
-| **Usuarios**    | Administración de cuentas con roles y permisos granulares                                                         |
-| **Permisos**    | Catálogo de permisos y asignación por rol (RBAC) desde la UI, sin editar el seeder                                |
-| **Perfil**      | Edición de datos y cambio de contraseña para cualquier rol                                                        |
 
 ---
 
@@ -152,6 +169,7 @@ DB_USER=root
 DB_PASS=
 APP_URL=http://localhost/Sistema_de_Ventas_PHP/public
 APP_TIMEZONE=America/La_Paz   # también se aplica como zona horaria de la sesión de MySQL
+APP_NAME=Operta               # nombre del producto en el menú, el título, los PDF y los correos
 APP_DEBUG=false
 SESSION_LIFETIME=60
 REMEMBER_LIFETIME=14
@@ -166,7 +184,7 @@ MAIL_USERNAME=tu_email@gmail.com
 MAIL_PASSWORD=xxxx_xxxx_xxxx_xxxx
 MAIL_ENCRYPTION=tls
 MAIL_FROM_ADDRESS=tu_email@gmail.com
-MAIL_FROM_NAME="Sistema de Ventas"
+MAIL_FROM_NAME="Operta"
 ```
 
 > `APP_URL` debe incluir `/public`. `MAIL_PASSWORD` debe ser una **Contraseña de Aplicación** de Google, no la contraseña de la cuenta.
@@ -186,6 +204,17 @@ chmod 755 public/uploads/products/
 **macOS:** `sudo /Applications/XAMPP/xamppfiles/xampp start`
 
 Acceder en: `http://localhost/Sistema_de_Ventas_PHP/public/`
+
+### 7. Datos de demostración (opcional, solo local)
+
+Para probar el sistema con un minimarket de ejemplo (6 meses de ventas, compras, clientes y productos bajo el stock mínimo):
+
+```bash
+php database/seed_demo.php           # carga o reemplaza la demo
+php database/seed_demo.php --clean   # quita solo lo que cargó
+```
+
+Crea `demo.admin@demo.local` y `demo.vendedor@demo.local` (contraseña `demo1234`) y se niega a correr en producción. Detalle en [docs/guides/desarrollo.md](docs/guides/desarrollo.md).
 
 ---
 
@@ -269,7 +298,7 @@ esos permisos queda scopeado a sus propios registros sin tocar código.
 - **SQL Injection** — 100% PDO con prepared statements; enteros interpolados con cast `(int)` explícito
 - **CSRF** — token obligatorio en todos los formularios POST y endpoints AJAX
 - **XSS** — `htmlspecialchars()` en todos los outputs HTML
-- **Contraseñas** — `password_hash()` / `password_verify()` (BCRYPT); mínimo 6 caracteres en todos los flujos
+- **Contraseñas** — `password_hash()` / `password_verify()` (BCRYPT); mínimo 8 caracteres al crear o cambiar una contraseña
 - **Acceso a registros ajenos** — ventas y compras se filtran por `id_usuario` salvo permiso `*_all`; bloqueado
   también en `show`/`edit`/`update`/`destroy` para prevenir acceso por URL directa (IDOR), no solo en el listado
 - **Escalada de privilegios** — gestionar usuarios o asignar permisos no habilita a otorgarse `is_superadmin`: solo
@@ -278,7 +307,7 @@ esos permisos queda scopeado a sus propios registros sin tocar código.
   sesión o recarga los permisos desde BD, sin esperar al siguiente login
 - **Stock negativo** — decremento con `AND stock >= ?` dentro de transacción; rollback si `rowCount() === 0`
 - **Totales** — calculados server-side desde la BD dentro de la transacción; el valor del POST se ignora
-- **Rate limiting** — 5 intentos fallidos bloquean la cuenta 15 minutos
+- **Rate limiting** — los intentos de login se registran en BD y, pasado el umbral por correo o por IP dentro de la ventana, se bloquean sin verificar la contraseña (por defecto 5 por correo y 20 por IP en 15 minutos; ajustable por `.env`)
 - **"Recordarme"** — cookie httponly/samesite=Strict con token SHA-256 rotado en cada auto-login
 - **Timeout de sesión** — expiración por inactividad configurable (default: 60 minutos)
 - **Restablecimiento de contraseña** — token `bin2hex(random_bytes(32))`, expiración 1 hora, un solo uso
@@ -300,20 +329,21 @@ CI con GitHub Actions en PHP 8.2 y 8.5. Ver [docs/guides/testing.md](docs/guides
 
 ## Documentación para Desarrolladores
 
-| Archivo                                                                                                                                                              | Propósito                                                        |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| [AGENTS.md](AGENTS.md)                                                                                                                                               | Arquitectura MVC, stack, convenciones de código, prohibiciones   |
-| [docs/constitution.md](docs/constitution.md)                                                                                                                         | Principios no negociables del proyecto (SDD)                     |
-| [docs/roadmap.md](docs/roadmap.md)                                                                                                                                   | Hecho / en curso / backlog de features (SDD)                     |
-| [docs/guides/desarrollo.md](docs/guides/desarrollo.md)                                                                                                               | Puesta en marcha local: XAMPP, BD, `.env`, permisos de archivos  |
-| [docs/guides/arquitectura.md](docs/guides/arquitectura.md) · [docs/schema.md](docs/schema.md)                                                                        | Árbol de archivos, enrutamiento y esquema de BD                  |
-| [docs/guides/autenticacion.md](docs/guides/autenticacion.md) · [docs/guides/frontend.md](docs/guides/frontend.md) · [docs/guides/testing.md](docs/guides/testing.md) | Detalle de permisos y sesión, frontend y testing                 |
-| [docs/app-flow.md](docs/app-flow.md) · [docs/ux-brief.md](docs/ux-brief.md)                                                                                          | Recorridos de usuario y criterios de UX (derivados de las specs) |
-| [CLAUDE.md](CLAUDE.md)                                                                                                                                               | Instrucciones de Claude Code (skills y flujo SDD)                |
-| [PROMPTS.md](PROMPTS.md)                                                                                                                                             | Plantillas de prompts para agentes IA                            |
-| [CONTRIBUTING.md](CONTRIBUTING.md)                                                                                                                                   | Flujo de contribución: PRs, commits, testing                     |
-| [docs/guides/despliegue.md](docs/guides/despliegue.md)                                                                                                               | Guía de despliegue en producción (hosting, Nginx, `.env`, BD)    |
-| [CHANGELOG.md](CHANGELOG.md)                                                                                                                                         | Historial de versiones                                           |
+| Archivo                                                                                                                                                              | Propósito                                                                 |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| [AGENTS.md](AGENTS.md)                                                                                                                                               | Arquitectura MVC, stack, convenciones de código, prohibiciones            |
+| [docs/constitution.md](docs/constitution.md)                                                                                                                         | Principios no negociables del proyecto (SDD)                              |
+| [docs/roadmap.md](docs/roadmap.md)                                                                                                                                   | Hecho / en curso / backlog de features (SDD)                              |
+| [docs/guides/desarrollo.md](docs/guides/desarrollo.md)                                                                                                               | Puesta en marcha local: XAMPP, BD, `.env`, permisos de archivos           |
+| [docs/guides/arquitectura.md](docs/guides/arquitectura.md) · [docs/schema.md](docs/schema.md)                                                                        | Árbol de archivos, enrutamiento y esquema de BD                           |
+| [docs/guides/autenticacion.md](docs/guides/autenticacion.md) · [docs/guides/frontend.md](docs/guides/frontend.md) · [docs/guides/testing.md](docs/guides/testing.md) | Detalle de permisos y sesión, frontend y testing                          |
+| [docs/app-flow.md](docs/app-flow.md) · [docs/ux-brief.md](docs/ux-brief.md)                                                                                          | Recorridos de usuario y criterios de UX (derivados de las specs)          |
+| [CLAUDE.md](CLAUDE.md)                                                                                                                                               | Instrucciones de Claude Code (skills y flujo SDD)                         |
+| [PROMPTS.md](PROMPTS.md)                                                                                                                                             | Plantillas de prompts para agentes IA                                     |
+| [CONTRIBUTING.md](CONTRIBUTING.md)                                                                                                                                   | Flujo de contribución: PRs, commits, testing                              |
+| [docs/guides/despliegue.md](docs/guides/despliegue.md)                                                                                                               | Guía de despliegue en producción (hosting, Nginx, `.env`, BD)             |
+| [docs/brand/](docs/brand/)                                                                                                                                           | Logotipos de Operta en SVG: símbolo y versiones para fondo claro y oscuro |
+| [CHANGELOG.md](CHANGELOG.md)                                                                                                                                         | Historial de versiones                                                    |
 
 > Lee [AGENTS.md](AGENTS.md) antes de contribuir — es la fuente de verdad del proyecto.
 
