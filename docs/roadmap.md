@@ -75,16 +75,28 @@ retroactivos. El detalle vive en [CHANGELOG.md](../CHANGELOG.md)._
 26. **Demo, marca y nombre del producto** — `database/seed_demo.php` (minimarket con 6 meses de historial,
     solo local), nombre configurable con `APP_NAME` («Operta»; sin la clave se mantiene «Sistema de Ventas»),
     logotipo en `docs/brand/` y en la app (menú, login, favicon y PDF) y README reorganizado. Sin spec propia
-    (sin cambios de esquema). → CHANGELOG [Unreleased]
+    (sin cambios de esquema). → CHANGELOG 1.21.0
+27. **Interruptor de tema en la barra superior** — se retira el panel de configuración (`control-sidebar`,
+    ~20 opciones sin nombre accesible ni auditoría); botón sol/luna con `aria-pressed`/`aria-label`, clave única
+    `app-theme` con migración del valor anterior, 0 violaciones de axe en dashboard y POS (claro y oscuro).
+    Sin spec propia (sin cambios de esquema). → CHANGELOG 1.21.0
+28. **Encabezado de factura y compra por `.env`** — `BUSINESS_ADDRESS`, `BUSINESS_PHONES` y `BUSINESS_CITY`
+    (`BusinessInfo`) en lugar del texto fijo de `InvoicePdf` y `PurchaseReportPdf`; sin la clave se conserva el
+    valor anterior. Verificado con los PDF reales (por defecto, personalizado y vacío). Sin spec propia
+    (sin cambios de esquema). → CHANGELOG 1.21.0
 
 ## Siguiente 🔜
 
-- **Pendiente sin spec (flujo directo)**
-  - Dirección y teléfonos del encabezado de la factura y del comprobante de compra: hoy están fijos en `InvoicePdf` y `PurchaseReportPdf`; deberían salir de `.env` para instalar el sistema a otro negocio.
-  - Chart.js 2.9.4 (la 4.x exige reescribir la configuración de los gráficos) y saltos de major de jQuery/DataTables (rompen AdminLTE 3.2): solo con spec.
-- **Pendiente de spec**
+- **Pendiente de spec** (no queda nada por flujo directo)
   - `utf8` → `utf8mb4`: toca el esquema (SDD completo, con backup y cuidado de índices únicos `VARCHAR`).
   - FR-17 de la spec 004 (el token de devolución se guarda al enviar): `/sdd:change` sobre esa spec.
+
+## Descartado ❌
+
+- **Saltos de major de jQuery, DataTables y Chart.js** — jQuery 4 y DataTables 2 no funcionan con AdminLTE 3.2 ni
+  Bootstrap 4, y migrar a AdminLTE 4/Bootstrap 5 queda fuera de alcance. Chart.js 2.9.4 no lo usa AdminLTE (solo dos
+  gráficos del dashboard) y la 4.x obligaría a reescribir su configuración sin beneficio visible ni de seguridad.
+  Quedan fijadas (ver `AGENTS.md`).
 
 ## Backlog · ideas 💡
 
@@ -96,6 +108,16 @@ incluido el alcance del producto. Ordenadas por qué tan propias de un POS son._
   Depende de que los pagos estén normalizados por método. Es lo que distingue
   a un POS de un CRUD de ventas. Feature grande: máquina de estados, sesión de
   caja y conciliación — buen candidato para estrenar el ciclo SDD completo.
+- **Multi-sucursal** — un dueño, varias sedes (no multi-tenant: cada instalación sigue siendo un negocio).
+  Tabla de sucursales; ventas, compras, devoluciones y stock asociados a una sede; usuarios asignados a una o
+  varias; permiso para ver todas. Lo caro es el stock por sucursal (hoy `tb_almacen.stock` es global) y repetir el
+  scoping por usuario por sede. Toca esquema, permisos y reglas de stock/dinero: SDD completo, probablemente varias
+  specs (sucursales + stock por sede, transferencias, reportes por sede). Va **antes** del arqueo de caja, que debe
+  ser por sucursal. Por decidir: qué se comparte entre sedes (catálogo y clientes) y qué es propio (stock, ventas).
+- **Personalización del negocio (branding)** — logo, nombre y color de acento configurables sin tocar código y
+  aplicados a menú, login, PDF y favicon. Base ya hecha: `APP_NAME`, `BUSINESS_*` y el logo en `public/img`. Por
+  `.env` no toca esquema (flujo directo); editable desde la UI sí requiere spec y permiso. Con multi-sucursal,
+  dirección, teléfonos y ciudad pasarían a ser por sede, con `BUSINESS_*` como valor por defecto.
 - **Ventas a crédito / cuenta corriente de cliente** — saldo pendiente por
   cliente + registro de abonos (`tb_pagos`). Condicional: solo si se quiere
   extender el alcance del producto. Requiere diseño previo cuidadoso.

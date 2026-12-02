@@ -14,7 +14,7 @@
   - **Patrón formulario inline** (purchases): formulario oculto `#formEliminar` en `index.php`
     con CSRF + campos hidden del ID; confirmación con `AlertUtils.confirm()` + `ToastUtils.loadingWithMinTime()` →
     `form.submit()`; el JS vive en un archivo separado bajo `public/js/modules/[modulo]/`
-- Anti-FOUC del sidebar/tema: script inline en `layouts/header.php`, preferencias en `localStorage`
+- Tema claro/oscuro: botón sol/luna `#themeToggle` en la barra superior (`public/js/core/theme-toggle.js`); guarda `app-theme` (`light`/`dark`) en `localStorage` y alterna `body.dark-mode`. El script inline de `layouts/header.php` lo aplica antes de pintar (anti-FOUC) y migra una sola vez el valor del antiguo `controlSidebarSettings`. El cambio se anima con la clase temporal `html.theme-transition` (la pone `theme-toggle.js` ~450 ms; no se anima la carga inicial ni se anima con `prefers-reduced-motion`). El login usa su propio `auth-theme` y `html[data-theme]`.
 - **Patrón modal + AJAX** (roles, categories, suppliers, clients, payment-methods): CRUD completo en `index.php` via modales Bootstrap;
   endpoints JSON en el controlador (`store`, `show`, `update`, `checkNombre`/`checkNitCi`/`checkEmail`); eliminación (clientes,
   proveedores y métodos de pago; roles y categorías no tienen ruta de borrado) con `AlertUtils.confirm()` + AJAX, validando CSRF
@@ -28,11 +28,10 @@
   lleva `aria-label` (también el de colapsar `btn-tool`); cada `<label>` apunta a su campo con `for`/`id`; los `<li>`
   de las pestañas llevan `role="presentation"`. Al auditar con axe, desactivar las transiciones CSS antes de
   alternar `body.dark-mode`, o lee colores a medio animar. Alternar `dark-mode` a mano no replica el interruptor
-  real del panel (que además guarda `body_class`/`header_class` en `localStorage`, incluido `sidebar-collapse`): antes de
-  medir, `localStorage.clear()` y activar el modo oscuro desde el panel, o axe da falsos positivos (barra, enlaces del
-  sidebar sin nombre visible).
+  real (que también guarda `app-theme`): antes de medir, `localStorage.clear()` y activar el modo oscuro con el botón
+  de la barra, o axe puede dar falsos positivos.
 - **DataTables Buttons:** el contenedor `.dt-button-collection` y el aviso `.dt-button-info` traen fondo blanco propio;
-  en oscuro hay que repintarlos (`ui-components.css`). Buttons copia la config de cada botón con un `extend`
+  en oscuro hay que repintarlos (`dark-mode.css`). Buttons copia la config de cada botón con un `extend`
   superficial, así que un `exportOptions` definido en el botón base lo pisa el del módulo: para tocar la exportación
   de todas las tablas se envuelve `action` (ver `datatables-csv-safe.js`). Un `format.body` propio sustituye al
   `stripData` por defecto: hay que llamarlo dentro. Los textos del aviso de copiado se traducen una vez en

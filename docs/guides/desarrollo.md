@@ -96,6 +96,7 @@ Ver `.env.example` para el listado completo. Claves relevantes:
 - `MAIL_PASSWORD` debe ser una **Contraseña de Aplicación** de Google.
 - `APP_NAME` — nombre del producto en el menú, el título, los PDF y los correos (sin la clave se usa «Sistema de Ventas», para que una instalación existente no cambie de marca al actualizar; `.env.example` trae `Operta`).
 - `APP_CURRENCY_SYMBOL` — símbolo de moneda (default `Bs.`).
+- `BUSINESS_ADDRESS`, `BUSINESS_PHONES`, `BUSINESS_CITY` — dirección, teléfonos y ciudad del encabezado de la factura y del comprobante de compra. Sin la clave se conserva el valor anterior (para no alterar una instalación existente); con la clave vacía se omite la línea. Los valores con espacios van entre comillas: phpdotenv responde 500 si no.
 - `SESSION_LIFETIME` / `REMEMBER_LIFETIME` — minutos de inactividad (default 60) / días de "recordarme" (default 14).
 - `LOGIN_MAX_PER_EMAIL`, `LOGIN_MAX_PER_IP`, `LOGIN_WINDOW_MINUTES`, `RESET_TOKEN_MINUTES`,
   `RESET_COOLDOWN_MINUTES`, `RESET_MAX_PER_IP_HOUR` — umbrales de login y restablecimiento (opcionales; un valor

@@ -9,6 +9,14 @@ y este proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [1.21.0] - 2026-12-02
+
+Marca Operta, interruptor de tema, división de assets y encabezado de PDF por `.env`. Sin cambios de esquema ni migraciones.
+
+### Actualización desde 1.20.0
+
+No hay migraciones. Tras desplegar el código: subir `APP_VERSION` a `1.21.0` en `.env`. Opcional: añadir `APP_NAME` y `BUSINESS_ADDRESS`, `BUSINESS_PHONES`, `BUSINESS_CITY` (valores con espacios entre comillas); sin ellas se conservan el nombre y el encabezado anteriores. Se eliminan `ui-components.css` y `control_sidebar.js`: quien tenga el panel de configuración personalizado vuelve al aspecto predeterminado, salvo el modo oscuro, que se migra.
+
 ### Agregado
 
 - **Datos de demostración** (`database/seed_demo.php`): carga un minimarket boliviano con 6 meses de historial hasta el día en que se corre (ventas con y sin cliente, pagos mixtos, compras, clientes, proveedores y productos bajo el stock mínimo) y dos usuarios demo. Es idempotente, se limpia con `--clean`, solo toca sus propias filas y se niega a correr con `APP_ENV` de producción o una `APP_URL` que no sea `localhost`. El script no cambia el esquema; ver [docs/guides/desarrollo.md](docs/guides/desarrollo.md).
@@ -16,8 +24,11 @@ y este proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ### Cambiado
 
+- **Encabezado de la factura y del comprobante de compra configurable** (`BUSINESS_ADDRESS`, `BUSINESS_PHONES`, `BUSINESS_CITY` en `.env`), con `App\Helpers\BusinessInfo`: dirección, teléfonos y ciudad dejan de estar fijos en `InvoicePdf` y `PurchaseReportPdf`. Sin la clave se conserva el texto anterior, así que una instalación existente no cambia; con la clave vacía se omite la línea. Los valores con espacios van entre comillas.
+- **Interruptor de tema en la barra superior** en lugar del panel de configuración (`control-sidebar`): un botón sol/luna con `aria-pressed` y `aria-label` alterna el modo oscuro y guarda la preferencia en `app-theme`; la preferencia del panel anterior (`controlSidebarSettings`) se migra una sola vez. Se retiran `control_sidebar.js` y el `<aside>` del pie. El cambio de tema se anima (fundido de fondos, textos y bordes durante 0,35 s, solo mientras dura el cambio y respetando `prefers-reduced-motion`) y el icono del botón gira al pasar de luna a sol. Con el modo oscuro la barra superior y el menú lateral ya no quedan blancos (AdminLTE solo oscurece `.sidebar-dark-*`, y el menú es `.sidebar-light-primary`) y el encabezado `thead-light` de Reportes sigue el tema. Quien había personalizado colores, tamaños de letra, acento, cabecera/pie fijos o el menú contraído pierde esa personalización: el aspecto vuelve al predeterminado (menú fijo y mini, compacto, barra clara). El panel tenía casillas sin nombre accesible y un `confirm()` nativo; ambos desaparecen.
 - **Logotipo de Operta dentro de la aplicación**: el menú lateral, el encabezado móvil, el login y la recuperación de contraseña usan el nuevo símbolo (PNG con transparencia, ya no recortado en círculo); la pestaña del navegador y las páginas de error usan un favicon SVG con respaldo PNG; la factura y el comprobante de compra llevan el símbolo a 256 px en lugar del JPG de 64 px. Se eliminan `logo.png`, `logo_2.png` y `Logo.jpg`, y el texto alternativo del encabezado móvil deja de nombrar a otro negocio.
 - **Nombre del producto configurable** (`APP_NAME` en `.env`): el menú lateral, el título de la pestaña, el pie de página, el login, los PDF (autor y encabezado de factura y de compras) y el correo de restablecimiento usan ese nombre. `.env.example` trae `Operta`; sin la clave se mantiene «Sistema de Ventas», así que una instalación existente no cambia de marca al actualizar.
+- **CSS global dividido** en `components.css`, `a11y-contrast.css`, `dark-mode.css` y `theme-toggle.css` (antes `ui-components.css`, 1033 líneas), cargados en ese orden; el POS de ventas se parte en `sales-create.js`, `sales-client.js` y `sales-payment.js` y su vista en parciales por paso y modal (`views/sales/partials/`). Sin cambios de comportamiento: los estilos computados y el HTML renderizado coinciden con los anteriores.
 
 ### Corregido
 
@@ -1175,7 +1186,10 @@ Opcionales en `.env` (valores por defecto si faltan): `LOGIN_MAX_PER_EMAIL`,
 - XSS almacenado por falta de `htmlspecialchars()` en varias vistas.
 - Contraseñas mostradas en texto plano en formularios de usuarios.
 
-[Unreleased]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.19.3...HEAD
+[Unreleased]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.21.0...HEAD
+[1.21.0]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.20.0...1.21.0
+[1.20.0]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.19.4...1.20.0
+[1.19.4]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.19.3...1.19.4
 [1.19.3]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.19.2...1.19.3
 [1.19.2]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.19.1...1.19.2
 [1.19.1]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.19.0...1.19.1

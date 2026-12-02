@@ -95,12 +95,12 @@ Sistema_de_Ventas_PHP/
 │   ├── index.php             ← Entry point único (front controller MVC)
 │   ├── .htaccess             ← Redirige al Router
 │   ├── css/
-│   │   ├── core/             ← Utilitarios globales (ui-components.css)
+│   │   ├── core/             ← CSS global: components, a11y-contrast, dark-mode, theme-toggle (en ese orden de carga)
 │   │   ├── modules/          ← CSS por módulo (auth/login.css, …)
 │   │   ├── lib/              ← Vendors CSS (adminlte/, fontawesome/, bootstrap/)
 │   │   └── plugins/          ← Plugins CSS (sweetalert2/, datatables/, select2/)
 │   ├── js/
-│   │   ├── core/             ← Utilitarios globales (sweetalert-utils.js, ui-components.js, datatables-csv-safe.js, control_sidebar.js)
+│   │   ├── core/             ← Utilitarios globales (sweetalert-utils.js, ui-components.js, datatables-csv-safe.js, theme-toggle.js)
 │   │   ├── modules/          ← JS por módulo (auth/login.js, users/users-index.js, …)
 │   │   ├── lib/              ← Vendors JS (jquery/, bootstrap/, adminlte/)
 │   │   └── plugins/          ← Plugins JS (sweetalert2/)

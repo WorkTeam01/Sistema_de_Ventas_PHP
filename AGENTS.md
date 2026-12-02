@@ -11,7 +11,7 @@
 Sistema de gestión de ventas con control de inventario, facturación, gestión de clientes y acceso por roles.
 Permite registrar ventas, compras a proveedores, gestionar el almacén y emitir facturas en PDF.
 
-**Estado actual:** 1.20.0 — MVC completo, RBAC granular con gestión por UI, ventas/compras/dashboard scopeados por permiso y por usuario, devoluciones parciales, formas de pago + pago mixto, audit log, hardening de seguridad y accesibilidad (WCAG AA, claro y oscuro), moneda y zona horaria configurables por `.env`. Historial completo en [CHANGELOG.md](CHANGELOG.md); despliegue en [docs/guides/despliegue.md](docs/guides/despliegue.md).
+**Estado actual:** 1.21.0 — MVC completo, RBAC granular con gestión por UI, ventas/compras/dashboard scopeados por permiso y por usuario, devoluciones parciales, formas de pago + pago mixto, audit log, hardening de seguridad y accesibilidad (WCAG AA, claro y oscuro), moneda y zona horaria configurables por `.env`. Historial completo en [CHANGELOG.md](CHANGELOG.md); despliegue en [docs/guides/despliegue.md](docs/guides/despliegue.md).
 
 ---
 
@@ -174,6 +174,7 @@ Auth::can('permiso') / Auth::isAdmin()        // isAdmin() = can('is_superadmin'
 - Todas las vistas usan `renderWithLayout()`, llevan breadcrumb y **no contienen lógica de negocio** (totales y sumas se calculan en Controller/Model). `BASE_URL`, `APP_NAME` y `APP_CURRENCY_SYMBOL` están disponibles globalmente: no hardcodear el nombre del producto ni `"Bs."` ni llamar `CURRENCY_SYMBOL` a una constante (colisiona con `intl`).
 - Accesibilidad: axe-core sin violaciones en claro y oscuro; título de modal `<h2 class="modal-title h5">`; `aria-label` en todo botón o enlace de solo icono; cada `<label>` con `for`/`id`.
 - Librerías fijadas por compatibilidad: jQuery se queda en 3.x (AdminLTE 3.2 y Bootstrap 4 no funcionan con 4.x), DataTables/Buttons/Responsive en su serie 1.x/2.x con integración bs4, y Chart.js en 2.9.x (la 4.x cambia por completo la configuración de los gráficos). Subir cualquiera exige un smoke test en navegador de las tablas, las exportaciones y los gráficos; Dependabot no las gestiona (están copiadas en `public/`).
+- `.env`: un valor con espacios va entre comillas (`BUSINESS_ADDRESS="Av. Ejemplo 123"`); phpdotenv lanza una excepción al cargarlo y toda la app responde 500.
 - Cache-busting: los assets propios llevan `?v=<?= APP_VERSION ?>`; tras un fix de CSS/JS, sube `APP_VERSION` en `.env`.
 - Layouts, POS (wizard, reserva del `nro_venta`), detalle de páginas y lecciones de Bootstrap/DataTables: [docs/guides/frontend.md](docs/guides/frontend.md).
 
@@ -260,4 +261,4 @@ Comandos: `/sdd:constitution` · `/sdd:spec` · `/sdd:clarify` · `/sdd:plan` ·
 
 ---
 
-_Última actualización: 2026-12-01 — 1.20.0 (+ Unreleased). Historial completo en [CHANGELOG.md](CHANGELOG.md)._
+_Última actualización: 2026-12-02 — 1.21.0. Historial completo en [CHANGELOG.md](CHANGELOG.md)._
