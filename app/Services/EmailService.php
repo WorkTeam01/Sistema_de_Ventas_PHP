@@ -36,12 +36,12 @@ class EmailService
     {
         try {
             $fromAddress = $_ENV['MAIL_FROM_ADDRESS'] ?? '';
-            $fromName    = $_ENV['MAIL_FROM_NAME']    ?? 'Sistema de Ventas';
+            $fromName    = $_ENV['MAIL_FROM_NAME']    ?? APP_NAME;
 
             $this->mailer->setFrom($fromAddress, $fromName);
             $this->mailer->addAddress($email, $nombres);
 
-            $this->mailer->Subject = 'Restablecimiento de contraseña — Sistema de Ventas';
+            $this->mailer->Subject = 'Restablecimiento de contraseña — ' . APP_NAME;
             $this->mailer->Body    = $this->buildHtmlBody($nombres, $resetUrl);
             $this->mailer->AltBody = "Hola $nombres,\n\nUsa este enlace para restablecer tu contraseña (válido " . AuthSettings::resetTokenMinutes() . " minutos):\n$resetUrl\n\nSi no solicitaste esto, ignora este mensaje.";
 
@@ -59,6 +59,8 @@ class EmailService
         $minutes = AuthSettings::resetTokenMinutes();
         $nombres  = htmlspecialchars($nombres, ENT_QUOTES, 'UTF-8');
         $resetUrl = htmlspecialchars($resetUrl, ENT_QUOTES, 'UTF-8');
+        $appName  = htmlspecialchars(APP_NAME, ENT_QUOTES, 'UTF-8');
+        $appUpper = mb_strtoupper($appName);
         return <<<HTML
         <!DOCTYPE html>
         <html lang="es">
@@ -79,7 +81,7 @@ class EmailService
                   <!-- Header -->
                   <tr>
                     <td align="center" style="background-color:#007bff;padding:28px 24px;">
-                      <h1 style="margin:0;color:#ffffff;font-size:22px;font-weight:bold;letter-spacing:1px;">SISTEMA DE VENTAS</h1>
+                      <h1 style="margin:0;color:#ffffff;font-size:22px;font-weight:bold;letter-spacing:1px;">$appUpper</h1>
                     </td>
                   </tr>
 
@@ -126,7 +128,7 @@ class EmailService
                   <!-- Footer -->
                   <tr>
                     <td align="center" style="background-color:#f9f9f9;padding:16px 24px;border-top:1px solid #eeeeee;">
-                      <p style="margin:0;font-size:12px;color:#aaaaaa;">&copy; $year Sistema de Ventas. Todos los derechos reservados.</p>
+                      <p style="margin:0;font-size:12px;color:#aaaaaa;">&copy; $year $appName. Todos los derechos reservados.</p>
                     </td>
                   </tr>
 

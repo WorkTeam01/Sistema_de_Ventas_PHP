@@ -233,15 +233,22 @@ body.login-page {
     animation: fa-spin 1s infinite linear;
 }
 
-.img-circle {
-    border: 4px solid var(--auth-card-bg);
-    box-shadow: 0 0 15px var(--auth-shadow);
-    transition: all 0.3s ease;
-    border-radius: 50%;
+.login-mark {
+    filter: drop-shadow(0 6px 14px var(--auth-shadow));
+    transition: transform 0.3s ease;
 }
 
-.img-circle:hover {
+.login-mark:hover {
     transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-mark {
+        transition: none;
+    }
+    .login-mark:hover {
+        transform: none;
+    }
 }
 
 .login-footer {

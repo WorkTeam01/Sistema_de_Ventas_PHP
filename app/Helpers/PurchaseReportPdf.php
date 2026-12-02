@@ -25,7 +25,7 @@ class PurchaseReportPdf
 
         $pdf = new \TCPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, [215, 279], true, 'UTF-8', false);
         $pdf->setCreator(PDF_CREATOR);
-        $pdf->setAuthor('Sistema de Ventas');
+        $pdf->setAuthor(APP_NAME);
         $pdf->setTitle('Comprobante de compra');
         $pdf->setSubject('Comprobante de compra');
         $pdf->setPrintHeader(false);
@@ -37,7 +37,7 @@ class PurchaseReportPdf
         $pdf->setFont('Helvetica', '', 12);
         $pdf->AddPage();
 
-        $logoPath = BASE_PATH . '/public/img/Logo.jpg';
+        $logoPath = BASE_PATH . '/public/img/operta-mark-pdf.png';
         $montoLiteral = NumberToWords::convert($total);
 
         $html = self::buildHtml($logoPath, $id, $fecha, $purchase, $total, $montoLiteral, $comprador);
@@ -95,7 +95,7 @@ class PurchaseReportPdf
     <tr>
         <td style="text-align: center; width: 180px">
             <img src="' . $logoPath . '" alt="Logo" width="70px"><br><br>
-            <b>SISTEMA DE VENTAS</b><br>
+            <b>' . mb_strtoupper(htmlspecialchars(APP_NAME, ENT_QUOTES, 'UTF-8')) . '</b><br>
             Tercer anillo interno, Av. Bush<br>
             3113646 - 78569885<br>
             SANTA CRUZ - BOLIVIA

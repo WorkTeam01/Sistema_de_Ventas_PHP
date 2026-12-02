@@ -61,9 +61,9 @@ $link = fn(bool $on) => $on ? ' active' : '';
 <aside class="main-sidebar sidebar-dark-primary elevation-2">
     <!-- Brand Logo -->
     <a href="<?= BASE_URL ?>" class="brand-link">
-        <img src="<?= BASE_URL ?>/img/logo_2.png" alt="Logo" loading="eager"
-            class="brand-image img-circle elevation-1" style="opacity: .8">
-        <span class="brand-text font-weight-light">Pagina principal</span>
+        <img src="<?= BASE_URL ?>/img/operta-mark.png" alt="" loading="eager"
+            class="brand-image elevation-1">
+        <span class="brand-text font-weight-light">Página principal</span>
     </a>
 
     <!-- Sidebar -->

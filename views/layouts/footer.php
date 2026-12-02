@@ -8,7 +8,7 @@
         </small>
     </div>
     <strong>Copyright &copy; <?= date('Y') ?>
-        <a href="#" class="text-decoration-none">Sistema de Ventas</a>
+        <a href="#" class="text-decoration-none"><?= htmlspecialchars(APP_NAME, ENT_QUOTES, 'UTF-8') ?></a>
     </strong>
     &mdash; Todos los derechos reservados.
 </footer>

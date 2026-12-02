@@ -17,7 +17,8 @@
     <script src="<?= BASE_URL ?>/js/plugins/sweetalert2/sweetalert2.min.js"></script>
     <script src="<?= BASE_URL ?>/js/core/sweetalert-utils.js?v=<?= APP_VERSION ?>"></script>
     <!-- Icono del sitio -->
-    <link rel="icon" type="image/png" href="<?= BASE_URL ?>/img/logo.png">
+    <link rel="icon" type="image/svg+xml" href="<?= BASE_URL ?>/img/operta-mark.svg">
+    <link rel="icon" type="image/png" href="<?= BASE_URL ?>/img/operta-favicon.png">
     <style>
         html, body {
             height: 100%;

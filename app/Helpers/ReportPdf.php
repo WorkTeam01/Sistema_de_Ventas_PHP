@@ -26,7 +26,7 @@ class ReportPdf
     ): void {
         $pdf = new \TCPDF('L', PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
         $pdf->setCreator(PDF_CREATOR);
-        $pdf->setAuthor('Sistema de Ventas');
+        $pdf->setAuthor(APP_NAME);
         $pdf->setTitle($titulo);
         $pdf->setPrintHeader(false);
         $pdf->setPrintFooter(false);

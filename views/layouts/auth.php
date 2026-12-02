@@ -44,7 +44,8 @@
         <link rel="stylesheet" href="<?= $pageCss ?>?v=<?= APP_VERSION ?>">
     <?php endif; ?>
     <!-- Icono del sitio -->
-    <link rel="icon" type="image/png" href="<?= BASE_URL ?>/img/logo.png">
+    <link rel="icon" type="image/svg+xml" href="<?= BASE_URL ?>/img/operta-mark.svg">
+    <link rel="icon" type="image/png" href="<?= BASE_URL ?>/img/operta-favicon.png">
 
     <script src="<?= BASE_URL ?>/js/plugins/sweetalert2/sweetalert2.min.js"></script>
     <script src="<?= BASE_URL ?>/js/core/sweetalert-utils.js?v=<?= APP_VERSION ?>"></script>
@@ -57,11 +58,11 @@
 
     <div class="login-box">
         <div class="login-logo">
-            <img src="<?= BASE_URL ?>/img/logo_2.png" class="img-circle" width="150" height="150" alt="Logo Sistema de Ventas">
+            <img src="<?= BASE_URL ?>/img/operta-mark.png" class="login-mark" width="150" height="150" alt="">
         </div>
         <div class="card card-outline card-primary">
             <div class="card-header text-center">
-                <a href="#" class="h1"><b>SISTEMA DE</b> VENTAS</a>
+                <a href="#" class="h1"><b><?= htmlspecialchars(APP_NAME, ENT_QUOTES, 'UTF-8') ?></b></a>
             </div>
             <div class="card-body">
                 <?= $content ?>

@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sistema de Ventas</title>
+    <title><?= htmlspecialchars(APP_NAME, ENT_QUOTES, 'UTF-8') ?></title>
 
     <!-- Google Font: Source Sans Pro -->
     <link rel="stylesheet"
@@ -40,7 +40,8 @@
     <!-- jQuery -->
     <script src="<?= BASE_URL ?>/js/lib/jquery/jquery.min.js"></script>
     <!-- Icono del sitio -->
-    <link rel="icon" type="image/png" href="<?= BASE_URL ?>/img/logo.png">
+    <link rel="icon" type="image/svg+xml" href="<?= BASE_URL ?>/img/operta-mark.svg">
+    <link rel="icon" type="image/png" href="<?= BASE_URL ?>/img/operta-favicon.png">
 
     <!-- Page specific styles -->
     <?php if (isset($pageStyles)): ?>
@@ -81,9 +82,9 @@
                 <!-- Logo visible solo en móvil -->
                 <li class="nav-item d-sm-none">
                     <a href="<?= BASE_URL ?>" class="nav-link d-flex align-items-center">
-                        <img src="<?= BASE_URL ?>/img/logo_2.png" alt="Logo Hielo Cambita"
-                            class="img-circle" style="width: 25px; height: 25px; margin-right: 8px;">
-                        <span class="brand-text inter-brand-text">Sistema de Ventas</span>
+                        <img src="<?= BASE_URL ?>/img/operta-mark.png" alt=""
+                            style="width: 25px; height: 25px; margin-right: 8px;">
+                        <span class="brand-text inter-brand-text"><?= htmlspecialchars(APP_NAME, ENT_QUOTES, 'UTF-8') ?></span>
                     </a>
                 </li>
             </ul>

@@ -13,7 +13,8 @@
     <!-- Theme style -->
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/lib/adminlte/adminlte.min.css">
     <!-- Icono del sitio -->
-    <link rel="icon" type="image/png" href="<?= BASE_URL ?>/img/logo.png">
+    <link rel="icon" type="image/svg+xml" href="<?= BASE_URL ?>/img/operta-mark.svg">
+    <link rel="icon" type="image/png" href="<?= BASE_URL ?>/img/operta-favicon.png">
     <style>
         html, body {
             height: 100%;
