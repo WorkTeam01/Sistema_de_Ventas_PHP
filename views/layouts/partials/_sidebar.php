@@ -58,7 +58,7 @@ $showSalesSection     = $has('view_clients') || $has('view_sales') || $has('mana
 $link = fn(bool $on) => $on ? ' active' : '';
 ?>
 <!-- Main Sidebar Container -->
-<aside class="main-sidebar sidebar-dark-primary elevation-2">
+<aside class="main-sidebar sidebar-light-primary elevation-2">
     <!-- Brand Logo -->
     <a href="<?= BASE_URL ?>" class="brand-link">
         <img src="<?= BASE_URL ?>/img/operta-mark.png" alt="" loading="eager"

@@ -13,14 +13,8 @@
     &mdash; Todos los derechos reservados.
 </footer>
 
-<!-- Control sidebar -->
-<aside class="control-sidebar control-sidebar-dark">
-    <!-- Control sidebar content goes here -->
-</aside>
 </div>
 <!-- ./wrapper -->
-
-<script src="<?= BASE_URL ?>/js/core/control_sidebar.js?v=<?= APP_VERSION ?>"></script>
 
 <!-- Bootstrap 4 -->
 <script src="<?= BASE_URL ?>/js/lib/bootstrap/bootstrap.bundle.min.js"></script>
@@ -61,6 +55,8 @@
         <script src="<?= BASE_URL; ?><?= $script ?>?v=<?= APP_VERSION ?>"></script>
     <?php endforeach; ?>
 <?php endif; ?>
+<!-- Interruptor de tema claro/oscuro -->
+<script src="<?= BASE_URL; ?>/js/core/theme-toggle.js?v=<?= APP_VERSION ?>"></script>
 <!-- Mostrar/ocultar contraseña (global) -->
 <script src="<?= BASE_URL; ?>/js/core/password-toggle.js?v=<?= APP_VERSION ?>"></script>
 <!-- UI Components Utils (General UI Helpers) -->

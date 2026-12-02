@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
     const adminKpisToggle = document.getElementById('admin-kpis-toggle');
-    const adminKpisIcon   = document.getElementById('admin-kpis-icon');
+    const adminKpisIcon = document.getElementById('admin-kpis-icon');
     if (adminKpisToggle && adminKpisIcon) {
         adminKpisToggle.addEventListener('click', function () {
             adminKpisIcon.classList.toggle('fa-arrow-up');
@@ -13,9 +13,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (!dataEl || !canvas) return;
 
-    const data     = JSON.parse(dataEl.textContent);
+    const data = JSON.parse(dataEl.textContent);
     const currency = canvas.dataset.currency || '';
-    const ctx      = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d');
 
     function isDarkMode() {
         return document.body.classList.contains('dark-mode');
@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const barChart = new Chart(ctx, {
         type: 'bar',
         data: {
-            labels:   data.labels,
+            labels: data.labels,
             datasets: data.datasets,
         },
         options: {
@@ -66,11 +66,11 @@ document.addEventListener('DOMContentLoaded', function () {
         },
     });
 
-    const topEl     = document.getElementById('dashboard-top-data');
+    const topEl = document.getElementById('dashboard-top-data');
     const topCanvas = document.getElementById('topProductsChart');
     let doughnutChart = null;
     if (topEl && topCanvas) {
-        const top         = JSON.parse(topEl.textContent);
+        const top = JSON.parse(topEl.textContent);
         const topCurrency = topCanvas.dataset.currency || '';
         doughnutChart = new Chart(topCanvas.getContext('2d'), {
             type: 'doughnut',
@@ -104,9 +104,9 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // El toggle de "Modo Oscuro" (control_sidebar.js) cambia body.dark-mode en vivo,
+    // El interruptor de tema (theme-toggle.js) cambia body.dark-mode en vivo,
     // sin recargar la página — hay que re-pintar los charts o quedan con colores del modo anterior.
-    // Otros toggles del sidebar (colapsar, sidebar-mini, etc.) también mutan `class` en body,
+    // Otros widgets (colapsar el menú, etc.) también mutan `class` en body,
     // por eso se compara el estado real de dark-mode en vez de reaccionar a cualquier cambio.
     let wasDarkMode = isDarkMode();
     new MutationObserver(function () {

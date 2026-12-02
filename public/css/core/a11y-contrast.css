@@ -1,0 +1,334 @@
+/**
+ * Contraste de color (WCAG AA) en modo claro
+ *
+ * AdminLTE/Bootstrap usan colores base que no llegan a 4.5:1; aquí se oscurecen sin
+ * cambiar el tono. Los pares para modo oscuro están en dark-mode.css. Debe cargarse
+ * después de components.css y antes de dark-mode.css.
+ */
+
+/* ============================================
+   FOOTER - Contraste de texto secundario (a11y)
+   ============================================ */
+
+/* text-muted (#6c757d) sobre el fondo claro del footer da 3.24-3.97:1,
+   por debajo de 4.5:1 (WCAG AA). */
+body:not(.dark-mode) .main-footer,
+body:not(.dark-mode) .main-footer strong,
+body:not(.dark-mode) .main-footer .text-decoration-none {
+    color: #495057;
+}
+
+/* ============================================
+   HEADER - Contraste de marca (a11y)
+   ============================================ */
+
+/* AdminLTE hereda color de nav-link (~#808080, contraste 3.94:1) para el
+   texto de marca visible en móvil; se oscurece para cumplir WCAG AA (4.5:1) */
+.navbar-light .navbar-nav .nav-link .inter-brand-text {
+    color: #495057;
+}
+
+/* Mismo problema en el nombre de usuario del dropdown de la navbar
+   (`.d-none.d-md-inline` en header.php) — hereda el mismo #808080. */
+.navbar-light .navbar-nav .nav-link .d-md-inline {
+    color: #495057;
+}
+
+/* ============================================
+   BREADCRUMB - Contraste del encabezado de página (a11y)
+   ============================================ */
+
+/* AdminLTE usa los colores default de Bootstrap (#007bff / #6c757d) sobre el
+   fondo #f4f6f9 del content-header, insuficientes para WCAG AA (4.5:1).
+   Mismo criterio que el resto de esta sección: oscurecer sin cambiar el tono. */
+.breadcrumb-item>a {
+    color: #0056b3;
+}
+
+.breadcrumb-item.active {
+    color: #565e64;
+}
+
+/* ============================================
+   BOTONES/PAGINACIÓN - Contraste sobre azul primario (a11y)
+   ============================================ */
+
+/* `.btn-primary` (texto blanco sobre #007bff, 3.97:1) y `.page-link` de
+   DataTables (#007bff sobre blanco, 3.97:1) no cumplen WCAG AA. Mismo azul
+   oscurecido (#0056b3) ya usado en el sidebar activo, para mantener un solo
+   tono de contraste consistente en toda la app. */
+.btn-primary {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: #004a99;
+    border-color: #004a99;
+}
+
+.page-link {
+    color: #0056b3;
+}
+
+/* `.btn-success` (texto blanco sobre #28a745, 3.13:1) no cumple WCAG AA.
+   Se oscurece el fondo al verde que Bootstrap ya usa en :hover, sin cambiar
+   el tono. Aplica a "Nuevo cliente", "Crear cliente", "Imprimir factura", etc. */
+.btn-success {
+    background-color: #1e7e34;
+    border-color: #1c7430;
+}
+
+.btn-success:hover,
+.btn-success:focus {
+    background-color: #19692c;
+    border-color: #171f28;
+}
+
+/* ============================================
+   UTILIDADES DE TEXTO DE COLOR - Contraste (a11y)
+   ============================================ */
+
+/* `.text-primary` (#007bff, 3.97:1) y `.text-info` (#17a2b8, 3.04:1) sobre
+   blanco no cumplen WCAG AA como texto. Se oscurecen al mismo criterio del
+   resto del archivo (mismo tono, más oscuro). No afecta fondos ni badges,
+   que usan `.bg-*` / `.badge-*`. */
+.text-primary {
+    color: #0056b3 !important;
+}
+
+.text-info {
+    color: #117a8b !important;
+}
+
+/* `.badge-primary` (texto blanco sobre #007bff, 3.97:1) no cumple WCAG AA.
+   Mismo azul oscurecido del resto del archivo. */
+.badge-primary {
+    background-color: #0056b3;
+}
+
+/* `.badge-success` (#fff sobre #28a745, 3.13:1) y `.badge-info` (#fff sobre
+   #17a2b8, 3.04:1) tampoco cumplen AA, y AdminLTE no los repinta en dark, así
+   que fallan en ambos temas. Se usan los verdes/cyan más oscuros que el propio
+   AdminLTE ya define para `a.badge-*:hover` — sin `!important`, override no
+   condicionado como `.badge-primary`. */
+.badge-success {
+    background-color: #1e7e34;
+}
+
+.badge-info {
+    background-color: #117a8b;
+}
+
+/* ============================================
+   CABECERAS DE MODAL DE COLOR - Contraste (a11y)
+   ============================================ */
+
+/* AdminLTE pinta `.modal-header.bg-*` con los colores base de Bootstrap y texto
+   blanco: #007bff (3.97:1), #28a745 (3.13:1), #17a2b8 (3.04:1) — ninguno cumple
+   WCAG AA, y falla igual en claro y oscuro. Se oscurecen al mismo tono que ya
+   usan `.badge-*` / `.text-*` en este archivo. El selector `.modal-header.bg-*`
+   (0,2,0) empata a `.dark-mode .bg-*` de AdminLTE y gana por orden de carga.
+   Las utilidades `.bg-*` de AdminLTE llevan `!important`, así que el override
+   también lo necesita. El módulo Ventas ya resuelve esto con selectores
+   `#modal-*` propios en `sales/create.css`; esto cubre el resto (categorías,
+   clientes, inventario, proveedores, permisos, roles). */
+.modal-header.bg-primary,
+.modal-header.bg-success,
+.modal-header.bg-info {
+    color: #fff;
+}
+
+.modal-header.bg-primary {
+    background-color: #0056b3 !important;
+    /* #fff → 6.38:1 */
+}
+
+.modal-header.bg-success {
+    background-color: #1e7e34 !important;
+    /* #fff → 5.14:1 */
+}
+
+.modal-header.bg-info {
+    background-color: #117a8b !important;
+    /* #fff → 5.02:1 */
+}
+
+/* `.btn-outline-primary.active` pinta #007bff con texto blanco (3.97:1); se
+   usa el azul oscuro del resto de la app. En oscuro, el texto del botón
+   inactivo se aclara por la misma razón que `.text-primary`. */
+.btn-outline-primary {
+    color: #0056b3;
+    border-color: #0056b3;
+}
+
+.btn-outline-primary.active,
+.btn-outline-primary:active,
+.btn-outline-primary:not(:disabled):not(.disabled).active {
+    background-color: #0056b3;
+    border-color: #0056b3;
+    color: #fff;
+}
+
+/* AdminLTE repinta `.alert-success` y `.alert-info` con fondo sólido y texto
+   blanco en AMBOS temas, y ninguno cumple WCAG AA:
+   - light: #28a745 (3.13:1) / #17a2b8 (3.04:1)
+   - dark:  #00bc8c (2.45:1) / #3498db (3.15:1)
+   Se oscurecen sin condicionar el tema (mismo patrón que `.badge-primary`) a un
+   verde/azul con blanco ≥5:1. `.alert-warning` (#1f2d3d sobre #f39c12, 6.38:1)
+   sí cumple en ambos temas, no se toca. Selector de doble clase (0,2,0) para
+   empatar la regla `.dark-mode .alert-success` de AdminLTE y ganar por orden de
+   carga (este archivo va después). */
+.alert.alert-success {
+    background-color: #0f7a5f;
+    border-color: #0c6b52;
+    color: #fff;
+}
+
+.alert.alert-info {
+    background-color: #1c6ea4;
+    border-color: #195f8f;
+    color: #fff;
+}
+
+/* `.btn-info` también falla en ambos temas (#17a2b8 light 3.04:1, #3498db dark
+   3.15:1). Mismo azul que `.alert-info`. `.btn-warning` (6.38:1) sí cumple. */
+.btn.btn-info {
+    background-color: #1c6ea4;
+    border-color: #195f8f;
+}
+
+.btn.btn-info:hover,
+.btn.btn-info:focus {
+    background-color: #17588a;
+    border-color: #144d78;
+}
+
+/* ============================================
+   TABLAS - Área táctil de botones de acción (a11y)
+   ============================================ */
+
+/* Botones icon-only en btn-group (ver/editar/eliminar, etc.) en tablas de
+   todos los módulos. Tamaño fijo (no solo min-*) evita que flex-shrink
+   achique el ancho sin achicar el alto, dejando el botón alargado.
+   Solo en touch (pointer: coarse): con mouse, 44px descuadra los botones
+   compactos de las tablas. */
+@media (pointer: coarse) {
+    .btn-group>.btn-sm {
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Botones de acción sueltos en el header de una card (ej. detalle de venta:
+       Imprimir / Eliminar / Volver). No van en btn-group, así que no los cubre
+       la regla de arriba; solo se garantiza el alto táctil mínimo. */
+    .card-tools .btn-sm {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+    }
+}
+
+/* ============================================
+   SIDEBAR - Contraste del ítem activo (a11y)
+   ============================================ */
+
+/* AdminLTE aplica texto blanco sobre #007bff (3.97:1) al link activo del
+   menú lateral vía `.sidebar-dark-primary .nav-sidebar>.nav-item>.nav-link.active`
+   / `.sidebar-light-primary ...` (especificidad 0,4,0) — un selector con la misma
+   especificidad pero sin el skin (0,3,0) no la supera. Se replica el prefijo de
+   clase del skin para igualar especificidad y ganar por orden de carga. */
+.sidebar-dark-primary .nav-sidebar>.nav-item>.nav-link.active,
+.sidebar-light-primary .nav-sidebar>.nav-item>.nav-link.active {
+    background-color: #0056b3;
+}
+
+/* ============================================
+   SELECTOR DE FECHA - Botón accesible (a11y)
+   ============================================ */
+
+/* Botón real (en vez de div con onclick) para abrir showPicker() en
+   inputs type="date". La clase .input-group-text ya le da la apariencia
+   correcta (fondo, borde, padding); solo se ajusta el cursor y el foco. */
+[data-toggle="date-picker"] {
+    cursor: pointer;
+}
+
+[data-toggle="date-picker"]:focus {
+    outline: 2px solid #007bff;
+    outline-offset: -2px;
+}
+
+/* ============================================
+   MENÚ DE USUARIO (navbar) - Foco accesible (a11y)
+   ============================================ */
+
+/* AdminLTE resetea `.btn:focus { outline: 0; box-shadow: none }` de forma
+   global, dejando "Ver perfil" y "Cerrar sesión" sin indicador de foco
+   visible al navegar con teclado. Se restaura el foco solo en este menú. */
+.user-menu .dropdown-menu .btn:focus {
+    outline: 2px solid #007bff;
+    outline-offset: 2px;
+}
+
+/* AdminLTE colorea "Ver perfil"/"Cerrar sesión" con #6c757d sobre #f8f9fa
+   (contraste 4.44:1), por debajo del umbral AA de 4.5:1. Se oscurece el
+   texto sin cambiar el fondo para cumplir contraste sin alterar el estilo. */
+.user-menu .dropdown-menu .user-footer .btn-default {
+    color: #56606a;
+}
+
+/* ============================================
+   TEXTO MUTED EN FILAS ZEBRA (a11y)
+   ============================================ */
+
+/* `.text-muted` (#6c757d) da 4.69:1 sobre blanco, pero baja a 3.96:1 sobre
+   las filas impares de `.table-striped` (rgba(0,0,0,.05) ≈ #f2f2f2) — falla
+   WCAG AA. Se oscurece a #5a6268 (~4.8:1) solo dentro de tablas zebra.
+   Afecta detalle/anulación de venta (código y descripción del ítem). */
+.table-striped tbody .text-muted,
+.table-striped tbody .small.text-muted,
+.table-striped tbody small.text-muted,
+table.dataTable tbody tr .text-muted {
+    color: #5a6268 !important;
+}
+
+/* ============================================
+   TEXTO DE ESTADO Y SECUNDARIO (a11y)
+   ============================================ */
+
+/* `.text-success` (#28a745) da 3.13:1 sobre blanco y `.text-secondary` /
+   `.text-sm` gris (#6c757d) 4.37:1 sobre #f7f7f7 — fallan WCAG AA. En oscuro
+   `.text-success` y `.text-danger` caen a 3.01:1 y 2.08:1 sobre #3f474e.
+   Afecta a Inventario (ajustes de stock y enlace "Ver todos"). */
+.text-success {
+    color: #1e7e34 !important;
+}
+
+a.text-secondary,
+.text-sm.text-secondary {
+    color: #5a6268 !important;
+}
+
+/* `.btn-outline-warning` (#ffc107 sobre blanco) da 1.63:1. Texto y borde pasan
+   a #856404 (~6.8:1) en claro; al pasar el cursor recupera el relleno amarillo
+   con texto oscuro. */
+body:not(.dark-mode) .btn-outline-warning:not(:hover):not(:focus) {
+    color: #856404;
+    border-color: #856404;
+}
+
+/* El azul activo de Bootstrap (#007bff) da 3.97:1 con texto blanco en ambos temas. */
+div.dt-button-collection .dropdown-item.active,
+div.dt-button-collection .dropdown-item:active {
+    background-color: #0056b3;
+    color: #fff;
+}

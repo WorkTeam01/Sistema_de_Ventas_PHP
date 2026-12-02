@@ -13,7 +13,10 @@
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/lib/fontawesome/all.min.css">
     <!-- Theme style -->
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/lib/adminlte/adminlte.min.css">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/css/core/ui-components.css?v=<?= APP_VERSION ?>">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/core/components.css?v=<?= APP_VERSION ?>">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/core/a11y-contrast.css?v=<?= APP_VERSION ?>">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/core/dark-mode.css?v=<?= APP_VERSION ?>">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/core/theme-toggle.css?v=<?= APP_VERSION ?>">
     <!-- SweetAlert2 -->
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/plugins/sweetalert2/sweetalert2.min.css">
     <script src="<?= BASE_URL ?>/js/plugins/sweetalert2/sweetalert2.min.js"></script>
@@ -55,20 +58,21 @@
     </script>
 </head>
 
-<body class="hold-transition sidebar-mini layout-fixed">
+<body class="hold-transition sidebar-mini">
     <script>
-        // Aplicar la configuración del tema instantáneamente para evitar parpadeo blanco (FOUC)
-        var savedTheme = localStorage.getItem('controlSidebarSettings');
-        if (savedTheme) {
+        // Aplica el tema antes de pintar para evitar el parpadeo. Migra la preferencia del antiguo panel de configuración.
+        (function() {
             try {
-                var settings = JSON.parse(savedTheme);
-                if (settings && settings.body_class) {
-                    // Evitar que el panel de control se quede abierto si se guardó por error
-                    var cleanBodyClass = settings.body_class.replace('control-sidebar-slide-open', '').trim();
-                    document.body.className = cleanBodyClass;
+                var theme = localStorage.getItem('app-theme');
+                if (theme === null) {
+                    var legacy = JSON.parse(localStorage.getItem('controlSidebarSettings') || 'null');
+                    theme = legacy && /\bdark-mode\b/.test(legacy.body_class || '') ? 'dark' : 'light';
+                    localStorage.setItem('app-theme', theme);
+                    localStorage.removeItem('controlSidebarSettings');
                 }
+                if (theme === 'dark') document.body.classList.add('dark-mode');
             } catch (e) {}
-        }
+        })();
     </script>
     <div class="wrapper">
 
@@ -96,9 +100,9 @@
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" data-widget="control-sidebar" data-slide="true" href="#" role="button" aria-label="Abrir panel de configuración">
-                        <i class="fas fa-th-large"></i>
-                    </a>
+                    <button type="button" id="themeToggle" class="nav-link btn btn-link theme-toggle-nav" aria-label="Cambiar a modo oscuro" aria-pressed="false">
+                        <i class="fas fa-moon" aria-hidden="true"></i>
+                    </button>
                 </li>
 
                 <!-- Separador visible solo en desktop -->

@@ -1,0 +1,79 @@
+/**
+ * Interruptor de tema
+ *
+ * Botón sol/luna de la barra superior, transición entre temas (clase temporal
+ * `html.theme-transition`, puesta por theme-toggle.js) y animación del icono.
+ */
+
+/* ============================================
+   HEADER - Interruptor de tema
+   ============================================ */
+
+/* Botón dentro de la barra: sin borde ni fondo propios, con foco visible */
+.navbar .theme-toggle-nav {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    text-decoration: none;
+}
+
+.navbar .theme-toggle-nav:focus-visible {
+    outline: 2px solid #0056b3;
+    outline-offset: -2px;
+}
+
+/* Transición entre temas: solo mientras dura el cambio (clase puesta por theme-toggle.js),
+   para que no afecte a la interacción normal ni a la carga inicial */
+html.theme-transition body,
+html.theme-transition body *,
+html.theme-transition body *::before,
+html.theme-transition body *::after {
+    transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease,
+        box-shadow 0.35s ease, fill 0.35s ease, stroke 0.35s ease !important;
+}
+
+/* Icono del interruptor: gira y aparece al cambiar de sol a luna */
+.theme-toggle-nav i {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.theme-toggle-nav:hover i {
+    transform: rotate(20deg) scale(1.15);
+}
+
+.theme-toggle-nav i.theme-icon-swap {
+    animation: theme-icon-swap 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes theme-icon-swap {
+    from {
+        opacity: 0;
+        transform: rotate(-120deg) scale(0.3);
+    }
+
+    to {
+        opacity: 1;
+        transform: rotate(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html.theme-transition body,
+    html.theme-transition body *,
+    html.theme-transition body *::before,
+    html.theme-transition body *::after {
+        transition: none !important;
+    }
+
+    .theme-toggle-nav i,
+    .theme-toggle-nav:hover i {
+        transition: none;
+        transform: none;
+    }
+
+    .theme-toggle-nav i.theme-icon-swap {
+        animation: none;
+    }
+}

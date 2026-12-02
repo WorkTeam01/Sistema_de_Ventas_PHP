@@ -1,0 +1,319 @@
+/**
+ * Modo oscuro (`body.dark-mode`)
+ *
+ * Overrides sobre AdminLTE dark y sobre las reglas de components.css y
+ * a11y-contrast.css. Debe cargarse después de ambos. El botón y la animación del
+ * cambio de tema están en theme-toggle.css.
+ */
+
+/* ============================================
+   SELECT2 - Modo oscuro
+   ============================================ */
+
+/* Estilos para modo oscuro */
+.dark-mode .select2-container--bootstrap4 .select2-selection {
+    background-color: #343a40;
+    border-color: #6c757d;
+    color: #fff;
+}
+
+/* El tema `select2-bootstrap4.min.css` carga DESPUÉS de este archivo y pinta el
+   valor seleccionado con #495057 vía `.select2-container--bootstrap4
+   .select2-selection--single .select2-selection__rendered` (0,3,0) — sobre el
+   fondo oscuro #343a40 da 1.4:1. Hay que igualar `--single`/`--multiple` y
+   anteponer `.dark-mode` (0,4,0) para ganarle por especificidad. */
+.dark-mode .select2-container--bootstrap4 .select2-selection--single .select2-selection__rendered,
+.dark-mode .select2-container--bootstrap4 .select2-selection--multiple .select2-selection__rendered {
+    color: #fff;
+}
+
+/* Mismo problema con el placeholder del select vacío (#6c757d → ~3.9:1). Se
+   aclara a #adb5bd (~5.6:1) sin igualar el blanco del valor seleccionado. */
+.dark-mode .select2-container--bootstrap4 .select2-selection--single .select2-selection__placeholder {
+    color: #adb5bd;
+}
+
+.dark-mode .select2-container--bootstrap4 .select2-dropdown {
+    background-color: #343a40;
+    border-color: #6c757d;
+}
+
+/* La flecha es un triángulo de bordes; el tema le pone el color del fondo del campo (#343a40) y desaparece. */
+.dark-mode .select2-container--bootstrap4 .select2-selection--single .select2-selection__arrow b,
+.dark-mode .select2-container--bootstrap4.select2-container--open .select2-selection--single .select2-selection__arrow b {
+    border-top-color: #fff;
+}
+
+.dark-mode .select2-container--bootstrap4 .select2-results__option {
+    color: #fff;
+}
+
+.dark-mode .select2-container--bootstrap4 .select2-results__option--highlighted {
+    background-color: #0056b3;
+    color: #fff;
+}
+
+.dark-mode .select2-container--bootstrap4 .select2-search__field {
+    background-color: #454d55;
+    border-color: #6c757d;
+    color: #fff;
+}
+
+/* Modo oscuro para tooltips */
+.dark-mode .tooltip .tooltip-inner {
+    background-color: #454d55;
+    color: #fff;
+}
+
+.dark-mode .tooltip .arrow::before {
+    border-top-color: #454d55;
+}
+
+/* El default de AdminLTE en modo oscuro (#869099 sobre #343a40, 3.54:1;
+   #007bff sobre #343a40, 2.89:1) tampoco cumple 4.5:1. */
+body.dark-mode .main-footer,
+body.dark-mode .main-footer strong {
+    color: #ced4da;
+}
+
+body.dark-mode .main-footer .text-decoration-none {
+    color: #6ea8fe;
+}
+
+/* ============================================
+   DARK MODE - Contraste de texto de color (a11y)
+   ============================================ */
+
+/* Los overrides de arriba oscurecen azul/cyan asumiendo fondo claro. En
+   `body.dark-mode` (fondo ~#343a40) ese #0056b3 baja a ~1.2:1 — peor que el
+   default de AdminLTE. Sobre fondo oscuro hay que ACLARAR, no oscurecer:
+   se usan azules/cyan claros (#9ec5fe / #6edff6) validados ≥4.5:1 tanto sobre
+   el fondo de card (#343a40) como sobre el header/breadcrumb más claro
+   (#454d55) de AdminLTE dark. El `!important` replica el de
+   `.text-primary`/`.text-info` para ganarle a esas reglas y a AdminLTE. */
+body.dark-mode .text-primary,
+body.dark-mode .breadcrumb-item>a,
+body.dark-mode .page-link,
+body.dark-mode .card-primary.card-outline-tabs .nav-link {
+    color: #9ec5fe !important;
+}
+
+body.dark-mode .text-info,
+body.dark-mode .card-info.card-outline-tabs .nav-link {
+    color: #6edff6 !important;
+}
+
+/* La pestaña activa usa #495057 (neutro oscuro) para el modo claro; sobre el
+   fondo de card oscuro (#343a40) queda en 1.4:1. */
+body.dark-mode .card-outline-tabs .nav-link.active {
+    color: #e9ecef !important;
+}
+
+body.dark-mode .btn-outline-primary:not(.active) {
+    color: #9ec5fe;
+    border-color: #9ec5fe;
+}
+
+/* Pestañas inactivas de danger/success: #dc3545 y #28a745 sobre #343a40 no
+   llegan a 4.5:1; se aclaran. */
+body.dark-mode .card-danger.card-outline-tabs .nav-link:not(.active) {
+    color: #ea868f !important;
+}
+
+body.dark-mode .card-success.card-outline-tabs .nav-link:not(.active) {
+    color: #75b798 !important;
+}
+
+body.dark-mode .breadcrumb-item.active {
+    color: #ced4da;
+}
+
+/* AdminLTE dark repinta `.btn-success` a #00bc8c (teal), texto blanco 2.44:1.
+   Se vuelve al verde oscuro de la versión clara (#1e7e34 → 4.9:1 con blanco),
+   que además encaja mejor sobre fondo oscuro. */
+body.dark-mode .btn-success {
+    background-color: #1e7e34;
+    border-color: #1c7430;
+}
+
+body.dark-mode .btn-success:hover,
+body.dark-mode .btn-success:focus {
+    background-color: #19692c;
+    border-color: #171f28;
+}
+
+/* AdminLTE dark repinta `.btn-danger` a #e74c3c, texto blanco 3.82:1. Se vuelve
+   al rojo de Bootstrap (#c82333 → 4.5:1 con blanco). Acción destructiva
+   ("Eliminar venta", quitar ítem del carrito), por eso se cierra aquí y no
+   en el backlog. */
+body.dark-mode .btn-danger {
+    background-color: #c82333;
+    border-color: #bd2130;
+}
+
+body.dark-mode .btn-danger:hover,
+body.dark-mode .btn-danger:focus {
+    background-color: #a71d2a;
+    border-color: #a01b27;
+}
+
+/* AdminLTE dark repinta `.alert-danger` con fondo sólido #e74c3c y texto
+   blanco (3.82:1) — falla WCAG AA. Se oscurece al mismo rojo que `.btn-danger`
+   (#c82333 → 4.5:1 con blanco). Afecta el aviso de "Atención" en la anulación
+   de venta y cualquier alerta de error de la app en modo oscuro. */
+body.dark-mode .alert-danger {
+    background-color: #c82333;
+    border-color: #bd2130;
+    color: #fff;
+}
+
+body.dark-mode .alert-danger a:not(.btn),
+body.dark-mode .alert-danger .alert-link {
+    color: #fff;
+    text-decoration: underline;
+}
+
+body.dark-mode .table-striped tbody .text-muted,
+body.dark-mode .table-striped tbody .small.text-muted,
+body.dark-mode .table-striped tbody small.text-muted {
+    color: #adb5bd;
+}
+
+body.dark-mode .text-success {
+    color: #5dd879 !important;
+}
+
+body.dark-mode .text-danger {
+    color: #ffa3ab !important;
+}
+
+/* El rojo de Bootstrap (#dc3545) sobre el fondo oscuro de las tarjetas no llega a 4.5:1; mismo tono que .text-danger. */
+body.dark-mode .invalid-feedback {
+    color: #ffa3ab;
+}
+
+body.dark-mode a.text-secondary,
+body.dark-mode .text-sm.text-secondary {
+    color: #adb5bd !important;
+}
+
+body.dark-mode table.dataTable tbody tr .text-muted {
+    color: #adb5bd !important;
+}
+
+/* ============================================
+   DROPDOWNS DE DATATABLES BUTTONS (dark-mode)
+   ============================================ */
+
+/* Buttons pinta el contenedor `.dt-button-collection` en blanco y deja el
+   `.dropdown-menu` interior transparente; AdminLTE dark pone los ítems en
+   blanco, así que el menú "Reportes"/"Columnas" quedaba blanco sobre blanco. */
+body.dark-mode div.dt-button-collection {
+    background-color: #343a40;
+    border: 1px solid #6c757d;
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .5);
+}
+
+body.dark-mode div.dt-button-collection .dropdown-item {
+    color: #f8f9fa;
+}
+
+body.dark-mode div.dt-button-collection .dropdown-item:hover,
+body.dark-mode div.dt-button-collection .dropdown-item:focus {
+    background-color: #495057;
+    color: #fff;
+}
+
+/* ============================================
+   AVISO "COPIAR" DE DATATABLES BUTTONS (dark-mode)
+   ============================================ */
+
+/* El aviso de "Copiar" (`.dt-button-info`) lleva fondo blanco propio y
+   AdminLTE dark le pone el texto en blanco: ilegible. */
+body.dark-mode div.dt-button-info {
+    background-color: #343a40;
+    border: 1px solid #6c757d;
+    color: #f8f9fa;
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .5);
+}
+
+body.dark-mode div.dt-button-info h2 {
+    background-color: #3f474e;
+    border-bottom: 1px solid #6c757d;
+    color: #fff;
+}
+
+/* Barra superior en modo oscuro: AdminLTE deja `navbar-white` en blanco, así que se
+   pinta con la misma superficie que el pie y el menú lateral */
+body.dark-mode .main-header.navbar-white {
+    background-color: #343a40;
+    border-bottom-color: #4b545c;
+}
+
+body.dark-mode .navbar-light .navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+body.dark-mode .navbar-light .navbar-nav .nav-link:hover,
+body.dark-mode .navbar-light .navbar-nav .nav-link:focus {
+    color: #fff;
+}
+
+body.dark-mode .navbar-light .navbar-nav .nav-link .inter-brand-text,
+body.dark-mode .navbar-light .navbar-nav .nav-link .d-md-inline {
+    color: #ced4da;
+}
+
+body.dark-mode .navbar .border-left {
+    border-color: #4b545c !important;
+}
+
+body.dark-mode .navbar .theme-toggle-nav:focus-visible {
+    outline-color: #8ec5ff;
+}
+
+/* `.thead-light` de Bootstrap fija un fondo claro que no sigue al modo oscuro */
+body.dark-mode .table .thead-light th {
+    background-color: #3f474e;
+    border-color: #4b545c;
+    color: #e9ecef;
+}
+
+/* AdminLTE solo oscurece `.sidebar-dark-*`; el menú es `.sidebar-light-primary`
+   y quedaba blanco con el modo oscuro activo. */
+body.dark-mode .main-sidebar.sidebar-light-primary {
+    background-color: #343a40;
+}
+
+body.dark-mode .sidebar-light-primary .brand-link:not([class*=navbar]) {
+    background-color: #343a40;
+    border-bottom-color: #4b545c;
+}
+
+body.dark-mode .sidebar-light-primary .brand-link .brand-text,
+body.dark-mode .sidebar-light-primary .brand-link:hover {
+    color: #f8f9fa;
+}
+
+body.dark-mode .sidebar-light-primary .nav-sidebar > .nav-item > .nav-link,
+body.dark-mode .sidebar-light-primary .nav-treeview > .nav-item > .nav-link {
+    color: #d5dae0;
+}
+
+body.dark-mode .sidebar-light-primary .nav-sidebar > .nav-item:hover > .nav-link,
+body.dark-mode .sidebar-light-primary .nav-sidebar > .nav-item > .nav-link:focus {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+body.dark-mode .sidebar-light-primary .nav-sidebar > .nav-item > .nav-link.active {
+    color: #fff;
+}
+
+body.dark-mode .sidebar-light-primary .nav-header {
+    color: #ced4da;
+}
+
+body.dark-mode .sidebar-light-primary .nav-sidebar > .nav-item > .nav-link:focus-visible {
+    outline-color: #8ec5ff;
+}
