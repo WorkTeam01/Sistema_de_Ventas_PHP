@@ -3,7 +3,6 @@
 namespace App\Core;
 
 use App\Core\Auth;
-use App\Core\Database;
 
 /**
  * Clase base para todos los controladores MVC.
@@ -165,7 +164,7 @@ class Controller
      */
     protected function input(?string $key = null, mixed $default = null): mixed
     {
-        $data = array_merge($_GET ?? [], $_POST ?? []);
+        $data = array_merge($_GET, $_POST);
 
         if ($key === null) {
             return $this->sanitize($data);
@@ -263,8 +262,8 @@ class Controller
     }
 
     /**
-     * Devuelve un array con los datos de sesión y conexión PDO para inyectar en las vistas:
-     * URL, pdo, id_usuario_sesion, nombres_sesion, rol_sesion.
+     * Devuelve un array con los datos de sesión para inyectar en las vistas:
+     * URL, id_usuario_sesion, nombres_sesion, rol_sesion.
      *
      * @return array Datos de sesión listos para pasar a renderWithLayout().
      */
@@ -274,7 +273,6 @@ class Controller
         $usuario = Auth::user() ?? [];
         return [
             'URL'               => BASE_URL,
-            'pdo'               => Database::getInstance()->getConnection(),
             'id_usuario_sesion' => (int) ($usuario['id_usuario'] ?? 0),
             'nombres_sesion'    => $usuario['nombres'] ?? '',
             'rol_sesion'        => $usuario['rol'] ?? '',
