@@ -119,7 +119,10 @@ Ver más detalles en **Convenciones de Seguridad** de [AGENTS.md](AGENTS.md).
 composer test:unit        # suite Unit (rápida, lógica pura sin BD)
 composer test             # todas las suites (Unit + Integration)
 composer analyse          # PHPStan nivel 1; antes del PR, sin errores nuevos
+find public/js/core public/js/modules -name '*.js' -print0 | xargs -0 -n1 node --check   # sintaxis de JS, igual que el CI
 ```
+
+El `.editorconfig` del repo fija UTF-8, LF y 4 espacios (2 en json, yml y md): activa el soporte de EditorConfig en tu editor para que no reformatee archivos enteros.
 
 Si agregas lógica de negocio nueva en un modelo (validación, normalización, cálculo), agrégale un test en `tests/Unit/Models/` o `tests/Integration/Models/` siguiendo los tests existentes como referencia.
 

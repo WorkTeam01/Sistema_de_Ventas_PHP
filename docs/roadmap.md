@@ -34,70 +34,26 @@ retroactivos. El detalle vive en [CHANGELOG.md](../CHANGELOG.md)._
 18. **Ventas sin cliente + forma de pago único/mixto** — `tb_ventas.id_cliente`
     nullable ("Consumidor final"), selector único/mixto en el paso Cobro con
     `<template>`, método único no duplicable, vuelto intacto. → CHANGELOG 1.18.1
-19. **Auditoría de seguridad y lógica de negocio** — dos rondas de revisión con
-    subagentes (SQL/inputs, XSS, stock y dinero, auth/IDOR/CSRF) con 38
-    hallazgos: 16 corregidos en 1.18.2 (escalada de privilegios, revalidación de
-    cuenta/rol, scoping de reportes, códigos de producto, rate limit, stock y
-    precios negativos, histórico de ajustes, vendedor en factura, exports,
-    literales, filtros de fecha) y 10 derivados a spec. → CHANGELOG 1.18.2
-20. **Auditoría de seguridad e integridad (los 10 hallazgos derivados + endurecimiento)** —
-    reserva del `nro_venta` del POS por usuario (`tb_pos_reservas`) y carrito solo
-    del dueño, cobro y devolución idempotentes, `UNIQUE` en `nro_venta`/`nro_compra`
-    sin la FK invertida, montos en céntimos y vuelto acotado al efectivo, stock sin
-    escrituras pisadas (ajustes relativos, compras revertibles solo con stock),
-    devoluciones con tope y líneas repetidas, login con intentos en BD y
-    "recordarme" por dispositivo, reset sin enlace en pantalla, migraciones
-    reejecutables compatibles con MySQL 8.4 y actualización verificada desde 1.18.3;
-    pasada final de accesibilidad (axe-core, claro y oscuro) sobre las vistas tocadas.
-    → `specs/004-auditoria-seguridad-integridad/`
-21. **Ronda de correcciones 1.19.1** — compras y ajustes de inventario idempotentes ante doble
-    envío, texto guardado sin escape HTML (migración 015), sesiones cerradas al cambiar la
-    contraseña, `APP_TIMEZONE` aplicado a la sesión de MySQL, sidebar con permisos reales y
-    comentarios sin referencias a specs. Sin spec propia (sin cambios de esquema). → CHANGELOG 1.19.1
-22. **Ronda de correcciones y despliegue 1.19.2** — auditoría de solo lectura: exportación
-    CSV a prueba de fórmulas, XSS del saludo, portada de reportes con permisos propios, guard del
-    último superadmin, borrados idempotentes/JSON; seeder de producción, `RewriteBase` portable y
-    `docs/guides/despliegue.md`. Sin spec propia (sin cambios de esquema). → CHANGELOG 1.19.2
-23. **Reorganización de la documentación 1.19.3** — `docs/schema.md`, `app-flow.md` y `ux-brief.md`
-    generados con `/sdd:docs`; guías en `docs/guides/`; `AGENTS.md` y `CLAUDE.md` reducidos.
-    Sin spec propia (solo documentación). → CHANGELOG 1.19.3
-24. **Ronda a11y y hardening 1.19.4** — `/reports`, `/inventory` y `/errors/403` con 0 violaciones de
-    axe en claro y oscuro; desplegables y aviso de «Copiar» de DataTables Buttons legibles en oscuro;
-    CSV a prueba de fórmulas; se elimina `/profile/check-email`; contraseña actual para cambiar el correo;
-    guard del último superusuario por usuario; entradas con forma de array sin 500. Sin spec propia
-    (sin cambios de esquema). → CHANGELOG 1.19.4
-25. **Hardening de cabeceras, caché y escritura de modelos** →
-    [specs/005-hardening-cabeceras-proxy-modelos/](../specs/005-hardening-cabeceras-proxy-modelos/) —
-    PDF con `Cache-Control: private, no-store`; `Secure` y HSTS según el esquema de `APP_URL` (`X-Forwarded-*`
-    ignorado, sin soporte de proxies); `Auth::check()` una vez por petición; lista blanca de columnas en
-    `Model::create/update` (18 modelos, denegado por defecto); auditoría de escrituras de stock ampliada.
-    Sin cambios de esquema. → CHANGELOG 1.20.0
-26. **Demo, marca y nombre del producto** — `database/seed_demo.php` (minimarket con 6 meses de historial,
-    solo local), nombre configurable con `APP_NAME` («Operta»; sin la clave se mantiene «Sistema de Ventas»),
-    logotipo en `docs/brand/` y en la app (menú, login, favicon y PDF) y README reorganizado. Sin spec propia
-    (sin cambios de esquema). → CHANGELOG 1.21.0
-27. **Interruptor de tema en la barra superior** — se retira el panel de configuración (`control-sidebar`,
-    ~20 opciones sin nombre accesible ni auditoría); botón sol/luna con `aria-pressed`/`aria-label`, clave única
-    `app-theme` con migración del valor anterior, 0 violaciones de axe en dashboard y POS (claro y oscuro).
-    Sin spec propia (sin cambios de esquema). → CHANGELOG 1.21.0
-28. **Encabezado de factura y compra por `.env`** — `BUSINESS_ADDRESS`, `BUSINESS_PHONES` y `BUSINESS_CITY`
-    (`BusinessInfo`) en lugar del texto fijo de `InvoicePdf` y `PurchaseReportPdf`; sin la clave se conserva el
-    valor anterior. Verificado con los PDF reales (por defecto, personalizado y vacío). Sin spec propia
-    (sin cambios de esquema). → CHANGELOG 1.21.0
-
-29. **Ronda 1.21.1: correcciones, guardas y herramientas** — campos de texto con forma de array sin 500 (36 usos en 6
-    controladores), tests de arquitectura (CSRF en todo POST, sin `trim(input())`), PDF de venta como «Comprobante de venta»
-    sin datos fiscales, KPI del dashboard por rango de fechas con reloj inyectable. Herramientas: PHPStan 2.x nivel 1 con baseline, `composer audit` y
-    Dependabot (composer y actions) en CI, `setup-php` fijado por SHA; PHPMailer 7.0.2 → 7.5.0 (el audit
-    detectó 8 avisos en <7.4.0). Decisión (la constitución pide decidir toda librería nueva): PHPStan y Dependabot
-    solo existen en desarrollo/CI, no se despliegan ni tocan el runtime. Pint descartado (ver abajo). Sin spec
-    propia (sin cambios de esquema). → CHANGELOG 1.21.1
+19. **Auditoría de seguridad y lógica de negocio** — dos rondas con 38 hallazgos: 16 corregidos en 1.18.2 y 10 derivados a la spec 004. → CHANGELOG 1.18.2
+20. **Auditoría de seguridad e integridad** — los 10 hallazgos derivados más el endurecimiento de reservas del POS, idempotencia de cobro y devolución, montos en céntimos, stock sin escrituras pisadas, login y «recordarme» en BD y migraciones reejecutables. → `specs/004-auditoria-seguridad-integridad/`
+21. **Correcciones 1.19.1** — compras y ajustes idempotentes, texto sin escape HTML guardado, sesiones cerradas al cambiar la contraseña y `APP_TIMEZONE` aplicado a MySQL. Sin spec. → CHANGELOG 1.19.1
+22. **Correcciones y despliegue 1.19.2** — CSV a prueba de fórmulas, guard del último superadmin, borrados idempotentes, seeder de producción y `docs/guides/despliegue.md`. Sin spec. → CHANGELOG 1.19.2
+23. **Reorganización de la documentación 1.19.3** — `schema.md`, `app-flow.md` y `ux-brief.md` con `/sdd:docs`, guías en `docs/guides/`, `AGENTS.md` y `CLAUDE.md` reducidos. → CHANGELOG 1.19.3
+24. **Accesibilidad y hardening 1.19.4** — `/reports`, `/inventory` y `/errors/403` sin violaciones de axe (claro y oscuro), CSV a prueba de fórmulas, sin `/profile/check-email` y entradas con forma de array sin 500. Sin spec. → CHANGELOG 1.19.4
+25. **Hardening de cabeceras, caché y escritura de modelos** — PDF `no-store`, `Secure` y HSTS según `APP_URL`, `Auth::check()` una vez por petición, lista blanca de columnas en `Model::create/update`. → `specs/005-hardening-cabeceras-proxy-modelos/` · CHANGELOG 1.20.0
+26. **Demo, marca y nombre del producto** — `seed_demo.php`, nombre configurable con `APP_NAME` («Operta»), logotipo en `docs/brand/` y en la app. Sin spec. → CHANGELOG 1.21.0
+27. **Interruptor de tema en la barra superior** — reemplaza el panel de configuración; botón sol/luna accesible. Sin spec. → CHANGELOG 1.21.0
+28. **Encabezado de factura y compra por `.env`** — `BUSINESS_ADDRESS`, `BUSINESS_PHONES` y `BUSINESS_CITY`. Sin spec. → CHANGELOG 1.21.0
+29. **Ronda 1.21.1** — entradas con forma de array sin 500, tests de arquitectura (CSRF en todo POST), PDF «Comprobante de venta» sin datos fiscales, KPI del dashboard por rango de fechas, y PHPStan, `composer audit` y Dependabot en CI (solo desarrollo, no se despliegan). Sin spec. → CHANGELOG 1.21.1
 
 ## Siguiente 🔜
 
-- **Pendiente de spec** (no queda nada por flujo directo)
-  - `utf8` → `utf8mb4`: toca el esquema (SDD completo, con backup y cuidado de índices únicos `VARCHAR`).
-  - FR-17 de la spec 004 (el token de devolución se guarda al enviar): `/sdd:change` sobre esa spec.
+- **En curso**
+  - `utf8` → `utf8mb4` → [specs/006-utf8mb4/](../specs/006-utf8mb4/): spec, plan y 13 tareas aprobados (colación `utf8mb4_spanish_ci`, migración 016 reejecutable que aborta si el servidor no admite los índices más largos); falta implementar desde T1.
+- **Hecho y sin publicar** (para la próxima versión, ver `[Unreleased]` del CHANGELOG)
+  - Token de devolución emitido por el servidor → cambio CHG-1 de [specs/004-auditoria-seguridad-integridad/](../specs/004-auditoria-seguridad-integridad/) (T65): `validation.md` re-validada, 66 de 66 requisitos.
+  - CI en dos jobs (`Calidad y Unit`, `Integración`), lint de sintaxis de JS, `.editorconfig` y protección de `master`.
+  - Dependabot: `tecnickcom/tcpdf` 6.11.4 y `vlucas/phpdotenv` 5.8.1 fusionadas.
 
 ## Descartado ❌
 
@@ -106,8 +62,12 @@ retroactivos. El detalle vive en [CHANGELOG.md](../CHANGELOG.md)._
   gráficos del dashboard) y la 4.x obligaría a reescribir su configuración sin beneficio visible ni de seguridad.
   Quedan fijadas (ver `AGENTS.md`).
 
-- **Pint / PHP-CS-Fixer** — Pint 1.32 exige PHP ^8.3 y rompería el job con 8.2; el reformateo masivo no compensa
-  con un solo desarrollador. Reabrir si el mínimo sube a 8.3.
+- **Pint** — 1.32 exige PHP ^8.3 y rompería el job con 8.2. Reabrir si el mínimo sube a 8.3.
+- **PHP-CS-Fixer (PSR-12, solo comprobación)** — medido: `v3.95.33` se instala con `platform.php = 8.2.0`, pero 55 de 210
+  archivos PHP incumplen (≈530 líneas: `function_declaration`, `statement_indentation`, `method_argument_space`…). Pendiente
+  de decidir: corregirlos en un commit propio (con `.git-blame-ignore-revs`) y dejar el check estricto, o no adoptarlo.
+- **Un tercer job de CI solo para Unit** — la suite tarda 0,6 s; otro runner (~30 s) cuesta más. Unit corre dentro de
+  `Calidad y Unit`.
 - **Base común de PDF** — solo `InvoicePdf` y `PurchaseReportPdf` comparten configuración (≈13 líneas); `ReportPdf`
   es otro formato. No llega a tres copias.
 

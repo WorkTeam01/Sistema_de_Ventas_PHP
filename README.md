@@ -327,7 +327,7 @@ composer test:coverage    # con reporte de cobertura (requiere PCOV)
 composer analyse          # PHPStan nivel 1 sobre app/ (con baseline)
 ```
 
-CI con GitHub Actions en PHP 8.2 (el mínimo declarado). Ver [docs/guides/testing.md](docs/guides/testing.md) para convenciones de testing.
+CI con GitHub Actions en PHP 8.2 (el mínimo declarado): un job de calidad con la suite Unit y otro de integración con MariaDB. Ver [docs/guides/testing.md](docs/guides/testing.md) para convenciones de testing.
 
 ---
 

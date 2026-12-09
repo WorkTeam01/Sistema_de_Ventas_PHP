@@ -9,6 +9,19 @@ y este proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+### Corregido
+
+- Devoluciones: el formulario emite un token de un solo uso ligado a la sesión y a la venta, y el servidor solo acepta uno que él emitió o que ya pertenece a una devolución de esa venta (el reenvío sigue mostrando la original). Un token inventado o de otra venta se rechaza con un mensaje que pide reabrir el formulario, sin crear nada ni tocar el stock; antes un token de otra venta se informaba como «conflicto de cantidades».
+
+### Cambiado
+
+- CI en dos jobs: `Calidad y Unit` (validación de composer, audit, PHPStan, sintaxis de JS con `node --check` y tests unitarios, sin base de datos) e `Integración (PHP 8.2)` (suite de integración con MariaDB, solo si el primero pasa). `master` queda protegida contra force-push y borrado y exige esos checks.
+- Dependencias: `tecnickcom/tcpdf` 6.11.3 → 6.11.4 y `vlucas/phpdotenv` 5.6.3 → 5.8.1 (Dependabot).
+
+### Agregado
+
+- `.editorconfig` (UTF-8, LF, 4 espacios; 2 en json, yml y md).
+
 ## [1.21.1] - 2026-12-09
 
 Ronda de correcciones, herramientas y guardas. Sin cambios de esquema ni migraciones.
