@@ -83,7 +83,7 @@
                                                     </a>
                                                     <a href="<?= BASE_URL ?>/sales/invoice/<?= $id_venta ?>"
                                                         class="btn btn-success btn-sm" data-toggle="tooltip"
-                                                        title="Ver factura" target="_blank" aria-label="Ver factura">
+                                                        title="Ver comprobante" target="_blank" aria-label="Ver comprobante">
                                                         <i class="fas fa-print" aria-hidden="true"></i>
                                                     </a>
                                                     <?php if ($can['manage_sales']): ?>

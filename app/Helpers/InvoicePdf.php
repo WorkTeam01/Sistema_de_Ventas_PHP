@@ -3,22 +3,22 @@
 namespace App\Helpers;
 
 /**
- * Genera y emite directamente (inline) la factura PDF de una venta usando TCPDF.
+ * Genera y emite directamente (inline) el comprobante PDF de una venta usando TCPDF.
  *
- * Encapsula toda la configuración de TCPDF, la construcción del HTML de la factura
+ * Encapsula toda la configuración de TCPDF, la construcción del HTML del comprobante
  * y la adición del código QR, manteniendo al controlador libre de lógica de presentación PDF.
  */
 class InvoicePdf
 {
     /**
-     * Construye y emite el PDF de la factura directamente al navegador (inline).
+     * Construye y emite el PDF del comprobante directamente al navegador (inline).
      *
      * @param array $sale Datos de la venta (nro_venta, nombre_cliente, nit_ci_cliente,
      *                         fyh_creacion, items[]).
      * @param array $totals Totales calculados por Sale::computeInvoiceTotals():
      *                         total_pagado, ajuste, cantidad_total, total_unitarios.
      * @param string $vendedor Nombre del vendedor en sesión.
-     * @param int $id ID de la venta (usado en nombre de archivo y número de factura).
+     * @param int $id ID de la venta (usado en nombre de archivo y número de comprobante).
      */
     public static function generate(array $sale, array $totals, string $vendedor, int $id): void
     {
@@ -34,9 +34,9 @@ class InvoicePdf
         $pdf = new \TCPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, [215, 279], true, 'UTF-8', false);
         $pdf->setCreator(PDF_CREATOR);
         $pdf->setAuthor(APP_NAME);
-        $pdf->setTitle('Factura de venta');
-        $pdf->setSubject('Factura de venta');
-        $pdf->setKeywords('Factura de venta');
+        $pdf->setTitle('Comprobante de venta');
+        $pdf->setSubject('Comprobante de venta');
+        $pdf->setKeywords('Comprobante de venta');
         $pdf->setPrintHeader(false);
         $pdf->setPrintFooter(false);
         $pdf->setDefaultMonospacedFont(PDF_FONT_MONOSPACED);
@@ -68,7 +68,7 @@ class InvoicePdf
         $pdf->writeHTML($html, true, false, true, false, '');
         $pdf->RoundedRect(15, 80, 186, 15, 3.50, '1111', 'D');
 
-        $qrData = 'Factura del sistema de venta'
+        $qrData = 'Comprobante de venta'
             . "\nCliente: " . $nombreCliente
             . "\nNIT/CI: " . $nitCiCliente
             . "\nFecha: "  . $fecha
@@ -88,7 +88,7 @@ class InvoicePdf
     }
 
     /**
-     * Construye el HTML de la factura para ser renderizado por TCPDF.
+     * Construye el HTML del comprobante para ser renderizado por TCPDF.
      *
      * @param string $logoPath Ruta absoluta al logo.
      * @param int $id ID de la venta.
@@ -96,7 +96,7 @@ class InvoicePdf
      * @param string $nombreCliente Nombre del cliente.
      * @param string $nitCiCliente NIT/CI del cliente.
      * @param array $items Ítems del carrito.
-     * @param float $precioTotal Monto total de la factura.
+     * @param float $precioTotal Monto total del comprobante.
      * @param int $cantidadTotal Suma de cantidades.
      * @param float $totalUnitarios Suma de precios unitarios.
      * @param string $montoLiteral Monto en letras.
@@ -131,14 +131,12 @@ class InvoicePdf
         </td>
         <td style="width: 179px"></td>
         <td style="font-size: 16px; width: 300px"><br><br><br><br>
-            <b>Número factura: </b>' . $id . '<br>
-            <b>Número de autorización: </b>565586565
-            <p style="text-align: center"><b>ORIGINAL</b></p>
+            <b>Número de comprobante: </b>' . $id . '
         </td>
     </tr>
 </table>
 
-<p style="text-align: center; font-size: 25px"><b>FACTURA</b></p>
+<p style="text-align: center; font-size: 25px"><b>COMPROBANTE DE VENTA</b></p>
 
 <div>
     <table border="0" cellspacing="2">
@@ -242,7 +240,6 @@ class InvoicePdf
 =====================================<br>
 <b>Usuario: </b>' . htmlspecialchars($vendedor, ENT_QUOTES, 'UTF-8') . '
 <p style="text-align: center"></p>
-<p style="text-align: center">Esta factura contribuye al desarrollo del país, el uso ilícito de ésta será sancionado de acuerdo a la ley</p>
 <p style="text-align: center">Gracias por su preferencia</p>';
 
         return $html;

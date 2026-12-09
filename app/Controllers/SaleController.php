@@ -377,7 +377,7 @@ class SaleController extends Controller
     }
 
     /**
-     * Genera la factura PDF de una venta usando TCPDF.
+     * Genera el comprobante PDF de una venta usando TCPDF.
      * No usa renderWithLayout() — emite el PDF directamente inline vía InvoicePdf.
      *
      * @param int|null $id ID de la venta.
@@ -402,11 +402,11 @@ class SaleController extends Controller
         }
 
         if (!Auth::can('view_sales_all') && (int)$sale['id_usuario'] !== (int)Auth::user()['id_usuario']) {
-            $this->forbidden('No tienes permiso para ver esta factura.');
+            $this->forbidden('No tienes permiso para ver este comprobante.');
         }
 
         $totals = $saleModel->computeInvoiceTotals($sale['items'], (float)$sale['total_pagado']);
-        // El vendedor que consta en la factura es el de la venta, no quien la imprime.
+        // El vendedor que consta en el comprobante es el de la venta, no quien la imprime.
         $vendedor = $sale['nombre_vendedor'] ?? '—';
 
         InvoicePdf::generate($sale, $totals, $vendedor, $id);

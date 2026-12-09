@@ -38,8 +38,8 @@
                             </h2>
                             <div class="card-tools">
                                 <a href="<?= BASE_URL ?>/sales/invoice/<?= (int)$id_venta ?>" target="_blank"
-                                    class="btn btn-success btn-sm" aria-label="Imprimir factura">
-                                    <i class="fas fa-print" aria-hidden="true"></i><span class="d-none d-sm-inline ml-1"> Imprimir factura</span>
+                                    class="btn btn-success btn-sm" aria-label="Imprimir comprobante">
+                                    <i class="fas fa-print" aria-hidden="true"></i><span class="d-none d-sm-inline ml-1"> Imprimir comprobante</span>
                                 </a>
                                 <?php if ($can['manage_sales']): ?>
                                 <a href="<?= BASE_URL ?>/sales/delete/<?= (int)$id_venta ?>"
