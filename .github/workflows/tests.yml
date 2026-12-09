@@ -5,6 +5,9 @@ on:
     branches: [master]
   pull_request:
     branches: [master]
+  # Semanal: un aviso de seguridad nuevo o un cambio del runner se ve aunque nadie haya subido código.
+  schedule:
+    - cron: "0 12 * * 1"
 
 permissions:
   contents: read
@@ -16,11 +19,11 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        php-version: ["8.2", "8.5"]
-    name: Tests (PHP ${{ matrix.php-version }})
+    timeout-minutes: 15
+    # Versión mínima declarada en composer.json (require.php y config.platform.php): el CI prueba solo esa.
+    env:
+      PHP_VERSION: "8.2"
+    name: Tests (PHP 8.2)
 
     # MariaDB real: solo la usan los tests *MariaDbTest.php (funciones de fecha
     # como CURDATE()/NOW()/DATE_FORMAT() que SQLite in-memory no soporta). El
@@ -49,9 +52,9 @@ jobs:
         run: cp .env.testing.example .env.testing
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
-          php-version: ${{ matrix.php-version }}
+          php-version: ${{ env.PHP_VERSION }}
           extensions: pdo, pdo_sqlite, pdo_mysql, mbstring, gd, json, fileinfo
           coverage: none
           tools: composer:v2
@@ -64,11 +67,21 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
-          key: ${{ runner.os }}-php${{ matrix.php-version }}-composer-${{ hashFiles('**/composer.lock') }}
-          restore-keys: ${{ runner.os }}-php${{ matrix.php-version }}-composer-
+          key: ${{ runner.os }}-php${{ env.PHP_VERSION }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: ${{ runner.os }}-php${{ env.PHP_VERSION }}-composer-
 
       - name: Install dependencies
         run: composer install --prefer-dist --no-progress --no-interaction
+
+      # Los chequeos baratos van antes de los tests: fallan en segundos y no esperan a MariaDB.
+      - name: Validar composer.json y composer.lock
+        run: composer validate --no-check-publish
+
+      - name: Auditar dependencias
+        run: composer audit
+
+      - name: Análisis estático
+        run: composer analyse -- --no-progress
 
       - name: Run test suite
         run: vendor/bin/phpunit
