@@ -85,6 +85,14 @@ retroactivos. El detalle vive en [CHANGELOG.md](../CHANGELOG.md)._
     valor anterior. Verificado con los PDF reales (por defecto, personalizado y vacío). Sin spec propia
     (sin cambios de esquema). → CHANGELOG 1.21.0
 
+29. **Ronda 1.21.1: correcciones, guardas y herramientas** — campos de texto con forma de array sin 500 (36 usos en 6
+    controladores), tests de arquitectura (CSRF en todo POST, sin `trim(input())`), PDF de venta como «Comprobante de venta»
+    sin datos fiscales, KPI del dashboard por rango de fechas con reloj inyectable. Herramientas: PHPStan 2.x nivel 1 con baseline, `composer audit` y
+    Dependabot (composer y actions) en CI, `setup-php` fijado por SHA; PHPMailer 7.0.2 → 7.5.0 (el audit
+    detectó 8 avisos en <7.4.0). Decisión (la constitución pide decidir toda librería nueva): PHPStan y Dependabot
+    solo existen en desarrollo/CI, no se despliegan ni tocan el runtime. Pint descartado (ver abajo). Sin spec
+    propia (sin cambios de esquema). → CHANGELOG 1.21.1
+
 ## Siguiente 🔜
 
 - **Pendiente de spec** (no queda nada por flujo directo)
@@ -97,6 +105,19 @@ retroactivos. El detalle vive en [CHANGELOG.md](../CHANGELOG.md)._
   Bootstrap 4, y migrar a AdminLTE 4/Bootstrap 5 queda fuera de alcance. Chart.js 2.9.4 no lo usa AdminLTE (solo dos
   gráficos del dashboard) y la 4.x obligaría a reescribir su configuración sin beneficio visible ni de seguridad.
   Quedan fijadas (ver `AGENTS.md`).
+
+- **Pint / PHP-CS-Fixer** — Pint 1.32 exige PHP ^8.3 y rompería el job con 8.2; el reformateo masivo no compensa
+  con un solo desarrollador. Reabrir si el mínimo sube a 8.3.
+- **Base común de PDF** — solo `InvoicePdf` y `PurchaseReportPdf` comparten configuración (≈13 líneas); `ReportPdf`
+  es otro formato. No llega a tres copias.
+
+- **Regenerar `app-flow.md` y `ux-brief.md` por el cambio «factura» → «comprobante»** — son vistas derivadas de las
+  specs y la constitución, que siguen diciendo «factura»; regenerar no cambiaría el texto y tocar specs cerradas
+  las marcaría para revalidar. El cambio es solo de nomenclatura: se actualizarán al regenerar tras la próxima spec.
+- **Índices por fecha y quitar `DATE(col)`** — medido con `seed_demo` (1.456 ventas, 337 compras, MariaDB 10.4): todas
+  las consultas de período hacen recorrido completo (`type=ALL`) con o sin `DATE()`, ≈0,4 ms cada una; `fecha_compra`
+  ya es `date`. Sin un objetivo de tiempo no hay problema que justifique un índice (cambio de esquema, requeriría
+  spec). Reabrir si las tablas superan decenas de miles de filas.
 
 ## Backlog · ideas 💡
 

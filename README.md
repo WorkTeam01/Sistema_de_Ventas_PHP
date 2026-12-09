@@ -9,9 +9,9 @@
 
 **Sistema web de ventas e inventario para pequeñas y medianas empresas**
 
-Cubre el ciclo completo: punto de venta con facturación en PDF, compras a proveedores, control de inventario, reportes por período y acceso por roles y permisos.
+Cubre el ciclo completo: punto de venta con comprobantes en PDF, compras a proveedores, control de inventario, reportes por período y acceso por roles y permisos.
 
-![Versión](https://img.shields.io/badge/Versión-1.21.0-blue)
+![Versión](https://img.shields.io/badge/Versión-1.21.1-blue)
 ![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-5.7%2B-4479A1?logo=mysql&logoColor=white)
 ![AdminLTE](https://img.shields.io/badge/AdminLTE-3.2.0-3c8dbc)
@@ -30,21 +30,21 @@ Cubre el ciclo completo: punto de venta con facturación en PDF, compras a prove
 
 ## Características
 
-| Módulo              | Descripción                                                                                                       |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| **Almacén**         | Gestión de productos con stock, precios, imágenes y categorías                                                    |
-| **Ventas**          | POS wizard (Cliente → Carrito → Cobro), venta sin cliente ("Consumidor final"), cobro único/mixto y facturas PDF  |
-| **Compras**         | Registro de compras a proveedores con actualización automática de stock                                           |
-| **Devoluciones**    | Devoluciones parciales de ventas con reingreso de stock y registro de quién las hizo                              |
-| **Métodos de pago** | Catálogo configurable de formas de pago para el cobro único o mixto                                               |
-| **Inventario**      | Alertas de stock bajo, barras de progreso y ajustes manuales con historial                                        |
-| **Reportes**        | Ventas, compras, top productos y clientes por período; export PDF / CSV / Excel                                   |
-| **Auditoría**       | Registro de operaciones sensibles (creación, edición, eliminación, login, exportaciones y más) con KPIs y filtros |
-| **Clientes**        | Base de datos de clientes con historial de compras                                                                |
-| **Proveedores**     | Gestión de proveedores y datos de contacto                                                                        |
-| **Usuarios**        | Administración de cuentas con roles y permisos granulares                                                         |
-| **Permisos**        | Catálogo de permisos y asignación por rol (RBAC) desde la UI, sin editar el seeder                                |
-| **Perfil**          | Edición de datos y cambio de contraseña para cualquier rol                                                        |
+| Módulo              | Descripción                                                                                                          |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| **Almacén**         | Gestión de productos con stock, precios, imágenes y categorías                                                       |
+| **Ventas**          | POS wizard (Cliente → Carrito → Cobro), venta sin cliente ("Consumidor final"), cobro único/mixto y comprobantes PDF |
+| **Compras**         | Registro de compras a proveedores con actualización automática de stock                                              |
+| **Devoluciones**    | Devoluciones parciales de ventas con reingreso de stock y registro de quién las hizo                                 |
+| **Métodos de pago** | Catálogo configurable de formas de pago para el cobro único o mixto                                                  |
+| **Inventario**      | Alertas de stock bajo, barras de progreso y ajustes manuales con historial                                           |
+| **Reportes**        | Ventas, compras, top productos y clientes por período; export PDF / CSV / Excel                                      |
+| **Auditoría**       | Registro de operaciones sensibles (creación, edición, eliminación, login, exportaciones y más) con KPIs y filtros    |
+| **Clientes**        | Base de datos de clientes con historial de compras                                                                   |
+| **Proveedores**     | Gestión de proveedores y datos de contacto                                                                           |
+| **Usuarios**        | Administración de cuentas con roles y permisos granulares                                                            |
+| **Permisos**        | Catálogo de permisos y asignación por rol (RBAC) desde la UI, sin editar el seeder                                   |
+| **Perfil**          | Edición de datos y cambio de contraseña para cualquier rol                                                           |
 
 ---
 
@@ -60,7 +60,7 @@ Panel principal con KPIs del mes, flujo de ventas vs. compras, top productos y �
 
 ### Ventas
 
-Listado de ventas registradas, con acceso rápido al detalle, impresión de factura PDF y eliminación.
+Listado de ventas registradas, con acceso rápido al detalle, impresión de comprobante PDF y eliminación.
 
 ![Ventas](docs/screenshots/screenshot-pos.png)
 
@@ -89,7 +89,7 @@ Historial de compras a proveedores, con actualización automática de stock al r
 | **Backend**       | PHP 8.2+ — MVC custom con PSR-4 vía Composer (sin framework)                   |
 | **Base de datos** | MySQL 5.7+ / MariaDB 10.4+ con PDO y prepared statements                       |
 | **Frontend**      | AdminLTE 3.2.0, Bootstrap 4, jQuery, DataTables, SweetAlert2                   |
-| **PDF**           | TCPDF (`tecnickcom/tcpdf`) — facturas y reportes                               |
+| **PDF**           | TCPDF (`tecnickcom/tcpdf`) — comprobantes y reportes                           |
 | **Email**         | PHPMailer (`phpmailer/phpmailer`) — SMTP Gmail con App Password                |
 | **Testing**       | PHPUnit 11.x — suites Unit e Integration (SQLite in-memory); CI GitHub Actions |
 
@@ -170,7 +170,7 @@ DB_PASS=
 APP_URL=http://localhost/Sistema_de_Ventas_PHP/public
 APP_TIMEZONE=America/La_Paz   # también se aplica como zona horaria de la sesión de MySQL
 APP_NAME=Operta               # nombre del producto en el menú, el título, los PDF y los correos
-BUSINESS_ADDRESS="Av. Ejemplo 123"   # encabezado de la factura y del comprobante de compra (con espacios, entre comillas)
+BUSINESS_ADDRESS="Av. Ejemplo 123"   # encabezado del comprobante de venta y del comprobante de compra (con espacios, entre comillas)
 BUSINESS_PHONES="3000000 - 70000000"
 BUSINESS_CITY="SANTA CRUZ - BOLIVIA"
 APP_DEBUG=false
@@ -324,9 +324,10 @@ composer test             # todas las suites
 composer test:unit        # Unit — lógica pura, sin BD (rápido, ideal pre-commit)
 composer test:integration # Integration — SQLite in-memory
 composer test:coverage    # con reporte de cobertura (requiere PCOV)
+composer analyse          # PHPStan nivel 1 sobre app/ (con baseline)
 ```
 
-CI con GitHub Actions en PHP 8.2 y 8.5. Ver [docs/guides/testing.md](docs/guides/testing.md) para convenciones de testing.
+CI con GitHub Actions en PHP 8.2 (el mínimo declarado). Ver [docs/guides/testing.md](docs/guides/testing.md) para convenciones de testing.
 
 ---
 

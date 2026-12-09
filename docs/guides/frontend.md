@@ -96,3 +96,4 @@
 - No parches una regla de un selector base compartido (`.form-control`, `.btn`) para un síntoma local. Compara `getComputedStyle` con un hermano que sí se vea bien y acota el fix al selector del elemento roto.
 - Los tooltips de Bootstrap se pierden al paginar/ordenar/buscar en DataTables (las filas se reemplazan). Inicializa en un handler delegado `$(document).on('draw.dt', …)` **sin** `tooltip('dispose')` previo, comprobando `!$(this).data('bs.tooltip')`; sube la versión de cache-busting tras cambiar JS core.
 - Una plantilla HTML oculta con la misma clase que los items clonados rompe cualquier selector global por esa clase (conteos, guards): escopa los selectores al contenedor real (`'#contenedor .item'`).
+- Un PNG con esquinas redondeadas transparentes no lleva `elevation-*` de AdminLTE: `box-shadow` sombrea el rectángulo y deja un borde visible en modo claro. Usa `filter: drop-shadow(...)`, que sigue el canal alfa.

@@ -9,6 +9,40 @@ y este proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [1.21.1] - 2026-12-09
+
+Ronda de correcciones, herramientas y guardas. Sin cambios de esquema ni migraciones.
+
+### Actualización desde 1.21.0
+
+No hay migraciones. Tras desplegar el código: `composer install --no-dev` (PHPMailer sube a 7.5.0) y subir `APP_VERSION` a `1.21.1` en `.env`. El PDF de venta cambia de nombre visible a «Comprobante de venta»; el nombre del archivo descargado es el mismo.
+
+### Corregido
+
+- Los campos de texto de Categorías, Clientes, Proveedores, Roles, Permisos y Métodos de pago se leen con `postString()`: un campo enviado como array (`campo[]=x`) ya no responde 500.
+- El símbolo del menú lateral ya no marca un borde cuadrado en modo claro: la sombra `elevation-1` (`box-shadow`) se dibujaba sobre el cuadrado de la imagen y no sobre sus esquinas redondeadas; ahora usa `drop-shadow`, que sigue la forma.
+- El PDF de venta pasa a llamarse «Comprobante de venta»: se quitan el número de autorización fijo, la marca «ORIGINAL» y la leyenda fiscal, que no corresponden a un producto sin facturación fiscal (el nombre del archivo descargado no cambia).
+
+### Cambiado
+
+- Los KPI del dashboard de ventas (mes actual, mes anterior y hoy) calculan sus límites en PHP y consultan por rango `[inicio, fin)` en lugar de `YEAR()/MONTH()/CURDATE()` o `strftime`: una sola consulta para MySQL y SQLite, y los métodos aceptan una fecha base para probar los bordes (día 1, último día, diciembre→enero).
+- `Controller::sessionData()` ya no pasa `pdo` a las vistas, y `public/index.php` deja de definir globales que ninguna vista leía.
+
+### Seguridad
+
+- PHPMailer 7.0.2 → 7.5.0: `composer audit` reportó 8 avisos en versiones anteriores a 7.4.0 (inyección de cabeceras y direcciones, ReDoS en `html2text()`).
+
+### Herramientas
+
+- CI solo en PHP 8.2 (sin matriz), con `composer validate` antes de los tests, ejecución semanal programada y `timeout-minutes: 15`.
+- `config.platform.php = 8.2.0` en `composer.json`: las actualizaciones (manuales y de Dependabot) solo resuelven paquetes compatibles con PHP 8.2; Dependabot ignora el salto de major de `tecnickcom/tcpdf` (7.x es un paquete obsoleto que redirige a `tc-lib-pdf`).
+- PHPStan 2.4 (nivel 1 sobre `app/`, `composer analyse`) con baseline y paso en CI; `composer audit` en CI; Dependabot semanal para composer y GitHub Actions; `shivammathur/setup-php` fijado por SHA.
+
+### Pruebas
+
+- `PostRoutesCsrfAuditTest`: toda ruta POST debe validar el token CSRF, salvo los ocho `check*` de solo lectura.
+- `ControllerInputAuditTest`: prohíbe `trim($this->input(...))` en los controladores.
+
 ## [1.21.0] - 2026-12-02
 
 Marca Operta, interruptor de tema, división de assets y encabezado de PDF por `.env`. Sin cambios de esquema ni migraciones.
@@ -1186,7 +1220,8 @@ Opcionales en `.env` (valores por defecto si faltan): `LOGIN_MAX_PER_EMAIL`,
 - XSS almacenado por falta de `htmlspecialchars()` en varias vistas.
 - Contraseñas mostradas en texto plano en formularios de usuarios.
 
-[Unreleased]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.21.0...HEAD
+[Unreleased]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.21.1...HEAD
+[1.21.1]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.21.0...1.21.1
 [1.21.0]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.20.0...1.21.0
 [1.20.0]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.19.4...1.20.0
 [1.19.4]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.19.3...1.19.4

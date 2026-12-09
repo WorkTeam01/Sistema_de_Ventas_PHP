@@ -22,7 +22,7 @@ Solo el artefacto de producción, sin `docs/`, `specs/`, `tests/`, `.github/` ni
 (`.gitattributes` ya los marca con `export-ignore`):
 
 ```bash
-git archive --format=tar.gz -o sistema.tar.gz 1.21.0   # tag sin prefijo v
+git archive --format=tar.gz -o sistema.tar.gz 1.21.1   # tag sin prefijo v
 ```
 
 En el servidor: `composer install --no-dev --optimize-autoloader`. No subas `vendor/` de desarrollo ni `.env`.
@@ -90,10 +90,10 @@ DB_PASS=contraseña_fuerte
 APP_URL=https://tudominio.com        # sin /public si el docroot ya es public/
 APP_TIMEZONE=America/La_Paz
 APP_NAME=Operta                       # nombre en el menú, el título, los PDF y los correos; sin la clave se usa «Sistema de Ventas»
-BUSINESS_ADDRESS="Av. Ejemplo 123"     # dirección, teléfonos y ciudad del encabezado de factura y compra (entre comillas si llevan espacios)
+BUSINESS_ADDRESS="Av. Ejemplo 123"     # dirección, teléfonos y ciudad del encabezado del comprobante de venta y de compra (entre comillas si llevan espacios)
 BUSINESS_PHONES="3000000 - 70000000"
 BUSINESS_CITY="SANTA CRUZ - BOLIVIA"
-APP_VERSION=1.21.0                    # súbela en cada despliegue: invalida la caché de CSS/JS
+APP_VERSION=1.21.1                    # súbela en cada despliegue: invalida la caché de CSS/JS
 APP_DEBUG=false
 HSTS_MAX_AGE=86400                    # opcional; solo se envía si APP_URL es https://
 ```
@@ -153,7 +153,7 @@ un proxy todos los clientes compartirían el contador `LOGIN_MAX_PER_IP`.
 - [ ] Un `.php` subido a `uploads/products/` no se ejecuta
 - [ ] Cargado `seeder_produccion.sql` (no `seeder.sql`) y primer administrador creado
 - [ ] `APP_DEBUG=false`, HTTPS activo, `APP_URL` con `https://`
-- [ ] Login, venta de prueba, factura PDF y envío de correo de restablecimiento funcionan
+- [ ] Login, venta de prueba, comprobante PDF y envío de correo de restablecimiento funcionan
 - [ ] Primer backup hecho y **restauración probada**
 
 ## 9. Operación

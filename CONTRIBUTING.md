@@ -118,6 +118,7 @@ Ver más detalles en **Convenciones de Seguridad** de [AGENTS.md](AGENTS.md).
 ```bash
 composer test:unit        # suite Unit (rápida, lógica pura sin BD)
 composer test             # todas las suites (Unit + Integration)
+composer analyse          # PHPStan nivel 1; antes del PR, sin errores nuevos
 ```
 
 Si agregas lógica de negocio nueva en un modelo (validación, normalización, cálculo), agrégale un test en `tests/Unit/Models/` o `tests/Integration/Models/` siguiendo los tests existentes como referencia.
@@ -281,5 +282,5 @@ Los colaboradores que mergeen features significativas serán agregados a `README
 
 ---
 
-_Última actualización: 2026-12-02 — 1.21.0_
+_Última actualización: 2026-12-09 — 1.21.1_
 _Sigue las prácticas de AGENTS.md y CLAUDE.md — son la fuente de verdad._

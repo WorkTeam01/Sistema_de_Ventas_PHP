@@ -34,11 +34,17 @@ composer test:coverage    # con reporte de cobertura (requiere PCOV)
   | `ON UPDATE CURRENT_TIMESTAMP` | (omitir)           |
   | `ENGINE=InnoDB CHARSET=`      | (omitir)           |
 
+## Análisis estático
+
+`composer analyse` corre PHPStan nivel 1 sobre `app/` (`phpstan.neon`; las constantes del front controller viven en `phpstan-bootstrap.php`). `phpstan-baseline.neon` solo guarda lo deliberado; un error nuevo se corrige. CI lo ejecuta junto con `composer audit` antes de los tests.
+
 ## Tests de arquitectura
 
 - `StockWritesAuditTest`: lee el código de `app/` y falla si algo fuera de `Sale`, `SaleReturn`, `Purchase` y
   `StockAdjustment` contiene SQL que escribe `tb_almacen.stock` (`UPDATE … SET stock`, `INSERT … (stock)`, `REPLACE INTO`),
   o si otra clase además de `Product` declara `tb_almacen` como tabla.
+- `PostRoutesCsrfAuditTest`: lee `routes/web.php` y los controladores y falla si una ruta POST no llama a `validateCsrfOrFail()`/`validateCsrfOrFailJson()` (exentos: los `check*` de solo lectura, listados en el test).
+- `ControllerInputAuditTest`: falla si un controlador pasa `input()` directo a `trim()` (usar `postString()`/`getString()`).
 - `RoutesAuthOrderTest`: lee `routes/web.php` y falla si algún arreglo de middleware con `can:` no lleva `auth` antes.
 - `PdfResponseTest` y `SecurityHeadersTest`: cabeceras del PDF y decisión de `Secure`/HSTS (funciones puras; `X-Forwarded-*` no cuenta).
 - `ModelWhitelistTest` y `ModelWhitelistCoverageTest`: la lista blanca de `Model` y que los 18 modelos declaran listas
@@ -70,7 +76,10 @@ composer test:coverage    # con reporte de cobertura (requiere PCOV)
 
 ## CI (`.github/workflows/tests.yml`)
 
-Un único job `test`, matrix PHP 8.2/8.5 (el mínimo declarado y el último estable), que corre en cada push a `master` y cada PR:
+Un único job `test` en PHP 8.2 (el mínimo declarado; sin matriz por decisión de costo), que corre en cada push a `master`, cada PR y cada lunes (para detectar avisos de seguridad nuevos):
+
+- Antes de los tests: `composer validate` (detecta un `composer.lock` desfasado), `composer audit` y `composer analyse`; fallan en segundos.
+- `timeout-minutes: 15` evita que un servicio colgado consuma minutos.
 
 - Ejecuta `vendor/bin/phpunit` (suites `Unit` + `Integration` en un solo proceso). La suite completa
   son 1023 tests y tarda ~2 min en local con MariaDB real; no se filtra por diff ni se paraleliza — el coste real del pipeline es el provisioning del

@@ -9,9 +9,9 @@
 ## Proyecto
 
 Sistema de gestión de ventas con control de inventario, facturación, gestión de clientes y acceso por roles.
-Permite registrar ventas, compras a proveedores, gestionar el almacén y emitir facturas en PDF.
+Permite registrar ventas, compras a proveedores, gestionar el almacén y emitir comprobantes de venta en PDF.
 
-**Estado actual:** 1.21.0 — MVC completo, RBAC granular con gestión por UI, ventas/compras/dashboard scopeados por permiso y por usuario, devoluciones parciales, formas de pago + pago mixto, audit log, hardening de seguridad y accesibilidad (WCAG AA, claro y oscuro), moneda y zona horaria configurables por `.env`. Historial completo en [CHANGELOG.md](CHANGELOG.md); despliegue en [docs/guides/despliegue.md](docs/guides/despliegue.md).
+**Estado actual:** 1.21.1 — MVC completo, RBAC granular con gestión por UI, ventas/compras/dashboard scopeados por permiso y por usuario, devoluciones parciales, formas de pago + pago mixto, audit log, hardening de seguridad y accesibilidad (WCAG AA, claro y oscuro), moneda y zona horaria configurables por `.env`. Historial completo en [CHANGELOG.md](CHANGELOG.md); despliegue en [docs/guides/despliegue.md](docs/guides/despliegue.md).
 
 ---
 
@@ -74,7 +74,7 @@ Invariantes que el esquema no deja ver:
 
 - `tb_roles.permisos_version` se incrementa en `Role::syncPermissions()`; `Auth::check()` la compara con `$_SESSION['permisos_version']` para invalidar la caché de permisos.
 - `tb_ventas.total_pagado` se calcula en el servidor como `SUM(cantidad * precio_unitario)` de `tb_carrito`, nunca del POST; `tb_carrito.precio_unitario` es NULL mientras el carrito está en curso. La venta neta de un período es ventas menos devoluciones imputadas a ese período.
-- `tb_ventas.id_cliente` es opcional desde 1.18.1: las lecturas usan `LEFT JOIN` y las salidas (listado, detalle, delete, dashboard, factura PDF, activity log, exports) muestran "Consumidor final"/"—". `id_usuario` es NULL en ventas anteriores a 1.12.1.
+- `tb_ventas.id_cliente` es opcional desde 1.18.1: las lecturas usan `LEFT JOIN` y las salidas (listado, detalle, delete, dashboard, comprobante PDF, activity log, exports) muestran "Consumidor final"/"—". `id_usuario` es NULL en ventas anteriores a 1.12.1.
 - `tb_pagos`: una línea por método por venta; el vuelto nunca se persiste, se deriva con `SalePayment::vueltoFor()`. Solo los métodos `efectivo` admiten exceso.
 - `tb_pos_reservas`: `id_reserva` ES el `nro_venta` del POS; las filas nunca se borran (la secuencia no debe retroceder). Tras volver temporalmente a 1.18.3 (numera con MAX+1 e ignora esta tabla) hay que reejecutar la migración 011.
 - `tb_usuarios`: `email` se guarda en minúsculas; `reset_token` guarda el hash SHA-256. Las columnas `login_intentos`, `login_bloqueado_hasta`, `remember_token` y `remember_token_expiry` están obsoletas (sin uso desde la migración 013; se conservan para poder volver a 1.18.3).
@@ -119,7 +119,7 @@ Invariantes que el esquema no deja ver:
 - **Fat model:** la lógica de negocio vive en el modelo (hashing de contraseñas, validación de formato, normalización
   de campos, cálculos, reglas de integridad, transacciones); el controlador solo orquesta (leer input → llamar
   modelo → responder). Ejemplos representativos: `User::createUser()` encapsula `password_hash()`;
-  `Sale::computeInvoiceTotals()` calcula totales de factura y delega el PDF a `InvoicePdf::generate()` en
+  `Sale::computeInvoiceTotals()` calcula totales del comprobante y delega el PDF a `InvoicePdf::generate()` en
   `app/Helpers/`, manteniendo `SaleController::invoice()` en ~20 líneas; `Role::syncPermissions()` reemplaza el set
   de permisos de un rol dentro de una transacción (DELETE + INSERT + incremento de `permisos_version`), con rollback
   ante error. Los modelos también exponen queries enriquecidas para evitar joins manuales en el controlador
@@ -141,7 +141,7 @@ Invariantes que el esquema no deja ver:
 - Formularios que no deben procesarse dos veces y no tienen un identificador natural (ajuste de stock): token de un solo uso en sesión, `Auth::issueFormToken($scope)` al renderizar y `Auth::consumeFormToken($scope, $token)` justo antes de escribir; PHP serializa las peticiones de una misma sesión, así que no hay carrera. Si la idempotencia debe sobrevivir a la sesión, usar `token_formulario` UNIQUE como en devoluciones.
 - Stock: el decremento en `Sale::storeWithStock()` usa `AND stock >= ?` y verifica `rowCount() === 0` para rollback — nunca produce stock negativo
 - Totales: `Sale::storeWithStock()` congela `precio_unitario` por línea (desde `tb_almacen.precio_venta`) y calcula `total_pagado` como `SUM(cantidad * precio_unitario)` de `tb_carrito`, todo dentro de la transacción — ignorar siempre el valor del POST
-- Entradas: en controladores, los campos de texto se leen con `postString()`/`getString()` (devuelven `''` ante un array); un `trim($_POST['x'] ?? '')` revienta con `x[]=…` (TypeError → 500). Contraseñas: `postString('campo', false)`, sin `trim`.
+- Entradas: en controladores, los campos de texto se leen con `postString()`/`getString()` (devuelven `''` ante un array); un `trim($_POST['x'] ?? '')` revienta con `x[]=…` (TypeError → 500). Contraseñas: `postString('campo', false)`, sin `trim`. `ControllerInputAuditTest` prohíbe el patrón y `PostRoutesCsrfAuditTest` exige `validateCsrfOrFail()` en toda ruta POST (salvo los `check*` de solo lectura).
 - Errores: `display_errors=0` y `log_errors=1` al inicio de `public/index.php`; nunca mostrar rutas ni SQL al cliente.
 - Exportación: el CSV de reportes (`ReportController::csvCell()`) y el de DataTables (`datatables-csv-safe.js`) neutralizan las celdas que empiezan por `= + - @`; no exportes texto de usuario sin pasar por ahí. Las descargas con datos financieros llevan `Cache-Control: private, no-store`; los PDF se generan en memoria y se envían con `PdfResponse::send()` (nunca `Output('I')` de TCPDF, que escribe `Pragma: public`).
 - Cuenta: cambiar el correo exige la contraseña actual y anula `reset_token`; no se debe exponer ningún endpoint que diga si un correo ya existe. `UserController::update()` no deja degradar al único superusuario (`User::isLastSuperadminUser()`).
@@ -187,13 +187,16 @@ composer test             # todas las suites
 composer test:unit        # solo Unit (rápido, ideal pre-commit)
 composer test:integration # solo Integration (SQLite in-memory)
 composer test:coverage    # requiere PCOV o Xdebug
+composer analyse          # PHPStan nivel 1 sobre app/, con baseline
 ```
 
+- Versión mínima de PHP: `config.platform.php = 8.2.0` en `composer.json` hace que `composer update` y Dependabot solo resuelvan paquetes instalables en 8.2 (p. ej. PHPUnit 12 o Pint 1.32 exigen 8.3 y quedan fuera). Al subir el mínimo, cambia `platform.php`, `require.php` y la matriz del CI a la vez. `tecnickcom/tcpdf` 7.x es un paquete obsoleto que solo redirige a `tc-lib-pdf` (otra API): Dependabot lo ignora en major.
+- PHPStan 2.x (nivel 1, `phpstan.neon`): `phpstan-baseline.neon` solo recoge lo que es deliberado (hoy el `new static()` de `ActivityLog::record()`, que un test subclasea); un error nuevo se corrige, no se añade al baseline. Las constantes de `public/index.php` se declaran en `phpstan-bootstrap.php`: si añades una, replícala allí. Los archivos nuevos llevan `declare(strict_types=1)`; no se aplica en bloque a los existentes.
 - PHPUnit 11 con atributos (`#[DataProvider(...)]`). No se testean Controllers, Middleware, Vistas ni Router.
 - Al cambiar `database/schema.sql`, actualiza `tests/fixtures/schema.sqlite.sql` (tabla de equivalencias en [docs/guides/testing.md](docs/guides/testing.md)).
 - Todo test que resetee el singleton debe dejar SQLite inyectado (`Database::set(...)`), nunca solo `Database::reset()`.
 - Los tests `*MariaDbTest` usan MariaDB real solo para funciones de fecha del motor; no se ejecutan en paralelo (BD de test fija). Nunca calcules fechas límite con `date()` de PHP contra `NOW()` de la BD.
-- CI: un único job `test` (PHP 8.2/8.5, `mariadb:10.11`) en cada push a `master` y cada PR. Detalle: [docs/guides/testing.md](docs/guides/testing.md).
+- CI: un único job `test` (solo PHP 8.2, el mínimo declarado; `mariadb:10.11`; antes de los tests corre `composer validate`, `composer audit` y `composer analyse`) en cada push a `master`, cada PR y una vez por semana. Detalle: [docs/guides/testing.md](docs/guides/testing.md).
 
 ---
 
@@ -261,4 +264,4 @@ Comandos: `/sdd:constitution` · `/sdd:spec` · `/sdd:clarify` · `/sdd:plan` ·
 
 ---
 
-_Última actualización: 2026-12-02 — 1.21.0. Historial completo en [CHANGELOG.md](CHANGELOG.md)._
+_Última actualización: 2026-12-09 — 1.21.1. Historial completo en [CHANGELOG.md](CHANGELOG.md)._
