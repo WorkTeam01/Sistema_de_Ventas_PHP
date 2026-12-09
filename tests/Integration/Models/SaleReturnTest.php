@@ -324,6 +324,38 @@ final class SaleReturnTest extends TestCase
         $this->assertSame(7, $this->stock());
     }
 
+    public function test_register_rejects_a_token_that_belongs_to_another_sale(): void
+    {
+        $this->pdo->exec(
+            "INSERT INTO tb_ventas (nro_venta, id_cliente, id_usuario, total_pagado)
+             VALUES (11, 1, 1, 10.00)"
+        );
+        $token = SaleReturn::issueToken();
+        $this->pdo->prepare(
+            "INSERT INTO tb_devoluciones (nro_devolucion, id_venta, id_usuario, motivo, monto, token_formulario)
+             VALUES (50, 2, 1, 'De otra venta', 5.00, ?)"
+        )->execute([$token]);
+
+        $result = $this->returns->register(1, 'Token ajeno', [1 => 2], $token);
+
+        $this->assertFalse($result['ok']);
+        $this->assertSame('invalid_token', $result['error']);
+        $this->assertSame(7, $this->stock());
+        $this->assertSame(1, (int)$this->pdo->query(
+            'SELECT COUNT(*) FROM tb_devoluciones'
+        )->fetchColumn());
+    }
+
+    public function test_is_registered_only_matches_the_token_of_that_sale(): void
+    {
+        $token = SaleReturn::issueToken();
+        $this->returns->register(1, 'Con token', [1 => 1], $token);
+
+        $this->assertTrue($this->returns->isRegistered(1, $token));
+        $this->assertFalse($this->returns->isRegistered(2, $token));
+        $this->assertFalse($this->returns->isRegistered(1, SaleReturn::issueToken()));
+    }
+
     public function test_register_resolves_token_collision_by_returning_the_original(): void
     {
         $token = SaleReturn::issueToken();

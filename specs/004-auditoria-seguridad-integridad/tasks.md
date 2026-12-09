@@ -178,6 +178,11 @@ _Hallazgo H-1 de `validation.md`, encontrado en la demo manual del cierre._
 - [x] T64. Reenvío simultáneo de un cobro: en `Sale::storeWithStock`, cuando `PosReservation::isOpenFor` falla, volver a buscar la venta con una lectura nueva (fuera de la instantánea de la transacción) antes de responder `forbidden`; si existe y es del mismo usuario devolver `replayed` (sin tocar stock ni precios), si es de otro usuario `forbidden`, y si no existe `forbidden` como hoy. Test primero en `SaleRepositoryTest`: una subclase de `Sale` cuyo `findFinalized` devuelve `null` en la primera llamada (la instantánea vieja de la pestaña perdedora) y el dato real después, con la venta ya confirmada y la reserva liberada. (FR-5, FR-6)
       Done when: `composer test` verde con tests nuevos que fallan antes del cambio y pasan después: (a) misma persona, instantánea vieja → `replayed` con el `id_venta` original y stock y `tb_ventas` iguales; (b) otro usuario → `forbidden`; (c) reserva nunca abierta y sin venta → `forbidden`; la demo `evidence/demo-manual.py` ya no reporta el FAIL del paso 1 (dos envíos simultáneos desde dos pestañas dejan una sola venta y ninguna pestaña recibe «sin permisos»); `validation.md` actualizado (FR-6 PASS y H-1 cerrado).
 
+## M — Cambio CHG-1: token de devolución emitido por el servidor
+
+- [x] T65. Token de devolución emitido por el servidor (FR-17, FR-65, FR-66): `SaleReturnController::create()` emite el token con `Auth::issueFormToken` en un ámbito por venta y `store()` solo lo acepta si lo emitió esa sesión para esa venta o si ya pertenece a una devolución de esa venta (reenvío); si no, flash que pide reabrir el formulario, sin crear nada ni tocar stock. `SaleReturn::register` devuelve `invalid_token` cuando el token ya pertenece a una devolución de otra venta (hoy `conflict`). Tests primero: token inventado, token de otra venta, reenvío tras cerrar la sesión (se reconoce por la BD) y dos devoluciones parciales con tokens distintos.
+      Done when: `composer test` verde; reenviar la devolución con un token no emitido deja `tb_devoluciones` sin filas nuevas y el stock intacto; el reenvío del mismo token sigue mostrando la original.
+
 ## Feature closeout
 
 _Casillas fuera de la numeración `Tn` — no se implementan vía `/sdd:implement`. Dejar `<blank>` lo que dependa del proyecto._

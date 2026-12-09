@@ -78,11 +78,16 @@ class SaleReturnController extends Controller
                 'id_usuario' => $sale['id_usuario'],
                 'items' => $pendingItems,
                 'csrf_token' => Auth::generateCsrfToken(),
-                'form_token' => SaleReturn::issueToken(),
+                'form_token' => Auth::issueFormToken(self::tokenScope((int)$sale['id_venta'])),
                 'pageScripts' => ['/js/modules/returns/returns-create.js'],
                 'pageStyles' => ['/css/modules/returns/returns.css'],
             ]
         ));
+    }
+
+    private static function tokenScope(int $idVenta): string
+    {
+        return 'sale_return_' . $idVenta;
     }
 
     /**
@@ -142,13 +147,18 @@ class SaleReturnController extends Controller
         }
 
         $returnModel = new SaleReturn();
-        $formToken = trim((string)($_POST['form_token'] ?? ''));
-        $result = $returnModel->register(
-            $idVenta,
-            $motivo,
-            $quantitiesByProduct,
-            $formToken !== '' ? $formToken : null
-        );
+        $formToken = $this->postString('form_token');
+
+        // Solo vale un token que esta sesión emitió para esta venta; uno ya registrado en ella
+        // es un reenvío (se resuelve por la BD, aunque la sesión ya no lo recuerde)
+        $issued = Auth::consumeFormToken(self::tokenScope($idVenta), $formToken);
+        if (!$issued && !$returnModel->isRegistered($idVenta, $formToken)) {
+            $this->flash('El formulario venció o no es válido. Vuelva a abrir la devolución.', 'error');
+            $this->redirect(BASE_URL . '/returns/create?sale_id=' . $idVenta);
+            return;
+        }
+
+        $result = $returnModel->register($idVenta, $motivo, $quantitiesByProduct, $formToken);
 
         if ($result['ok'] && $result['replayed']) {
             $this->flash(
@@ -172,6 +182,7 @@ class SaleReturnController extends Controller
             'not_found' => 'No se encontró la venta.',
             'empty'     => 'No hay ítems para devolver.',
             'conflict'  => 'La cantidad excede el pendiente de devolución para algún ítem.',
+            'invalid_token' => 'El formulario no es válido. Vuelva a abrir la devolución.',
             default     => 'Error al registrar la devolución. Intente nuevamente.',
         };
         $this->flash($errorMessage, 'error');

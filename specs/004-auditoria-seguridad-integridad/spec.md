@@ -171,14 +171,21 @@ tb_carrito.nro_venta`; la migración la elimina). La integridad se mantiene así
   todas las unidades devueltas. Una venta con devoluciones sigue sin poder
   eliminarse (`isReferenced`).
 - FR-17: THE SYSTEM shall generar al abrir el formulario de devolución un token de
-  formulario aleatorio (distinto del token CSRF, que es único por sesión) y
-  guardarlo en una columna nueva `tb_devoluciones.token_formulario` (`CHAR(32)`
-  NULL, `UNIQUE`). IF se reenvía una devolución con un token ya registrado, THEN
+  formulario aleatorio (distinto del token CSRF, que es único por sesión), asociarlo
+  a la sesión y a la venta, y guardarlo con la devolución al registrarla en una
+  columna nueva `tb_devoluciones.token_formulario` (`CHAR(32)` NULL, `UNIQUE`). IF se reenvía una devolución con un token ya registrado, THEN
   THE SYSTEM shall no crear otra devolución ni reponer stock otra vez y mostrar el
   resultado de la devolución original; si dos reenvíos chocan con la clave única,
   el perdedor busca la original y la devuelve. Dos devoluciones parciales
   distintas, obtenidas abriendo el formulario dos veces (tokens distintos), siguen
   siendo válidas mientras no superen lo pendiente.
+- FR-65: IF se envía una devolución con un token que el servidor no emitió en esa
+  sesión para esa venta y que tampoco pertenece a una devolución ya registrada de
+  esa venta, THEN THE SYSTEM shall rechazarla sin crear nada ni tocar el stock, con un
+  mensaje que pida reabrir el formulario de devolución.
+- FR-66: IF el token enviado ya pertenece a una devolución de otra venta, THEN THE
+  SYSTEM shall rechazarla con el mismo mensaje de FR-65 y no con el de conflicto de
+  cantidades de FR-18.
 - FR-18: WHEN dos devoluciones de la misma venta se registran simultáneamente, THE
   SYSTEM shall procesarlas en serie: la segunda ve lo pendiente ya actualizado y,
   si pide más de lo pendiente, se rechaza con un mensaje de conflicto, sin error
@@ -739,3 +746,11 @@ EXISTS` y `TEXT` con default literal) → requisito nuevo → FR-57.
   por rango (fuera de rango → defecto) → FR-64; FR-33, FR-36 y FR-58 pasan a citar el
   valor por defecto. Las reglas de diseño (orden por `id`, `UNIQUE`, reloj de la BD)
   no son configurables.
+
+## Changes
+
+### CHG-1 — 2026-12-09 — Token de devolución emitido por el servidor
+
+- Type: modify
+- FRs: FR-17, FR-65, FR-66
+- Reason: el texto decía que el token se guardaba al abrir el formulario, pero se guardaba al enviar; el servidor aceptaba cualquier valor de 32 caracteres hexadecimales aunque no lo hubiera emitido y un token usado en otra venta se informaba como conflicto de cantidades.

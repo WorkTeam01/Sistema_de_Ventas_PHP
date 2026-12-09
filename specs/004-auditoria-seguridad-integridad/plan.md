@@ -44,7 +44,7 @@ existentes** están marcados con ⚠️.
 **Controladores** (solo orquestan, sin métodos nuevos)
 
 - `SaleController` → `create()` usa `PosReservation::openFor()`; `store()`/`cancel()`/`addToCart()`/`removeItem()` pasan el usuario y mapean códigos a `forbidden()`/flash; reenvío redirige a `/sales` (FR-1..FR-9)
-- `SaleReturnController` → `create()` emite el token; `store()` lo recibe (FR-17)
+- `SaleReturnController` → `create()` emite el token y lo asocia a la sesión y a la venta con `Auth::issueFormToken('sale_return_<id_venta>')`; `store()` lo recibe y rechaza uno no emitido o de otra venta con un mensaje que pide reabrir el formulario (FR-17, FR-65, FR-66; CHG-1)
 - `AuthController` → login con reserva atómica de intento y mensaje único; `sendResetLink()` con límites y sin enlace en pantalla (FR-33..FR-36)
 - `UserController` → `updatePassword()` exige contraseña actual; mínimo 8 (FR-31, FR-32)
 - `ProductController` → ficha sin stock editable, `ImageUpload`, ignora `image_text`, registra actividad (FR-19, FR-26, FR-40)
@@ -414,43 +414,44 @@ Convención de la spec: reglas en modelo → tests PHPUnit; lo que vive en `Auth
 
 ## Coverage table (FR → parte del plan)
 
-| FR                         | Parte                                                                                            |
-| -------------------------- | ------------------------------------------------------------------------------------------------ |
-| FR-1, FR-4                 | `PosReservation::isOpenFor`, `CartItem`, `SaleController`; algoritmo 2                           |
-| FR-2, FR-3                 | `PosReservation`, migración 011; algoritmo 1                                                     |
-| FR-5, FR-9                 | Migración 012, `schema.sql`/fixture; D-3; `Sale::storeWithStock`                                 |
-| FR-6                       | `Sale::storeWithStock`; algoritmo 3                                                              |
-| FR-7, FR-8                 | `CartItem::addItem`                                                                              |
-| FR-10, FR-11, FR-12, FR-52 | `Money`, `Sale::storeWithStock`, `SalePayment`; algoritmos 3 y 4                                 |
-| FR-13                      | `PaymentMethod::update`                                                                          |
-| FR-14                      | `Sale::computeInvoiceTotals`, `InvoicePdf`, `views/sales/show.php`                               |
-| FR-15, FR-16, FR-17, FR-18 | `SaleReturn`, `SaleReturnController`, migración 013; algoritmo 5                                 |
-| FR-53                      | `Sale::destroyWithStock`                                                                         |
-| FR-19, FR-54               | `Product`, `ProductController`, `StockAdjustment::registerInTransaction`                         |
-| FR-20, FR-21               | `StockAdjustment`, algoritmo 6                                                                   |
-| FR-22, FR-23, FR-25        | `Purchase`, migración 012                                                                        |
-| FR-24                      | `Product::isReferenced` / `getReferenceCount`                                                    |
-| FR-26                      | `ClientController`, `SupplierController`, `ProductController` (`ActivityLog::record`)            |
-| FR-27, FR-28               | `Report`, vista de reporte de ventas                                                             |
-| FR-29                      | `MonthSeries`, `DashboardController`, `Sale/Purchase::totalsByMonth`                             |
-| FR-30, FR-37, FR-58        | `Auth`, `RememberToken`, migración 013; algoritmo 9                                              |
-| FR-31, FR-32               | `UserController::updatePassword`, `User`                                                         |
-| FR-33, FR-34               | `AuthController::store`, `AuthAttempt`, `User::normalizeEmail`; algoritmo 7                      |
-| FR-35, FR-36               | `AuthController::sendResetLink`, `AuthAttempt`, migración 013; algoritmo 8                       |
-| FR-38                      | `Router` (D-11)                                                                                  |
-| FR-39                      | `Database`, `public/index.php`                                                                   |
-| FR-40                      | `ImageUpload`, `ProductController`, `.htaccess`                                                  |
-| FR-41                      | `EmailService`                                                                                   |
-| FR-42, FR-43               | Vistas de listados/detalles/POS, `views/returns/show.php`                                        |
-| FR-44, FR-45, FR-55        | `layouts/auth.php`, `errors/*`, `header.php`/`footer.php`                                        |
-| FR-46, FR-47, FR-56, FR-57 | Migraciones 011–014, edición de 002/003/006, `schema.sql`, fixture                               |
-| FR-48, FR-49, FR-50, FR-51 | Suite de tests, `tests.yml`, `RefreshDatabase`, fixture SQLite                                   |
-| FR-63                      | `.env.testing` local (T61), `RefreshMariaDatabase`                                               |
+| FR                         | Parte                                                                                                        |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| FR-1, FR-4                 | `PosReservation::isOpenFor`, `CartItem`, `SaleController`; algoritmo 2                                       |
+| FR-2, FR-3                 | `PosReservation`, migración 011; algoritmo 1                                                                 |
+| FR-5, FR-9                 | Migración 012, `schema.sql`/fixture; D-3; `Sale::storeWithStock`                                             |
+| FR-6                       | `Sale::storeWithStock`; algoritmo 3                                                                          |
+| FR-7, FR-8                 | `CartItem::addItem`                                                                                          |
+| FR-10, FR-11, FR-12, FR-52 | `Money`, `Sale::storeWithStock`, `SalePayment`; algoritmos 3 y 4                                             |
+| FR-13                      | `PaymentMethod::update`                                                                                      |
+| FR-14                      | `Sale::computeInvoiceTotals`, `InvoicePdf`, `views/sales/show.php`                                           |
+| FR-15, FR-16, FR-17, FR-18 | `SaleReturn`, `SaleReturnController`, migración 013; algoritmo 5                                             |
+| FR-65, FR-66               | `SaleReturn::register` (token de otra venta → `invalid_token`), `SaleReturnController`; algoritmo 5          |
+| FR-53                      | `Sale::destroyWithStock`                                                                                     |
+| FR-19, FR-54               | `Product`, `ProductController`, `StockAdjustment::registerInTransaction`                                     |
+| FR-20, FR-21               | `StockAdjustment`, algoritmo 6                                                                               |
+| FR-22, FR-23, FR-25        | `Purchase`, migración 012                                                                                    |
+| FR-24                      | `Product::isReferenced` / `getReferenceCount`                                                                |
+| FR-26                      | `ClientController`, `SupplierController`, `ProductController` (`ActivityLog::record`)                        |
+| FR-27, FR-28               | `Report`, vista de reporte de ventas                                                                         |
+| FR-29                      | `MonthSeries`, `DashboardController`, `Sale/Purchase::totalsByMonth`                                         |
+| FR-30, FR-37, FR-58        | `Auth`, `RememberToken`, migración 013; algoritmo 9                                                          |
+| FR-31, FR-32               | `UserController::updatePassword`, `User`                                                                     |
+| FR-33, FR-34               | `AuthController::store`, `AuthAttempt`, `User::normalizeEmail`; algoritmo 7                                  |
+| FR-35, FR-36               | `AuthController::sendResetLink`, `AuthAttempt`, migración 013; algoritmo 8                                   |
+| FR-38                      | `Router` (D-11)                                                                                              |
+| FR-39                      | `Database`, `public/index.php`                                                                               |
+| FR-40                      | `ImageUpload`, `ProductController`, `.htaccess`                                                              |
+| FR-41                      | `EmailService`                                                                                               |
+| FR-42, FR-43               | Vistas de listados/detalles/POS, `views/returns/show.php`                                                    |
+| FR-44, FR-45, FR-55        | `layouts/auth.php`, `errors/*`, `header.php`/`footer.php`                                                    |
+| FR-46, FR-47, FR-56, FR-57 | Migraciones 011–014, edición de 002/003/006, `schema.sql`, fixture                                           |
+| FR-48, FR-49, FR-50, FR-51 | Suite de tests, `tests.yml`, `RefreshDatabase`, fixture SQLite                                               |
+| FR-63                      | `.env.testing` local (T61), `RefreshMariaDatabase`                                                           |
 | FR-64                      | `Config::int`, `AuthSettings`, `AuthAttempt`, `User::storeResetToken`, `RememberToken`, `.env.example`; D-16 |
-| FR-59                      | Limpieza de comentarios en `app/` (commit aparte)                                                |
-| FR-60                      | `.claude/skills/code-review/`                                                                    |
-| FR-61                      | `AGENTS.md`, `CLAUDE.md`, `.env.example`                                                         |
-| FR-62                      | Migraciones 011–014, `preflight_004.sql`, `MigrationsUpgradeMariaDbTest`; sección Compatibilidad |
+| FR-59                      | Limpieza de comentarios en `app/` (commit aparte)                                                            |
+| FR-60                      | `.claude/skills/code-review/`                                                                                |
+| FR-61                      | `AGENTS.md`, `CLAUDE.md`, `.env.example`                                                                     |
+| FR-62                      | Migraciones 011–014, `preflight_004.sql`, `MigrationsUpgradeMariaDbTest`; sección Compatibilidad             |
 
 ## Constitution check
 

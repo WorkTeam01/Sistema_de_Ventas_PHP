@@ -117,6 +117,10 @@ class SaleReturn extends Model
             return $this->replayed($original);
         }
 
+        if ($token !== null && $this->tokenUsedByAnotherSale($idVenta, $token)) {
+            return ['ok' => false, 'error' => 'invalid_token'];
+        }
+
         $db = $this->db;
         $transactionStarted = false;
 
@@ -231,8 +235,12 @@ class SaleReturn extends Model
                 // Choque de clave única: o es el reenvío concurrente del mismo formulario
                 // (se devuelve el ganador) o el número temporal ya lo tomó otra devolución
                 $original = $token !== null ? $this->findByToken($idVenta, $token) : null;
-                return $original !== null
-                    ? $this->replayed($original)
+                if ($original !== null) {
+                    return $this->replayed($original);
+                }
+
+                return $token !== null && $this->tokenUsedByAnotherSale($idVenta, $token)
+                    ? ['ok' => false, 'error' => 'invalid_token']
                     : ['ok' => false, 'error' => 'conflict'];
             }
             $id = (int)$db->lastInsertId();
@@ -286,6 +294,20 @@ class SaleReturn extends Model
         // MySQL/MariaDB: 1062; SQLite no expone un código propio para UNIQUE, solo el texto
         return ($e->errorInfo[1] ?? null) === 1062
             || ($e->getCode() === '23000' && str_contains($e->getMessage(), 'UNIQUE constraint failed'));
+    }
+
+    /** Indica si ese token ya pertenece a una devolución de esa venta (un reenvío legítimo). */
+    public function isRegistered(int $idVenta, string $token): bool
+    {
+        return $this->findByToken($idVenta, $token) !== null;
+    }
+
+    private function tokenUsedByAnotherSale(int $idVenta, string $token): bool
+    {
+        return $this->query(
+            'SELECT 1 FROM tb_devoluciones WHERE token_formulario = ? AND id_venta <> ? LIMIT 1',
+            [$token, $idVenta]
+        ) !== [];
     }
 
     protected function findByToken(int $idVenta, string $token): ?array
