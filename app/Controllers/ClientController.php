@@ -6,7 +6,6 @@ use App\Core\Auth;
 use App\Core\Controller;
 use App\Models\ActivityLog;
 use App\Models\Client;
-use JetBrains\PhpStorm\NoReturn;
 
 class ClientController extends Controller
 {
@@ -35,10 +34,10 @@ class ClientController extends Controller
     {
         $this->validateCsrfOrFailJson();
 
-        $nombre_cliente = trim($this->input('nombre_cliente') ?? '');
-        $nit_ci_cliente = trim($this->input('nit_ci_cliente') ?? '');
-        $celular_cliente = trim($this->input('celular_cliente') ?? '');
-        $email_cliente = trim($this->input('email_cliente') ?? '');
+        $nombre_cliente = $this->postString('nombre_cliente');
+        $nit_ci_cliente = $this->postString('nit_ci_cliente');
+        $celular_cliente = $this->postString('celular_cliente');
+        $email_cliente = $this->postString('email_cliente');
 
         if ($nombre_cliente === '' || $nit_ci_cliente === '' || $celular_cliente === '' || $email_cliente === '') {
             $this->json(['success' => false, 'message' => 'Todos los campos son obligatorios.']);
@@ -129,10 +128,10 @@ class ClientController extends Controller
 
         $id = $id ?? (int)($_POST['id'] ?? 0);
 
-        $nombre_cliente = trim($this->input('nombre_cliente') ?? '');
-        $nit_ci_cliente = trim($this->input('nit_ci_cliente') ?? '');
-        $celular_cliente = trim($this->input('celular_cliente') ?? '');
-        $email_cliente = trim($this->input('email_cliente') ?? '');
+        $nombre_cliente = $this->postString('nombre_cliente');
+        $nit_ci_cliente = $this->postString('nit_ci_cliente');
+        $celular_cliente = $this->postString('celular_cliente');
+        $email_cliente = $this->postString('email_cliente');
 
         if ($id <= 0 || $nombre_cliente === '' || $nit_ci_cliente === '' || $celular_cliente === '' || $email_cliente === '') {
             $this->json(['success' => false, 'message' => 'Datos inválidos para actualizar el cliente.']);
@@ -237,10 +236,9 @@ class ClientController extends Controller
      * - true  → validación pasa (NIT/CI disponible)
      * - string → validación falla (mensaje de error)
      */
-    #[NoReturn]
     public function checkNitCi(): void
     {
-        $nit_ci = trim($this->input('nit_ci_cliente') ?? '');
+        $nit_ci = $this->postString('nit_ci_cliente');
         $id = $this->input('id');
 
         if ($id === '' || $id === 'null') {
@@ -268,10 +266,9 @@ class ClientController extends Controller
      * - true  → validación pasa (email disponible)
      * - string → validación falla (mensaje de error)
      */
-    #[NoReturn]
     public function checkEmail(): void
     {
-        $email = trim($this->input('email_cliente') ?? '');
+        $email = $this->postString('email_cliente');
         $id = $this->input('id');
 
         if ($id === '' || $id === 'null') {

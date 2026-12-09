@@ -34,7 +34,7 @@ class CategoryController extends Controller
     {
         $this->validateCsrfOrFailJson();
 
-        $nombre_categoria = trim($this->input('nombre_categoria') ?? '');
+        $nombre_categoria = $this->postString('nombre_categoria');
 
         if ($nombre_categoria === '') {
             $this->json(['success' => false, 'message' => 'El nombre de la categoría es obligatorio.']);
@@ -107,7 +107,7 @@ class CategoryController extends Controller
             return;
         }
 
-        $nombre_categoria = trim($this->input('nombre_categoria') ?? '');
+        $nombre_categoria = $this->postString('nombre_categoria');
 
         if ($nombre_categoria === '') {
             $this->json(['success' => false, 'message' => 'El nombre de la categoría es obligatorio.']);
@@ -150,7 +150,7 @@ class CategoryController extends Controller
      */
     public function checkNombre(): void
     {
-        $nombre_categoria = trim($this->input('nombre_categoria') ?? '');
+        $nombre_categoria = $this->postString('nombre_categoria');
         $id = $this->input('id');
         $excludeId = ($id !== null && $id !== '' && $id !== 'null') ? (int)$id : null;
 

@@ -34,9 +34,9 @@ class PermissionController extends Controller
     {
         $this->validateCsrfOrFailJson();
 
-        $clave = trim($this->input('clave') ?? '');
-        $descripcion = trim($this->input('descripcion') ?? '');
-        $modulo = trim($this->input('modulo') ?? '');
+        $clave = $this->postString('clave');
+        $descripcion = $this->postString('descripcion');
+        $modulo = $this->postString('modulo');
 
         if ($clave === '' || $descripcion === '' || $modulo === '') {
             $this->json(['success' => false, 'message' => 'Los campos Clave, Descripción y Módulo son obligatorios.']);
@@ -92,8 +92,8 @@ class PermissionController extends Controller
 
         $id = $id ?? (int)($_POST['id'] ?? 0);
 
-        $descripcion = trim($this->input('descripcion') ?? '');
-        $modulo = trim($this->input('modulo') ?? '');
+        $descripcion = $this->postString('descripcion');
+        $modulo = $this->postString('modulo');
 
         if ($id <= 0 || $descripcion === '' || $modulo === '') {
             $this->json(['success' => false, 'message' => 'Datos inválidos para actualizar el permiso.']);
@@ -134,7 +134,7 @@ class PermissionController extends Controller
      */
     public function checkClave(): void
     {
-        $clave = trim($this->input('clave') ?? '');
+        $clave = $this->postString('clave');
         $id = $this->input('id');
 
         if ($id === '' || $id === 'null') {

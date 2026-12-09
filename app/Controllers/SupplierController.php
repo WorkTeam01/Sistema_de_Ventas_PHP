@@ -34,10 +34,10 @@ class SupplierController extends Controller
     {
         $this->validateCsrfOrFailJson();
 
-        $nombre_proveedor = trim($this->input('nombre_proveedor') ?? '');
-        $empresa = trim($this->input('empresa') ?? '');
-        $celular = trim($this->input('celular') ?? '');
-        $direccion = trim($this->input('direccion') ?? '');
+        $nombre_proveedor = $this->postString('nombre_proveedor');
+        $empresa = $this->postString('empresa');
+        $celular = $this->postString('celular');
+        $direccion = $this->postString('direccion');
         $telefono = $this->input('telefono');
         $email = $this->input('email');
 
@@ -107,10 +107,10 @@ class SupplierController extends Controller
 
         $id = $id ?? (int)($_POST['id'] ?? 0);
 
-        $nombre_proveedor = trim($this->input('nombre_proveedor') ?? '');
-        $empresa = trim($this->input('empresa') ?? '');
-        $celular = trim($this->input('celular') ?? '');
-        $direccion = trim($this->input('direccion') ?? '');
+        $nombre_proveedor = $this->postString('nombre_proveedor');
+        $empresa = $this->postString('empresa');
+        $celular = $this->postString('celular');
+        $direccion = $this->postString('direccion');
         $telefono = $this->input('telefono');
         $email = $this->input('email');
 
@@ -209,7 +209,7 @@ class SupplierController extends Controller
      */
     public function checkNombre(): void
     {
-        $empresa = trim($this->input('empresa') ?? '');
+        $empresa = $this->postString('empresa');
         $id = $this->input('id');
 
         if ($id === '' || $id === 'null') {

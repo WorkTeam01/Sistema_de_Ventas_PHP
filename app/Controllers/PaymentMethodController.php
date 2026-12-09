@@ -40,8 +40,8 @@ class PaymentMethodController extends Controller
     {
         $this->validateCsrfOrFailJson();
 
-        $nombre = trim($this->input('nombre') ?? '');
-        $tipo   = trim($this->input('tipo') ?? '');
+        $nombre = $this->postString('nombre');
+        $tipo   = $this->postString('tipo');
 
         if ($nombre === '') {
             $this->json(['success' => false, 'message' => 'El nombre del método de pago es obligatorio.']);
@@ -126,8 +126,8 @@ class PaymentMethodController extends Controller
             $this->json(['success' => false, 'message' => 'No se encontró el método de pago solicitado.']);
         }
 
-        $nombre = trim($this->input('nombre') ?? $method['nombre']);
-        $tipo   = trim($this->input('tipo') ?? $method['tipo']);
+        $nombre = isset($_POST['nombre']) ? $this->postString('nombre') : $method['nombre'];
+        $tipo   = isset($_POST['tipo']) ? $this->postString('tipo') : $method['tipo'];
         $activo = $this->input('activo');
 
         if ($nombre === '') {
@@ -227,7 +227,7 @@ class PaymentMethodController extends Controller
      */
     public function checkNombre(): void
     {
-        $nombre = trim($this->input('nombre') ?? '');
+        $nombre = $this->postString('nombre');
         $id = $this->input('id');
         $excludeId = ($id !== null && $id !== '' && $id !== 'null') ? (int)$id : null;
 

@@ -35,7 +35,7 @@ class RoleController extends Controller
     {
         $this->validateCsrfOrFailJson();
 
-        $rol = trim($this->input('rol') ?? '');
+        $rol = $this->postString('rol');
 
         if ($rol === '') {
             $this->json(['success' => false, 'message' => 'El nombre del rol es obligatorio.']);
@@ -95,7 +95,7 @@ class RoleController extends Controller
         $this->validateCsrfOrFailJson();
 
         $id = $id ?? (int)($_POST['id'] ?? 0);
-        $rol = trim($this->input('rol') ?? '');
+        $rol = $this->postString('rol');
 
         if ($id <= 0 || $rol === '') {
             $this->json(['success' => false, 'message' => 'Datos inválidos para actualizar el rol.']);
@@ -139,7 +139,7 @@ class RoleController extends Controller
      */
     public function checkNombre(): void
     {
-        $rol = trim($this->input('rol') ?? '');
+        $rol = $this->postString('rol');
         $id = $this->input('id');
 
         if ($id === '' || $id === 'null') {
