@@ -17,13 +17,64 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Versión mínima declarada en composer.json (require.php y config.platform.php): el CI prueba solo esa.
+    env:
+      PHP_VERSION: "8.2"
+    name: Calidad y Unit
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: pdo, pdo_sqlite, mbstring, gd, json, fileinfo
+          coverage: none
+          tools: composer:v2
+
+      - name: Get Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
+
+      - name: Cache Composer dependencies
+        uses: actions/cache@v6
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-php${{ env.PHP_VERSION }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: ${{ runner.os }}-php${{ env.PHP_VERSION }}-composer-
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress --no-interaction
+
+      - name: Validar composer.json y composer.lock
+        run: composer validate --no-check-publish
+
+      - name: Auditar dependencias
+        run: composer audit
+
+      - name: Análisis estático
+        run: composer analyse -- --no-progress
+
+      # Solo sintaxis: las librerías copiadas (lib/, plugins/) no son código del proyecto.
+      - name: Sintaxis de JavaScript
+        run: find public/js/core public/js/modules -name '*.js' -print0 | xargs -0 -n1 node --check
+
+      # Sin BD ni .env: corre en menos de un segundo y falla antes de levantar MariaDB.
+      - name: Tests unitarios
+        run: composer test:unit
+
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # Versión mínima declarada en composer.json (require.php y config.platform.php): el CI prueba solo esa.
     env:
       PHP_VERSION: "8.2"
-    name: Tests (PHP 8.2)
+    name: Integración (PHP 8.2)
+    needs: quality
 
     # MariaDB real: solo la usan los tests *MariaDbTest.php (funciones de fecha
     # como CURDATE()/NOW()/DATE_FORMAT() que SQLite in-memory no soporta). El
@@ -73,15 +124,5 @@ jobs:
       - name: Install dependencies
         run: composer install --prefer-dist --no-progress --no-interaction
 
-      # Los chequeos baratos van antes de los tests: fallan en segundos y no esperan a MariaDB.
-      - name: Validar composer.json y composer.lock
-        run: composer validate --no-check-publish
-
-      - name: Auditar dependencias
-        run: composer audit
-
-      - name: Análisis estático
-        run: composer analyse -- --no-progress
-
-      - name: Run test suite
-        run: vendor/bin/phpunit
+      - name: Tests de integración
+        run: composer test:integration
