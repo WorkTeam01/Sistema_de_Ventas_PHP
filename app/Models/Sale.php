@@ -334,77 +334,82 @@ class Sale extends Model
         ];
     }
 
-    /** Suma de ventas del mes actual. Filtra por usuario si se indica $userId. */
-    public function totalCurrentMonth(?int $userId = null): float
+    /**
+     * Ventas netas (ventas menos devoluciones imputadas al mismo período) del mes de $base, hoy si es null.
+     * Filtra por usuario si se indica $userId.
+     */
+    public function totalCurrentMonth(?int $userId = null, ?\DateTimeImmutable $base = null): float
     {
-        $isSqlite = $this->db->getAttribute(\PDO::ATTR_DRIVER_NAME) === 'sqlite';
-        $period = $isSqlite
-            ? "strftime('%Y-%m', fyh_creacion) = strftime('%Y-%m', 'now')"
-            : "YEAR(fyh_creacion) = YEAR(CURDATE()) AND MONTH(fyh_creacion) = MONTH(CURDATE())";
-        $returnPeriod = str_replace('fyh_creacion', 'dv.fyh_creacion', $period);
-        $sql = "SELECT
-                    (SELECT COALESCE(SUM(v.total_pagado), 0) FROM tb_ventas v WHERE $period"
-            . ($userId !== null ? " AND v.id_usuario = ?" : '') . ")
-                    - (SELECT COALESCE(SUM(dv.monto), 0)
-                       FROM tb_devoluciones dv
-                       INNER JOIN tb_ventas v2 ON v2.id_venta = dv.id_venta
-                       WHERE $returnPeriod"
-            . ($userId !== null ? " AND v2.id_usuario = ?" : '') . ") AS total";
-        $params = $userId !== null ? [$userId, $userId] : [];
-        $rows = $this->query($sql, $params);
-        return (float)$rows[0]['total'];
+        $first = $this->monthStart($base);
+
+        return $this->netTotalBetween($first, $first->modify('+1 month'), $userId);
     }
 
-    /** Suma de ventas del mes anterior. Filtra por usuario si se indica $userId. */
-    public function totalPreviousMonth(?int $userId = null): float
+    /** Ventas netas del mes anterior al de $base. Filtra por usuario si se indica $userId. */
+    public function totalPreviousMonth(?int $userId = null, ?\DateTimeImmutable $base = null): float
     {
-        $isSqlite = $this->db->getAttribute(\PDO::ATTR_DRIVER_NAME) === 'sqlite';
-        $period = $isSqlite
-            ? "strftime('%Y-%m', fyh_creacion) = strftime('%Y-%m', 'now', '-1 month')"
-            : "YEAR(fyh_creacion) = YEAR(CURDATE() - INTERVAL 1 MONTH)
-               AND MONTH(fyh_creacion) = MONTH(CURDATE() - INTERVAL 1 MONTH)";
-        $returnPeriod = str_replace('fyh_creacion', 'dv.fyh_creacion', $period);
-        $sql = "SELECT
-                    (SELECT COALESCE(SUM(v.total_pagado), 0) FROM tb_ventas v WHERE $period"
-            . ($userId !== null ? " AND v.id_usuario = ?" : '') . ")
-                    - (SELECT COALESCE(SUM(dv.monto), 0)
-                       FROM tb_devoluciones dv
-                       INNER JOIN tb_ventas v2 ON v2.id_venta = dv.id_venta
-                       WHERE $returnPeriod"
-            . ($userId !== null ? " AND v2.id_usuario = ?" : '') . ") AS total";
-        $params = $userId !== null ? [$userId, $userId] : [];
-        $rows = $this->query($sql, $params);
-        return (float)$rows[0]['total'];
+        $first = $this->monthStart($base);
+
+        return $this->netTotalBetween($first->modify('-1 month'), $first, $userId);
     }
 
     /**
-     * Cantidad y monto de ventas de hoy. Filtra por usuario si se indica $userId.
+     * Cantidad y monto neto de ventas del día de $base, hoy si es null. Filtra por usuario si se indica $userId.
      *
      * @return array{cantidad: int, monto: float}
      */
-    public function todaySummary(?int $userId = null): array
+    public function todaySummary(?int $userId = null, ?\DateTimeImmutable $base = null): array
     {
-        $isSqlite = $this->db->getAttribute(\PDO::ATTR_DRIVER_NAME) === 'sqlite';
-        $period = $isSqlite
-            ? "DATE(fyh_creacion) = DATE('now')"
-            : "DATE(fyh_creacion) = CURDATE()";
-        $returnPeriod = str_replace('fyh_creacion', 'dv.fyh_creacion', $period);
+        $from = ($base ?? new \DateTimeImmutable())->setTime(0, 0);
+        $to   = $from->modify('+1 day');
+
+        $count = $this->query(
+            'SELECT COUNT(*) AS cantidad FROM tb_ventas v WHERE v.fyh_creacion >= ? AND v.fyh_creacion < ?'
+                . ($userId !== null ? ' AND v.id_usuario = ?' : ''),
+            $this->rangeParams($from, $to, $userId)
+        );
+
+        return [
+            'cantidad' => (int)$count[0]['cantidad'],
+            'monto'    => $this->netTotalBetween($from, $to, $userId),
+        ];
+    }
+
+    /** Primer instante del mes de $base (hoy si es null): `first day of` conserva la hora, por eso el setTime. */
+    private function monthStart(?\DateTimeImmutable $base): \DateTimeImmutable
+    {
+        return ($base ?? new \DateTimeImmutable())->modify('first day of this month')->setTime(0, 0);
+    }
+
+    /**
+     * Suma de ventas menos devoluciones con fecha en [$from, $to). Los límites son parámetros (no CURDATE()/'now')
+     * para que el período salga del mismo reloj de PHP y la consulta sea la misma en MySQL y SQLite.
+     */
+    private function netTotalBetween(\DateTimeImmutable $from, \DateTimeImmutable $to, ?int $userId): float
+    {
         $sql = "SELECT
-                    (SELECT COUNT(*) FROM tb_ventas v WHERE $period"
-            . ($userId !== null ? " AND v.id_usuario = ?" : '') . ") AS cantidad,
-                    (SELECT COALESCE(SUM(v.total_pagado), 0) FROM tb_ventas v WHERE $period"
+                    (SELECT COALESCE(SUM(v.total_pagado), 0) FROM tb_ventas v
+                     WHERE v.fyh_creacion >= ? AND v.fyh_creacion < ?"
             . ($userId !== null ? " AND v.id_usuario = ?" : '') . ")
                     - (SELECT COALESCE(SUM(dv.monto), 0)
                        FROM tb_devoluciones dv
                        INNER JOIN tb_ventas v2 ON v2.id_venta = dv.id_venta
-                       WHERE $returnPeriod"
-            . ($userId !== null ? " AND v2.id_usuario = ?" : '') . ") AS monto";
-        $params = $userId !== null ? [$userId, $userId, $userId] : [];
-        $rows = $this->query($sql, $params);
-        return [
-            'cantidad' => (int)$rows[0]['cantidad'],
-            'monto' => (float)$rows[0]['monto'],
-        ];
+                       WHERE dv.fyh_creacion >= ? AND dv.fyh_creacion < ?"
+            . ($userId !== null ? " AND v2.id_usuario = ?" : '') . ") AS total";
+        $params = array_merge(
+            $this->rangeParams($from, $to, $userId),
+            $this->rangeParams($from, $to, $userId)
+        );
+
+        return (float)$this->query($sql, $params)[0]['total'];
+    }
+
+    /** @return list<string|int> */
+    private function rangeParams(\DateTimeImmutable $from, \DateTimeImmutable $to, ?int $userId): array
+    {
+        $params = [$from->format('Y-m-d H:i:s'), $to->format('Y-m-d H:i:s')];
+
+        return $userId !== null ? [...$params, $userId] : $params;
     }
 
     /**

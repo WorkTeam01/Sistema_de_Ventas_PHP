@@ -300,6 +300,67 @@ final class SaleRepositoryTest extends TestCase
         $this->assertEqualsWithDelta(80.00, (float)$months[1]['total'], 0.001);
     }
 
+    /** Ventas sobre los bordes de mes y día: cada una cae en un solo período. */
+    private function seedBorderSales(): void
+    {
+        $this->pdo->exec(
+            "INSERT INTO tb_ventas (nro_venta, id_cliente, id_usuario, total_pagado, fyh_creacion)
+             VALUES
+                (20, 1, 1,    1.00, '2026-11-30 23:59:59'),
+                (21, 1, 1,   10.00, '2026-12-01 00:00:00'),
+                (22, 1, 1,  100.00, '2026-12-31 23:59:59'),
+                (23, 1, 1, 1000.00, '2027-01-01 00:00:00')"
+        );
+    }
+
+    public function test_month_totals_split_exactly_at_midnight_of_the_first_day(): void
+    {
+        $this->seedBorderSales();
+        $december = new \DateTimeImmutable('2026-12-15 12:00:00');
+
+        $this->assertEqualsWithDelta(110.00, $this->sale->totalCurrentMonth(null, $december), 0.001);
+        $this->assertEqualsWithDelta(1.00, $this->sale->totalPreviousMonth(null, $december), 0.001);
+    }
+
+    public function test_previous_month_crosses_the_year_boundary(): void
+    {
+        $this->seedBorderSales();
+        $january = new \DateTimeImmutable('2027-01-10 08:00:00');
+
+        $this->assertEqualsWithDelta(1000.00, $this->sale->totalCurrentMonth(null, $january), 0.001);
+        $this->assertEqualsWithDelta(110.00, $this->sale->totalPreviousMonth(null, $january), 0.001);
+    }
+
+    public function test_today_summary_includes_the_first_and_last_second_of_the_day(): void
+    {
+        $this->seedBorderSales();
+
+        $lastDay = $this->sale->todaySummary(null, new \DateTimeImmutable('2026-12-31 09:00:00'));
+        $this->assertSame(1, $lastDay['cantidad']);
+        $this->assertEqualsWithDelta(100.00, $lastDay['monto'], 0.001);
+
+        $firstDay = $this->sale->todaySummary(null, new \DateTimeImmutable('2026-12-01 23:00:00'));
+        $this->assertSame(1, $firstDay['cantidad']);
+        $this->assertEqualsWithDelta(10.00, $firstDay['monto'], 0.001);
+    }
+
+    public function test_month_totals_filter_by_user_and_subtract_returns_of_the_same_period(): void
+    {
+        $this->seedBorderSales();
+        $this->pdo->exec(
+            "INSERT INTO tb_ventas (nro_venta, id_cliente, id_usuario, total_pagado, fyh_creacion)
+             VALUES (24, 1, 2, 500.00, '2026-12-10 10:00:00')"
+        );
+        $this->pdo->exec(
+            "INSERT INTO tb_devoluciones (nro_devolucion, id_venta, id_usuario, motivo, monto, fyh_creacion)
+             VALUES (1, (SELECT id_venta FROM tb_ventas WHERE nro_venta = 21), 1, 'x', 4.00, '2026-12-02 10:00:00')"
+        );
+        $december = new \DateTimeImmutable('2026-12-15');
+
+        $this->assertEqualsWithDelta(106.00, $this->sale->totalCurrentMonth(1, $december), 0.001);
+        $this->assertEqualsWithDelta(500.00, $this->sale->totalCurrentMonth(2, $december), 0.001);
+    }
+
     // -------------------------------------------------------------------------
     // totalsByMonth — ventana de meses consecutivos desde el primer día del mes
     // -------------------------------------------------------------------------
