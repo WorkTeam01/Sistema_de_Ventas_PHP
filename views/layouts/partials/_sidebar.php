@@ -62,7 +62,7 @@ $link = fn(bool $on) => $on ? ' active' : '';
     <!-- Brand Logo -->
     <a href="<?= BASE_URL ?>" class="brand-link">
         <img src="<?= BASE_URL ?>/img/operta-mark.png" alt="" loading="eager"
-            class="brand-image elevation-1">
+            class="brand-image">
         <span class="brand-text font-weight-light">Página principal</span>
     </a>
 
