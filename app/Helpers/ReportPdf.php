@@ -71,7 +71,10 @@ class ReportPdf
 
         $emisorLine = $emisor !== '' ? '<p style="font-size:8px">Emitido por: ' . htmlspecialchars($emisor, ENT_QUOTES, 'UTF-8') . ' — ' . date('d/m/Y H:i') . '</p>' : '';
 
+        $logoPath = BASE_PATH . '/public/img/operta-mark-pdf.png';
+
         return '
+<p style="text-align:center"><img src="' . $logoPath . '" alt="Logo" width="28px"></p>
 <p style="font-size:16px;text-align:center"><b>' . htmlspecialchars($titulo, ENT_QUOTES, 'UTF-8') . '</b></p>
 <p style="font-size:10px;text-align:center">' . htmlspecialchars($subtitulo, ENT_QUOTES, 'UTF-8') . '</p>
 <table border="1" cellpadding="3" style="font-size:9px;width:100%">

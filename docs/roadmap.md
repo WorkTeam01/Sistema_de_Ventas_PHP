@@ -41,7 +41,7 @@ retroactivos. El detalle vive en [CHANGELOG.md](../CHANGELOG.md)._
 23. **Reorganización de la documentación 1.19.3** — `schema.md`, `app-flow.md` y `ux-brief.md` con `/sdd:docs`, guías en `docs/guides/`, `AGENTS.md` y `CLAUDE.md` reducidos. → CHANGELOG 1.19.3
 24. **Accesibilidad y hardening 1.19.4** — `/reports`, `/inventory` y `/errors/403` sin violaciones de axe (claro y oscuro), CSV a prueba de fórmulas, sin `/profile/check-email` y entradas con forma de array sin 500. Sin spec. → CHANGELOG 1.19.4
 25. **Hardening de cabeceras, caché y escritura de modelos** — PDF `no-store`, `Secure` y HSTS según `APP_URL`, `Auth::check()` una vez por petición, lista blanca de columnas en `Model::create/update`. → `specs/005-hardening-cabeceras-proxy-modelos/` · CHANGELOG 1.20.0
-26. **Demo, marca y nombre del producto** — `seed_demo.php`, nombre configurable con `APP_NAME` («Operta»), logotipo en `docs/brand/` y en la app. Sin spec. → CHANGELOG 1.21.0
+26. **Demo, marca y nombre del producto** — `seed_demo.php`, nombre configurable con `APP_NAME` («Operta»), logotipo en `brand/` y en la app. Sin spec. → CHANGELOG 1.21.0
 27. **Interruptor de tema en la barra superior** — reemplaza el panel de configuración; botón sol/luna accesible. Sin spec. → CHANGELOG 1.21.0
 28. **Encabezado de factura y compra por `.env`** — `BUSINESS_ADDRESS`, `BUSINESS_PHONES` y `BUSINESS_CITY`. Sin spec. → CHANGELOG 1.21.0
 29. **Ronda 1.21.1** — entradas con forma de array sin 500, tests de arquitectura (CSRF en todo POST), PDF «Comprobante de venta» sin datos fiscales, KPI del dashboard por rango de fechas, y PHPStan, `composer audit` y Dependabot en CI (solo desarrollo, no se despliegan). Sin spec. → CHANGELOG 1.21.1
@@ -97,7 +97,7 @@ incluido el alcance del producto. Ordenadas por qué tan propias de un POS son._
   specs (sucursales + stock por sede, transferencias, reportes por sede). Va **antes** del arqueo de caja, que debe
   ser por sucursal. Por decidir: qué se comparte entre sedes (catálogo y clientes) y qué es propio (stock, ventas).
 - **Personalización del negocio (branding)** — logo, nombre y color de acento configurables sin tocar código y
-  aplicados a menú, login, PDF y favicon. Base ya hecha: `APP_NAME`, `BUSINESS_*` y el logo en `public/img`. Por
+  aplicados a menú, login, PDF y favicon. Base ya hecha: `APP_NAME`, `BUSINESS_*` y el logo de Operta en la app, los PDF y el correo (fuentes en `brand/`). Por
   `.env` no toca esquema (flujo directo); editable desde la UI sí requiere spec y permiso. Con multi-sucursal,
   dirección, teléfonos y ciudad pasarían a ser por sede, con `BUSINESS_*` como valor por defecto.
 - **Ventas a crédito / cuenta corriente de cliente** — saldo pendiente por

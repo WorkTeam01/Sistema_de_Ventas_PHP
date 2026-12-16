@@ -15,6 +15,7 @@
     <!-- Icono del sitio -->
     <link rel="icon" type="image/svg+xml" href="<?= BASE_URL ?>/img/operta-mark.svg">
     <link rel="icon" type="image/png" href="<?= BASE_URL ?>/img/operta-favicon.png">
+    <link rel="apple-touch-icon" href="<?= BASE_URL ?>/img/apple-touch-icon.png">
     <style>
         html, body {
             height: 100%;
@@ -52,6 +53,7 @@
 <body>
     <div class="error-wrapper">
         <div>
+            <img src="<?= BASE_URL ?>/img/operta-mark.svg" width="56" height="56" alt="" class="mb-3">
             <div class="error-code">500</div>
             <p class="error-title">
                 <i class="fas fa-exclamation-circle text-danger mr-2"></i>Error interno del servidor

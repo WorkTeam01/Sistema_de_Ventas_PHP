@@ -242,6 +242,10 @@ body.login-page {
     transform: scale(1.05);
 }
 
+:root[data-theme="dark"] .login-mark {
+    filter: brightness(1.9) saturate(0.85) drop-shadow(0 6px 14px var(--auth-shadow));
+}
+
 @media (prefers-reduced-motion: reduce) {
     .login-mark {
         transition: none;
@@ -255,6 +259,26 @@ body.login-page {
     margin-top: 20px;
     text-align: center;
     font-size: 0.9em;
+}
+
+/* El logotipo con el nombre solo se usa con el nombre de marca por defecto; con otro APP_NAME
+   se muestra símbolo y texto. Cada tema muestra su variante. */
+.login-wordmark {
+    height: 56px;
+    width: auto;
+    max-width: 100%;
+}
+
+.login-wordmark-dark {
+    display: none;
+}
+
+:root[data-theme="dark"] .login-wordmark-light {
+    display: none;
+}
+
+:root[data-theme="dark"] .login-wordmark-dark {
+    display: inline-block;
 }
 
 .login-logo {

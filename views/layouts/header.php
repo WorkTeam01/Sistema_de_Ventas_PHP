@@ -45,6 +45,7 @@
     <!-- Icono del sitio -->
     <link rel="icon" type="image/svg+xml" href="<?= BASE_URL ?>/img/operta-mark.svg">
     <link rel="icon" type="image/png" href="<?= BASE_URL ?>/img/operta-favicon.png">
+    <link rel="apple-touch-icon" href="<?= BASE_URL ?>/img/apple-touch-icon.png">
 
     <!-- Page specific styles -->
     <?php if (isset($pageStyles)): ?>
@@ -86,7 +87,7 @@
                 <!-- Logo visible solo en móvil -->
                 <li class="nav-item d-sm-none">
                     <a href="<?= BASE_URL ?>" class="nav-link d-flex align-items-center">
-                        <img src="<?= BASE_URL ?>/img/operta-mark.png" alt=""
+                        <img src="<?= BASE_URL ?>/img/operta-mark.png" alt="" class="brand-mark"
                             style="width: 25px; height: 25px; margin-right: 8px;">
                         <span class="brand-text inter-brand-text"><?= htmlspecialchars(APP_NAME, ENT_QUOTES, 'UTF-8') ?></span>
                     </a>

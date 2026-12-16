@@ -2,8 +2,8 @@
 
 <h1>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/operta-logo-dark.svg">
-    <img src="docs/brand/operta-logo.svg" alt="Operta" height="72">
+    <source media="(prefers-color-scheme: dark)" srcset="brand/svg/operta-horizontal-dark.svg">
+    <img src="brand/svg/operta-horizontal.svg" alt="Operta" height="72">
   </picture>
 </h1>
 
@@ -339,21 +339,21 @@ CI con GitHub Actions en PHP 8.2 (el mínimo declarado): un job de calidad con l
 
 ## Documentación para Desarrolladores
 
-| Archivo                                                                                                                                                              | Propósito                                                                 |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| [AGENTS.md](AGENTS.md)                                                                                                                                               | Arquitectura MVC, stack, convenciones de código, prohibiciones            |
-| [docs/constitution.md](docs/constitution.md)                                                                                                                         | Principios no negociables del proyecto (SDD)                              |
-| [docs/roadmap.md](docs/roadmap.md)                                                                                                                                   | Hecho / en curso / backlog de features (SDD)                              |
-| [docs/guides/desarrollo.md](docs/guides/desarrollo.md)                                                                                                               | Puesta en marcha local: XAMPP, BD, `.env`, permisos de archivos           |
-| [docs/guides/arquitectura.md](docs/guides/arquitectura.md) · [docs/schema.md](docs/schema.md)                                                                        | Árbol de archivos, enrutamiento y esquema de BD                           |
-| [docs/guides/autenticacion.md](docs/guides/autenticacion.md) · [docs/guides/frontend.md](docs/guides/frontend.md) · [docs/guides/testing.md](docs/guides/testing.md) | Detalle de permisos y sesión, frontend y testing                          |
-| [docs/app-flow.md](docs/app-flow.md) · [docs/ux-brief.md](docs/ux-brief.md)                                                                                          | Recorridos de usuario y criterios de UX (derivados de las specs)          |
-| [CLAUDE.md](CLAUDE.md)                                                                                                                                               | Instrucciones de Claude Code (skills y flujo SDD)                         |
-| [PROMPTS.md](PROMPTS.md)                                                                                                                                             | Plantillas de prompts para agentes IA                                     |
-| [CONTRIBUTING.md](CONTRIBUTING.md)                                                                                                                                   | Flujo de contribución: PRs, commits, testing                              |
-| [docs/guides/despliegue.md](docs/guides/despliegue.md)                                                                                                               | Guía de despliegue en producción (hosting, Nginx, `.env`, BD)             |
-| [docs/brand/](docs/brand/)                                                                                                                                           | Logotipos de Operta en SVG: símbolo y versiones para fondo claro y oscuro |
-| [CHANGELOG.md](CHANGELOG.md)                                                                                                                                         | Historial de versiones                                                    |
+| Archivo                                                                                                                                                              | Propósito                                                              |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| [AGENTS.md](AGENTS.md)                                                                                                                                               | Arquitectura MVC, stack, convenciones de código, prohibiciones         |
+| [docs/constitution.md](docs/constitution.md)                                                                                                                         | Principios no negociables del proyecto (SDD)                           |
+| [docs/roadmap.md](docs/roadmap.md)                                                                                                                                   | Hecho / en curso / backlog de features (SDD)                           |
+| [docs/guides/desarrollo.md](docs/guides/desarrollo.md)                                                                                                               | Puesta en marcha local: XAMPP, BD, `.env`, permisos de archivos        |
+| [docs/guides/arquitectura.md](docs/guides/arquitectura.md) · [docs/schema.md](docs/schema.md)                                                                        | Árbol de archivos, enrutamiento y esquema de BD                        |
+| [docs/guides/autenticacion.md](docs/guides/autenticacion.md) · [docs/guides/frontend.md](docs/guides/frontend.md) · [docs/guides/testing.md](docs/guides/testing.md) | Detalle de permisos y sesión, frontend y testing                       |
+| [docs/app-flow.md](docs/app-flow.md) · [docs/ux-brief.md](docs/ux-brief.md)                                                                                          | Recorridos de usuario y criterios de UX (derivados de las specs)       |
+| [CLAUDE.md](CLAUDE.md)                                                                                                                                               | Instrucciones de Claude Code (skills y flujo SDD)                      |
+| [PROMPTS.md](PROMPTS.md)                                                                                                                                             | Plantillas de prompts para agentes IA                                  |
+| [CONTRIBUTING.md](CONTRIBUTING.md)                                                                                                                                   | Flujo de contribución: PRs, commits, testing                           |
+| [docs/guides/despliegue.md](docs/guides/despliegue.md)                                                                                                               | Guía de despliegue en producción (hosting, Nginx, `.env`, BD)          |
+| [brand/](brand/)                                                                                                                                                     | Logotipo de Operta: SVG, iconos web, guía de uso e imágenes para redes |
+| [CHANGELOG.md](CHANGELOG.md)                                                                                                                                         | Historial de versiones                                                 |
 
 > Lee [AGENTS.md](AGENTS.md) antes de contribuir — es la fuente de verdad del proyecto.
 

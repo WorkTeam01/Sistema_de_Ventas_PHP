@@ -46,6 +46,7 @@
     <!-- Icono del sitio -->
     <link rel="icon" type="image/svg+xml" href="<?= BASE_URL ?>/img/operta-mark.svg">
     <link rel="icon" type="image/png" href="<?= BASE_URL ?>/img/operta-favicon.png">
+    <link rel="apple-touch-icon" href="<?= BASE_URL ?>/img/apple-touch-icon.png">
 
     <script src="<?= BASE_URL ?>/js/plugins/sweetalert2/sweetalert2.min.js"></script>
     <script src="<?= BASE_URL ?>/js/core/sweetalert-utils.js?v=<?= APP_VERSION ?>"></script>
@@ -57,12 +58,20 @@
     </button>
 
     <div class="login-box">
+        <?php $brandLogo = APP_NAME === 'Operta'; ?>
+        <?php if (!$brandLogo): ?>
         <div class="login-logo">
-            <img src="<?= BASE_URL ?>/img/operta-mark.png" class="login-mark" width="150" height="150" alt="">
+            <img src="<?= BASE_URL ?>/img/operta-mark.png" class="login-mark brand-mark" width="150" height="150" alt="">
         </div>
+        <?php endif; ?>
         <div class="card card-outline card-primary">
             <div class="card-header text-center">
+                <?php if ($brandLogo): ?>
+                <img src="<?= BASE_URL ?>/img/operta-logo.svg" class="login-wordmark login-wordmark-light" width="177" height="64" alt="<?= htmlspecialchars(APP_NAME, ENT_QUOTES, 'UTF-8') ?>">
+                <img src="<?= BASE_URL ?>/img/operta-logo-dark.svg" class="login-wordmark login-wordmark-dark" width="177" height="64" alt="">
+                <?php else: ?>
                 <a href="#" class="h1"><b><?= htmlspecialchars(APP_NAME, ENT_QUOTES, 'UTF-8') ?></b></a>
+                <?php endif; ?>
             </div>
             <div class="card-body">
                 <?= $content ?>

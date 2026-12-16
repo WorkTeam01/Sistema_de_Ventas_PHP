@@ -8,6 +8,8 @@ use PHPMailer\PHPMailer\Exception;
 
 class EmailService
 {
+    private const LOGO_CID = 'operta-logo';
+
     private PHPMailer $mailer;
 
     public function __construct()
@@ -41,6 +43,11 @@ class EmailService
             $this->mailer->setFrom($fromAddress, $fromName);
             $this->mailer->addAddress($email, $nombres);
 
+            $logo = $this->logoPath();
+            if ($logo !== null) {
+                $this->mailer->addEmbeddedImage($logo, self::LOGO_CID, 'operta-logo.png', 'base64', 'image/png');
+            }
+
             $this->mailer->Subject = 'Restablecimiento de contraseña — ' . APP_NAME;
             $this->mailer->Body    = $this->buildHtmlBody($nombres, $resetUrl);
             $this->mailer->AltBody = "Hola $nombres,\n\nUsa este enlace para restablecer tu contraseña (válido " . AuthSettings::resetTokenMinutes() . " minutos):\n$resetUrl\n\nSi no solicitaste esto, ignora este mensaje.";
@@ -53,6 +60,16 @@ class EmailService
         }
     }
 
+    /**
+     * El logotipo lleva el nombre dibujado: solo se usa con el nombre de marca por defecto.
+     * Va incrustado (CID) porque muchos clientes de correo bloquean las imágenes remotas.
+     */
+    private function logoPath(): ?string
+    {
+        $path = dirname(__DIR__, 2) . '/public/img/operta-logo-email.png';
+        return APP_NAME === 'Operta' && is_file($path) ? $path : null;
+    }
+
     private function buildHtmlBody(string $nombres, string $resetUrl): string
     {
         $year    = $this->currentYear();
@@ -61,6 +78,9 @@ class EmailService
         $resetUrl = htmlspecialchars($resetUrl, ENT_QUOTES, 'UTF-8');
         $appName  = htmlspecialchars(APP_NAME, ENT_QUOTES, 'UTF-8');
         $appUpper = mb_strtoupper($appName);
+        $header   = $this->logoPath() !== null
+            ? '<img src="cid:' . self::LOGO_CID . '" width="177" height="64" alt="' . $appName . '" style="display:block;border:0;height:auto;">'
+            : '<h1 style="margin:0;color:#ffffff;font-size:22px;font-weight:bold;letter-spacing:1px;">' . $appUpper . '</h1>';
         return <<<HTML
         <!DOCTYPE html>
         <html lang="es">
@@ -80,8 +100,8 @@ class EmailService
 
                   <!-- Header -->
                   <tr>
-                    <td align="center" style="background-color:#007bff;padding:28px 24px;">
-                      <h1 style="margin:0;color:#ffffff;font-size:22px;font-weight:bold;letter-spacing:1px;">$appUpper</h1>
+                    <td align="center" style="background-color:#4338ca;padding:28px 24px;">
+                      <table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr><td>$header</td></tr></table>
                     </td>
                   </tr>
 
@@ -100,7 +120,7 @@ class EmailService
                           <td align="center" style="padding:0 0 28px;">
                             <table role="presentation" cellspacing="0" cellpadding="0" border="0">
                               <tr>
-                                <td style="background-color:#007bff;border-radius:6px;">
+                                <td style="background-color:#4338ca;border-radius:6px;">
                                   <a href="$resetUrl"
                                      style="display:inline-block;padding:14px 32px;color:#ffffff;font-size:16px;font-weight:bold;text-decoration:none;border-radius:6px;font-family:Arial,Helvetica,sans-serif;white-space:nowrap;">
                                     Restablecer
@@ -114,7 +134,7 @@ class EmailService
 
                       <!-- Enlace alternativo -->
                       <p style="margin:0 0 8px;font-size:13px;color:#888888;">Si el botón no funciona, copia y pega este enlace en tu navegador:</p>
-                      <p style="margin:0 0 24px;font-size:12px;color:#007bff;word-break:break-all;line-height:1.5;">$resetUrl</p>
+                      <p style="margin:0 0 24px;font-size:12px;color:#4338ca;word-break:break-all;line-height:1.5;">$resetUrl</p>
 
                       <hr style="border:none;border-top:1px solid #eeeeee;margin:0 0 20px;">
 

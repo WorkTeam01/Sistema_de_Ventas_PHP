@@ -41,7 +41,7 @@ Permite registrar ventas, compras a proveedores, gestionar el almacén y emitir 
 | [docs/guides/despliegue.md](docs/guides/despliegue.md)                                       | Despliegue en producción                                                         |
 | [docs/app-flow.md](docs/app-flow.md) · [docs/ux-brief.md](docs/ux-brief.md)                  | Recorridos de usuario y criterios de UX (derivados de las specs con `/sdd:docs`) |
 | [docs/constitution.md](docs/constitution.md) · [docs/roadmap.md](docs/roadmap.md) · `specs/` | Principios, estado y especificaciones (SDD)                                      |
-| `docs/brand/`                                                                                | Logotipos de Operta en SVG (símbolo y versiones para fondo claro y oscuro)       |
+| `brand/`                                                                                     | Logotipo de Operta: SVG, PNG, iconos web, guía de uso e imágenes para redes (no se despliega)  |
 
 ---
 
@@ -56,7 +56,7 @@ app/Services/     EmailService (PHPMailer)
 app/Middleware/   AuthMiddleware, GuestMiddleware, PermissionMiddleware (`can:permiso`)
 views/            layouts/, partials y una carpeta por módulo
 routes/web.php    todas las rutas: método + ruta + controller + middleware (fuente de verdad)
-public/           index.php (front controller), .htaccess, css/ js/ por core, modules, lib, plugins, img/ (logotipo y favicon de Operta)
+public/           index.php (front controller), .htaccess, css/ js/ por core, modules, lib, plugins, img/ (símbolo, logotipo del login y favicon de Operta), favicon.ico
 database/         schema.sql, seeder.sql (desarrollo), seeder_produccion.sql (solo catálogo), seed_demo.php (datos demo, solo local), migrations/
 ```
 

@@ -1,5 +1,6 @@
 # Artefactos de desarrollo — versionados pero fuera de cualquier archivo de deploy.
 docs/            export-ignore
+brand/           export-ignore
 specs/           export-ignore
 tests/           export-ignore
 .github/         export-ignore

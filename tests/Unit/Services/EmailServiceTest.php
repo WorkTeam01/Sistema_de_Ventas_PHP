@@ -51,4 +51,16 @@ final class EmailServiceTest extends TestCase
         unset($_ENV['RESET_TOKEN_MINUTES']);
         $this->assertStringContainsString('<strong>60 minutos</strong>', $this->body('Ana', 'http://x/r/abc'));
     }
+
+    public function test_html_body_header_uses_embedded_logo_only_with_default_brand_name(): void
+    {
+        $html = $this->body('Ana', 'http://x/r/abc');
+
+        if (APP_NAME === 'Operta') {
+            $this->assertStringContainsString('src="cid:operta-logo"', $html);
+        } else {
+            $this->assertStringNotContainsString('cid:operta-logo', $html);
+            $this->assertStringContainsString(mb_strtoupper(APP_NAME), $html);
+        }
+    }
 }

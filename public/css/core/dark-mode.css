@@ -290,6 +290,12 @@ body.dark-mode .sidebar-light-primary .brand-link:not([class*=navbar]) {
     border-bottom-color: #4b545c;
 }
 
+/* El índigo de la marca (#4338CA) casi no contrasta con el gris oscuro del menú; se aclara
+   solo el símbolo (los recortes blancos no cambian). */
+body.dark-mode .brand-mark {
+    filter: brightness(1.9) saturate(0.85) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+}
+
 body.dark-mode .sidebar-light-primary .brand-link .brand-text,
 body.dark-mode .sidebar-light-primary .brand-link:hover {
     color: #f8f9fa;

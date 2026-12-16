@@ -104,9 +104,9 @@ Sistema_de_Ventas_PHP/
 │   │   ├── modules/          ← JS por módulo (auth/login.js, users/users-index.js, …)
 │   │   ├── lib/              ← Vendors JS (jquery/, bootstrap/, adminlte/)
 │   │   └── plugins/          ← Plugins JS (sweetalert2/)
-│   ├── img/                  ← Marca (operta-mark.svg/.png para menú y login, operta-favicon.png, operta-mark-pdf.png para los PDF) y fotos
+│   ├── img/                  ← Marca (operta-mark.svg/.png para menú y páginas de error, operta-logo.svg y operta-logo-dark.svg para el login, operta-logo-email.png para el correo, operta-favicon.png, operta-mark-pdf.png para los PDF, apple-touch-icon.png) y el avatar de usuario; `favicon.ico` en la raíz
 │   └── templates/            ← AdminLTE fuente completa (no modificar)
-├── docs/brand/               ← Logotipos de Operta en SVG (símbolo y logotipo para fondo claro y oscuro)
+├── brand/                    ← Logotipo de Operta: svg/, png/, web/ (iconos), guía de uso, tablero e imágenes para redes (no se despliega)
 └── database/
     ├── schema.sql
     ├── seeder.sql            ← desarrollo: catálogo + datos demo + usuarios de prueba
