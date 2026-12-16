@@ -31,6 +31,8 @@ Efectos a tener en cuenta: `ñ` y `n` pasan a distinguirse en las 4 tablas que u
 - Esquema nuevo (`schema.sql`): las 20 tablas declaran `utf8mb4` y `utf8mb4_spanish_ci`; antes 16 estaban en `utf8` y 4 en `utf8mb4` con una colación general que trataba la `ñ` como `n`.
 - Requisitos de motor: README y guía de despliegue pasan de «MySQL 5.7+» a MariaDB 10.4+ (verificado en 10.4 y 10.11); la guía ya no dice que el CI prueba PHP 8.3.
 - CI en dos jobs: `Calidad y Unit` (validación de composer, audit, PHPStan, sintaxis de JS con `node --check` y tests unitarios, sin base de datos) e `Integración (PHP 8.2)` (suite de integración con MariaDB, solo si el primero pasa). `master` queda protegida contra force-push y borrado y exige esos checks.
+- CI: `composer audit` ignora (con `config.policy`, Composer 2.11+) el aviso de SSRF de `tecnickcom/tcpdf` 6.x (no hay versión corregida en la misma API y los PDF solo cargan el logo local); el motivo queda en `composer.json` y en `AGENTS.md`.
+- `composer.json` declara `name`, `description`, `type` y `license` (MIT), así que `composer validate` ya no marca errores; el `content-hash` de `composer.lock` cambia (y `plugin-api-version` pasa a 2.11.0) sin versiones nuevas de paquetes; con un Composer anterior a 2.11, `composer validate` avisa de que el lock no está al día: actualízalo con `composer self-update`.
 - Dependencias: `tecnickcom/tcpdf` 6.11.3 → 6.11.4 y `vlucas/phpdotenv` 5.6.3 → 5.8.1 (Dependabot).
 - Capturas del README renovadas (dashboard, ventas, almacén y compras) con el nuevo logotipo y los datos de demostración.
 

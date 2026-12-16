@@ -30,18 +30,18 @@ Permite registrar ventas, compras a proveedores, gestionar el almacén y emitir 
 
 `AGENTS.md` es la fuente operativa para el código; el detalle largo vive en `docs/` y se enlaza desde aquí (guías en `docs/guides/`, capa SDD en `docs/`):
 
-| Documento                                                                                    | Contenido                                                                        |
-| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| [docs/guides/arquitectura.md](docs/guides/arquitectura.md)                                   | Árbol completo de archivos y enrutamiento                                        |
-| [docs/schema.md](docs/schema.md)                                                             | Tablas, campos, claves y relaciones (derivado de `database/`)                    |
-| [docs/guides/autenticacion.md](docs/guides/autenticacion.md)                                 | RBAC, slugs de permisos, sesión, "recordarme", restablecimiento, rate limiting   |
-| [docs/guides/frontend.md](docs/guides/frontend.md)                                           | JavaScript, vistas, layouts, accesibilidad, lecciones de Bootstrap/DataTables    |
-| [docs/guides/testing.md](docs/guides/testing.md)                                             | Suites, tests contra MariaDB, singleton de BD, CI                                |
-| [docs/guides/desarrollo.md](docs/guides/desarrollo.md)                                       | Puesta en marcha local, BD, `.env`, permisos de archivos                         |
-| [docs/guides/despliegue.md](docs/guides/despliegue.md)                                       | Despliegue en producción                                                         |
-| [docs/app-flow.md](docs/app-flow.md) · [docs/ux-brief.md](docs/ux-brief.md)                  | Recorridos de usuario y criterios de UX (derivados de las specs con `/sdd:docs`) |
-| [docs/constitution.md](docs/constitution.md) · [docs/roadmap.md](docs/roadmap.md) · `specs/` | Principios, estado y especificaciones (SDD)                                      |
-| `brand/`                                                                                     | Logotipo de Operta: SVG, PNG, iconos web, guía de uso e imágenes para redes (no se despliega)  |
+| Documento                                                                                    | Contenido                                                                                     |
+| -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| [docs/guides/arquitectura.md](docs/guides/arquitectura.md)                                   | Árbol completo de archivos y enrutamiento                                                     |
+| [docs/schema.md](docs/schema.md)                                                             | Tablas, campos, claves y relaciones (derivado de `database/`)                                 |
+| [docs/guides/autenticacion.md](docs/guides/autenticacion.md)                                 | RBAC, slugs de permisos, sesión, "recordarme", restablecimiento, rate limiting                |
+| [docs/guides/frontend.md](docs/guides/frontend.md)                                           | JavaScript, vistas, layouts, accesibilidad, lecciones de Bootstrap/DataTables                 |
+| [docs/guides/testing.md](docs/guides/testing.md)                                             | Suites, tests contra MariaDB, singleton de BD, CI                                             |
+| [docs/guides/desarrollo.md](docs/guides/desarrollo.md)                                       | Puesta en marcha local, BD, `.env`, permisos de archivos                                      |
+| [docs/guides/despliegue.md](docs/guides/despliegue.md)                                       | Despliegue en producción                                                                      |
+| [docs/app-flow.md](docs/app-flow.md) · [docs/ux-brief.md](docs/ux-brief.md)                  | Recorridos de usuario y criterios de UX (derivados de las specs con `/sdd:docs`)              |
+| [docs/constitution.md](docs/constitution.md) · [docs/roadmap.md](docs/roadmap.md) · `specs/` | Principios, estado y especificaciones (SDD)                                                   |
+| `brand/`                                                                                     | Logotipo de Operta: SVG, PNG, iconos web, guía de uso e imágenes para redes (no se despliega) |
 
 ---
 
@@ -192,7 +192,7 @@ composer test:coverage    # requiere PCOV o Xdebug
 composer analyse          # PHPStan nivel 1 sobre app/, con baseline
 ```
 
-- Versión mínima de PHP: `config.platform.php = 8.2.0` en `composer.json` hace que `composer update` y Dependabot solo resuelvan paquetes instalables en 8.2 (p. ej. PHPUnit 12 o Pint 1.32 exigen 8.3 y quedan fuera). Al subir el mínimo, cambia `platform.php`, `require.php` y la matriz del CI a la vez. `tecnickcom/tcpdf` 7.x es un paquete obsoleto que solo redirige a `tc-lib-pdf` (otra API): Dependabot lo ignora en major.
+- Versión mínima de PHP: `config.platform.php = 8.2.0` en `composer.json` hace que `composer update` y Dependabot solo resuelvan paquetes instalables en 8.2 (p. ej. PHPUnit 12 o Pint 1.32 exigen 8.3 y quedan fuera). Al subir el mínimo, cambia `platform.php`, `require.php` y la matriz del CI a la vez. `tecnickcom/tcpdf` 7.x es un paquete obsoleto que solo redirige a `tc-lib-pdf` (otra API): Dependabot lo ignora en major. Por eso `composer audit` ignora en `config.policy.advisories.ignore-id` de `composer.json` (Composer 2.11 o superior; el antiguo `config.audit` está obsoleto) el aviso PKSA-2q83-1815-s24b (SSRF al cargar recursos remotos, afecta a toda la 6.x): los PDF solo incrustan el logo local y el texto de usuario va escapado. Si algún PDF llega a cargar una imagen por URL, el ignore deja de valer y hay que migrar a `tc-lib-pdf`.
 - PHPStan 2.x (nivel 1, `phpstan.neon`): `phpstan-baseline.neon` solo recoge lo que es deliberado (hoy el `new static()` de `ActivityLog::record()`, que un test subclasea); un error nuevo se corrige, no se añade al baseline. Las constantes de `public/index.php` se declaran en `phpstan-bootstrap.php`: si añades una, replícala allí. Los archivos nuevos llevan `declare(strict_types=1)`; no se aplica en bloque a los existentes.
 - PHPUnit 11 con atributos (`#[DataProvider(...)]`). No se testean Controllers, Middleware, Vistas ni Router.
 - Al cambiar `database/schema.sql`, actualiza `tests/fixtures/schema.sqlite.sql` (tabla de equivalencias en [docs/guides/testing.md](docs/guides/testing.md)).
