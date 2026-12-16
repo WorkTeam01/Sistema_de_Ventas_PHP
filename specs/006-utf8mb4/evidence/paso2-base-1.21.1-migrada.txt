@@ -1,0 +1,109 @@
+PASO 2 - Base 1.21.1 con datos, migrada con la 016 (2026-12-16)
+Base temporal: demo006_old (MariaDB 10.4.32, PHP 8.2.12). Esquema: tests/fixtures/schema_1.21.1.sql (ya incluye las migraciones 011-014: 20 tablas) + database/seeder.sql; datos propios con ñ/acentos (marcador DEMO006-previo) añadidos antes de migrar.
+Migración: database/migrations/016_utf8mb4.sql aplicada con PDO::exec del archivo completo (mismo método que Utf8mb4MariaDbTest).
+Después de migrar, la app real por HTTP (mismo flujo y script que el paso 1) sobre esa base.
+PDF generado: comprobante-demo006_old.pdf (24904 bytes).
+==================================================================
+### 2a. Preparación, migración y comparación de datos
+== Preparación: base 1.21.1 (fixture schema_1.21.1.sql + seeder.sql)
+Colaciones antes: {"utf8_spanish_ci":12,"utf8mb4_general_ci":4,"utf8_general_ci":4}
+Datos previos (antes):
+  cliente: Ñandú Peña DEMO006-previo
+  producto: Café molido añejo DEMO006-previo
+  producto.descripcion: Tostado a mano en la sierra, año 2026, ñandú
+  categoria: Cafetería DEMO006-previo
+Filas por tabla (antes): {"tb_activity_log":0,"tb_ajustes_stock":0,"tb_almacen":11,"tb_carrito":59,"tb_categorias":5,"tb_clientes":9,"tb_compras":38,"tb_devoluciones":3,"tb_devolucion_items":4,"tb_intentos_auth":0,"tb_metodos_pago":4,"tb_pagos":0,"tb_permisos":27,"tb_pos_reservas":1,"tb_proveedores":3,"tb_roles":3,"tb_rol_permiso":44,"tb_sesiones_recordadas":0,"tb_usuarios":3,"tb_ventas":30}
+
+== Aplicación de database/migrations/016_utf8mb4.sql (PDO::exec del archivo completo, igual que Utf8mb4MariaDbTest)
+Migración aplicada sin error en 0.66 s
+
+== Colaciones después
+  tb_activity_log: utf8mb4_spanish_ci
+  tb_ajustes_stock: utf8mb4_spanish_ci
+  tb_almacen: utf8mb4_spanish_ci
+  tb_carrito: utf8mb4_spanish_ci
+  tb_categorias: utf8mb4_spanish_ci
+  tb_clientes: utf8mb4_spanish_ci
+  tb_compras: utf8mb4_spanish_ci
+  tb_devoluciones: utf8mb4_spanish_ci
+  tb_devolucion_items: utf8mb4_spanish_ci
+  tb_intentos_auth: utf8mb4_spanish_ci
+  tb_metodos_pago: utf8mb4_spanish_ci
+  tb_pagos: utf8mb4_spanish_ci
+  tb_permisos: utf8mb4_spanish_ci
+  tb_pos_reservas: utf8mb4_spanish_ci
+  tb_proveedores: utf8mb4_spanish_ci
+  tb_roles: utf8mb4_spanish_ci
+  tb_rol_permiso: utf8mb4_spanish_ci
+  tb_sesiones_recordadas: utf8mb4_spanish_ci
+  tb_usuarios: utf8mb4_spanish_ci
+  tb_ventas: utf8mb4_spanish_ci
+Tablas: 20; resumen: {"utf8mb4_spanish_ci":20}
+Columnas con colación fuera de utf8mb4_spanish_ci: 0
+[OK]   las 20 tablas y todas sus columnas en utf8mb4_spanish_ci
+[OK]   conteo de filas y hash de datos (por bytes) idénticos en las 20 tablas
+Datos previos (después):
+  cliente: Ñandú Peña DEMO006-previo
+  producto: Café molido añejo DEMO006-previo
+  producto.descripcion: Tostado a mano en la sierra, año 2026, ñandú
+  categoria: Cafetería DEMO006-previo
+[OK]   ñ y acentos previos idénticos
+ids: cliente=9 producto=11
+
+==================================================================
+### 2b. App sobre la base migrada
+servidor PID 74690 puerto 8099 base demo006_old
+--- login
+POST /auth/login -> 302
+GET /products -> 200
+--- producto con emoji (POST /products)
+POST /products -> 302
+id_producto=12
+SELECT nombre, descripcion en BD:
+Café ☕ DEMO006 😀	Descripción ñandú ☕ 😀 DEMO006
+[OK]   producto guardado con emoji intacto en BD
+--- detalle y edición del producto
+GET /products/show/12 bytes=24938
+[OK]   detalle del producto contiene el nombre con emoji
+[OK]   formulario de edición precarga el nombre con emoji
+--- guardar edición (reenvía todos los campos de la fila)
+fila antes: 1	1	50	5.00	12.50	2026-12-16
+POST /products/update -> 302
+fila después:
+Café ☕ DEMO006 😀 editado 🍺	Descripción editada ñandú ☕ 😀 DEMO006	10	12.50
+[OK]   edición conserva emoji (☕ y 🍺)
+--- cliente con emoji (POST /clients/store, JSON)
+respuesta: {"success":true,"message":"El cliente se registr\u00f3 exitosamente.","data":{"id_cliente":10,"nombre_cliente":"Cliente \u00f1and\u00fa \ud83d\ude00 DEMO006","nit_ci_cliente":"90068099","celular_cliente":"70006006","email_cliente":"demo006-demo006_old@example.com"}}
+id_cliente=10
+[OK]   cliente guardado con emoji intacto en BD
+--- detalle del cliente (GET /clients/show/10, JSON)
+{"success":true,"data":{"id_cliente":10,"nombre_cliente":"Cliente \u00f1and\u00fa \ud83d\ude00 DEMO006","nit_ci_cliente":"90068099","celular_cliente":"70006006","email_cliente":"demo006-demo006_old@example.com","fyh_creacion":"2026-12-16 12:54:22","fyh_actualizacion":null}}
+[OK]   detalle del cliente devuelve el emoji intacto
+--- edición del cliente (reenvía todos los campos)
+respuesta: {"success":true,"message":"El cliente se actualiz\u00f3 exitosamente."}
+Cliente ñandú 😀 DEMO006 editado 🍺
+[OK]   edición del cliente conserva emoji
+--- venta y comprobante PDF
+nro_venta=30
+POST /sales/cart/add -> 302
+carrito:
+60	30	12	2	NULL
+método efectivo id=1
+POST /sales -> 302
+id_venta=31
+31	30	10	25.00
+[OK]   venta registrada con el producto y el cliente DEMO006
+[OK]   detalle de la venta muestra el cliente (ñandú)
+cabeceras del comprobante:
+HTTP/1.1 200 OK
+X-Content-Type-Options: nosniff
+Content-Type: application/pdf
+Content-Length: 24904
+primeros bytes: %PDF-1.7 ; tamaño=24904 bytes
+[OK]   comprobante PDF generado (HTTP 200, %PDF)
+marcador %%EOF al final: sí
+--- log de errores del servidor (líneas con error/exception/warning/fatal)
+coincidencias=0
+[OK]   log del servidor sin errores
+servidor PID 74690 detenido
+FAILS=0

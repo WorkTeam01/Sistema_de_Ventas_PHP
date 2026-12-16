@@ -1,6 +1,6 @@
 # Spec 006 — Juego de caracteres utf8mb4
 
-**Status:** approved (con cambios registrados en `## Changes`: CHG-1 a CHG-3)
+**Status:** approved (con cambios registrados en `## Changes`: CHG-1 a CHG-4)
 **Origen:** pendiente de `docs/roadmap.md` § Siguiente (`utf8` → `utf8mb4`), revisado contra el esquema, `Database::connect()`, las migraciones 012 y 014 y la constitución.
 
 ## Context and goal
@@ -47,10 +47,10 @@ Objetivo: que el texto que escribe el usuario se guarde completo, que lo mismo v
 
 ### C. Servidor o datos que no admiten el cambio
 
-- **FR-9:** IF algún índice sobre columnas de texto (único o no) de una tabla pendiente no cabe en el límite de tamaño de índice que el servidor aplica a esa tabla tras pasar a `utf8mb4`, THEN THE system SHALL abortar antes de modificar cualquier tabla, indicando cuántas tablas lo impiden y, de ellas, al menos la primera y el motivo.
+- **FR-9:** IF algún índice sobre columnas de texto (único o no) de una tabla pendiente no cabe en el límite de tamaño de índice que el servidor aplica a esa tabla tras pasar a `utf8mb4`, THEN THE system SHALL abortar antes de modificar cualquier tabla, indicando cuántas tablas lo impiden y, de ellas, al menos la primera y el motivo; el aviso debe llegar completo al operador en los motores de FR-12, también con nombres largos de tabla o columna.
 - **FR-10:** IF la migración aborta por FR-9, FR-19 o FR-20, THEN THE system SHALL dejar todas las tablas exactamente como estaban.
 - **FR-11:** IF la conversión falla a mitad de camino por otra causa (por ejemplo, permisos insuficientes sobre una tabla), THEN THE system SHALL permitir reejecutarla y terminar de convertir las tablas pendientes (FR-7).
-- **FR-19:** IF en alguna columna con índice único dos valores distintos pasarían a considerarse iguales con `utf8mb4_spanish_ci`, THEN THE system SHALL abortar antes de modificar cualquier tabla, indicando la tabla y la columna.
+- **FR-19:** IF en alguna columna con índice único dos valores distintos pasarían a considerarse iguales con `utf8mb4_spanish_ci`, THEN THE system SHALL abortar antes de modificar cualquier tabla, indicando cuántas tablas lo impiden y, de ellas, al menos la primera con su columna; el aviso debe llegar completo al operador en los motores de FR-12.
 - **FR-20:** IF la base no tiene aplicadas las migraciones de esquema anteriores a esta (011 a 014), THEN THE system SHALL abortar antes de modificar cualquier tabla indicando que deben aplicarse primero.
 
 ### D. Compatibilidad con motores
@@ -149,6 +149,12 @@ Objetivo: que el texto que escribe el usuario se guarde completo, que lo mismo v
 - Type: add
 - FRs: FR-19, FR-20
 - Reason: la colación nueva puede igualar valores que hoy son distintos, y ejecutar la migración sin las anteriores deja el esquema en un estado inconsistente; ambos casos deben detenerse antes de modificar nada.
+
+### CHG-4 — 2026-12-16 — El aviso de aborto llega completo e indica la columna
+
+- Type: modify
+- FRs: FR-9, FR-19
+- Reason: la validación halló que el aviso por choque de valores nombra la tabla pero no la columna, y que su texto es más largo de lo que algunos motores admiten, con lo que podría llegar cortado al operador; el aviso debe ser completo en todos los motores soportados.
 
 ## Open questions
 

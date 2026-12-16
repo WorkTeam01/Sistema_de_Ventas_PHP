@@ -1,0 +1,39 @@
+DEMO MANUAL T13 - spec 006-utf8mb4 (FR-2, FR-9, FR-10, FR-12)
+Fecha: 2026-12-16
+MariaDB: 10.4.32 (XAMPP/LAMPP)   PHP: 8.2.12 (CLI, servidor embebido)
+
+Resumen
+  Paso 1  Base nueva con schema.sql ........................ OK   (paso1-base-nueva.txt)
+  Paso 2  Base 1.21.1 con datos migrada con la 016 ......... OK   (paso2-base-1.21.1-migrada.txt)
+  Paso 3  Tabla COMPACT: la 016 aborta sin tocar nada ...... OK   (paso3-compact-aborta.txt)
+  Paso 4  MySQL 8.4 ........................................ NO PROBADO (paso4-mysql-8.4.txt)
+
+Detalle
+  1. demo006_new: schema.sql + seeder.sql -> 20 tablas utf8mb4_spanish_ci. Con la app real por HTTP: producto «Café ☕ DEMO006 😀» y
+     cliente «Cliente ñandú 😀 DEMO006» guardados intactos; detalle y formulario de edición los devuelven; la edición (reenviando
+     todos los campos) los conserva; venta con ambos y comprobante GET /sales/invoice/{id}: HTTP 200, %PDF-1.7, 24730 bytes,
+     log del servidor con 0 errores. 11 comprobaciones [OK], 0 [FAIL].
+  2. demo006_old: schema_1.21.1.sql (utf8 / utf8mb4 mezclados: utf8_spanish_ci 12, utf8_general_ci 4, utf8mb4_general_ci 4) + seeder
+     + datos con ñ/acentos; 016 aplicada por PDO::exec en 0.66 s -> 20 tablas y todas las columnas en utf8mb4_spanish_ci; conteo de
+     filas y hash por bytes de las 20 tablas idénticos; los datos previos (Ñandú Peña, Café molido añejo, año, ñandú) idénticos.
+     Después, el mismo flujo web del paso 1: 11 comprobaciones [OK], PDF 200 / %PDF-1.7 / 24904 bytes, log con 0 errores.
+  3. demo006_compact: tb_clientes en ROW_FORMAT=COMPACT. La 016 aborta con
+       Table 'demo006_compact.016 abortada - 1 bloqueos; primera: tb_clientes (indice largo)' doesn't exist
+     Antes/después de TABLE_COLLATION idénticos en las 20 tablas, ninguna con CREATE_TIME distinto, columnas idénticas, 8 filas de
+     tb_clientes antes y después.
+  4. MySQL 8.4 no se probó (no hay 8.4 local). Observación: el identificador del aborto por choque de valor mide 69 caracteres
+     (riesgo abierto: MariaDB 10.4 lo entrega completo; MySQL 8.4 y MariaDB 10.11 sin comprobar).
+
+Método y comandos (scripts en el directorio temporal de la sesión, fuera del repo; credenciales tomadas de .env.testing sin imprimirlas)
+  - Bases temporales con prefijo propio demo006_ (demo006_new, demo006_old, demo006_compact), creadas y borradas por nombre exacto.
+    No se tocó la BD de desarrollo (.env, sin modificar) ni la de los tests.
+  - Esquema/seeder/migración: PDO::exec del archivo completo (mismo método que Utf8mb4MariaDbTest), no el cliente mysql.
+  - App: cd <repo>; php -d variables_order=EGPCS -S 127.0.0.1:8099 -t public public/index.php con DB_HOST/DB_NAME/DB_USER/DB_PASS/
+    APP_URL/APP_TIMEZONE/APP_DEBUG como variables de entorno del proceso (phpdotenv inmutable no las pisa con el .env del repo).
+  - Datos de la demo creados por la UI/HTTP (curl con cookie y CSRF; campos leídos de las vistas y controladores): POST /auth/login
+    (email, password_user, csrf_token), POST /products, POST /products/update (todos los campos de la fila), POST /clients/store,
+    POST /clients/update/{id}, POST /sales/cart/add, POST /sales (pagos[id][monto]), GET /sales/invoice/{id}.
+  - Contraseña del administrador sembrado: reemplazada en la base temporal por una de la demo (no consta aquí).
+  - PDF: comprobante-demo006_new.pdf y comprobante-demo006_old.pdf (~24 KB cada uno), incluidos en esta carpeta.
+
+Nota (2026-12-16): los avisos citados en los pasos 3 y 4 son el formato anterior a CHG-4; el vigente (columna incluida, motivos «indice» y «dup», maximo 64 caracteres) se mide en Utf8mb4MariaDbTest::test_abort_notices_fit_in_an_identifier.

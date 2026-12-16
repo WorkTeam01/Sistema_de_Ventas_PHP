@@ -1,0 +1,66 @@
+PASO 3 - Tabla en ROW_FORMAT=COMPACT: la 016 aborta sin tocar nada (2026-12-16)
+Base temporal: demo006_compact (MariaDB 10.4.32, PHP 8.2.12). Esquema 1.21.1 + seeder; solo tb_clientes en COMPACT (columnas indexadas varchar(255) = 1020 bytes > 767).
+Método: PDO::exec del archivo completo, como assertMigrationAborts() de Utf8mb4MariaDbTest.
+==================================================================
+== Base demo006_compact: esquema 1.21.1 + seeder; tb_clientes pasa a ROW_FORMAT=COMPACT
+tb_clientes ROW_FORMAT = Compact
+ROW_FORMAT por tabla (resumen): {"Compact":1,"Dynamic":19}
+
+TABLE_COLLATION ANTES:
+  tb_activity_log: utf8_spanish_ci
+  tb_ajustes_stock: utf8mb4_general_ci
+  tb_almacen: utf8_spanish_ci
+  tb_carrito: utf8_spanish_ci
+  tb_categorias: utf8_spanish_ci
+  tb_clientes: utf8_spanish_ci
+  tb_compras: utf8_spanish_ci
+  tb_devoluciones: utf8_spanish_ci
+  tb_devolucion_items: utf8_spanish_ci
+  tb_intentos_auth: utf8_general_ci
+  tb_metodos_pago: utf8mb4_general_ci
+  tb_pagos: utf8_general_ci
+  tb_permisos: utf8mb4_general_ci
+  tb_pos_reservas: utf8_general_ci
+  tb_proveedores: utf8_spanish_ci
+  tb_roles: utf8_spanish_ci
+  tb_rol_permiso: utf8mb4_general_ci
+  tb_sesiones_recordadas: utf8_general_ci
+  tb_usuarios: utf8_spanish_ci
+  tb_ventas: utf8_spanish_ci
+
+== Aplicación de 016_utf8mb4.sql (PDO::exec)
+Aborto (código PDO 42S02):
+SQLSTATE[42S02]: Base table or view not found: 1146 Table 'demo006_compact.016 abortada - 1 bloqueos; primera: tb_clientes (indice largo)' doesn't exist
+
+TABLE_COLLATION DESPUÉS:
+  tb_activity_log: utf8_spanish_ci
+  tb_ajustes_stock: utf8mb4_general_ci
+  tb_almacen: utf8_spanish_ci
+  tb_carrito: utf8_spanish_ci
+  tb_categorias: utf8_spanish_ci
+  tb_clientes: utf8_spanish_ci
+  tb_compras: utf8_spanish_ci
+  tb_devoluciones: utf8_spanish_ci
+  tb_devolucion_items: utf8_spanish_ci
+  tb_intentos_auth: utf8_general_ci
+  tb_metodos_pago: utf8mb4_general_ci
+  tb_pagos: utf8_general_ci
+  tb_permisos: utf8mb4_general_ci
+  tb_pos_reservas: utf8_general_ci
+  tb_proveedores: utf8_spanish_ci
+  tb_roles: utf8_spanish_ci
+  tb_rol_permiso: utf8mb4_general_ci
+  tb_sesiones_recordadas: utf8_general_ci
+  tb_usuarios: utf8_spanish_ci
+  tb_ventas: utf8_spanish_ci
+
+Tablas cuya colación cambió: ninguna (de 20)
+Tablas con CREATE_TIME distinto (reescritas): ninguna
+Colación de columnas idéntica antes/después: sí
+Filas en tb_clientes antes/después: 8 / 8
+[OK]   aborta con «016 abortada … tb_clientes (indice largo)»
+[OK]   ninguna tabla ni columna cambió (0 ALTER aplicados)
+Identificador del aborto: «016 abortada - 1 bloqueos; primera: tb_clientes (indice largo)» = 62 caracteres
+RESULTADO PASO 3: OK
+
+Nota (2026-12-16): el texto del aviso de este paso es el formato anterior a CHG-4 (motivo «indice largo»). Desde CHG-4 es «016 abortada - 1 bloqueos; primera: tb_clientes (indice)»; la ejecucion de arriba no se repitio.

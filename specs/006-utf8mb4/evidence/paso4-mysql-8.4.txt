@@ -1,0 +1,17 @@
+PASO 4 - MySQL 8.4 (2026-12-16)
+
+Resultado: NO PROBADO.
+
+No hay MySQL 8.4 local: el único servidor disponible es MariaDB 10.4.32 (XAMPP/LAMPP). Los pasos 1 a 3 se ejecutaron solo contra ese motor.
+No se inventa ningún resultado para MySQL 8.4. Si el usuario lo prueba, el resultado se anota aquí.
+
+Para probarlo: ejecutar este mismo flujo (esquema nuevo; fixture schema_1.21.1.sql + 016; tabla COMPACT) y, en especial, la suite
+  vendor/bin/phpunit tests/Integration/Models/Utf8mb4MariaDbTest.php
+apuntando DB_TEST_* a un MySQL 8.4.
+
+Observación (riesgo abierto): el identificador con el que la 016 comunica el aborto por choque de valor mide 69 caracteres
+("016 abortada - 1 bloqueos; primera: tb_metodos_pago (choque de valor)", medido con mb_strlen). MariaDB 10.4.32 lo entrega
+completo en el mensaje de error (verificado en Utf8mb4MariaDbTest); MySQL 8.4 y MariaDB 10.11 no se comprobaron y podrían
+truncar identificadores (el límite de nombre de tabla es 64 caracteres). El aborto del paso 3 (62 caracteres) sí cabe.
+
+Nota (2026-12-16): observacion anterior a CHG-4; el aviso por choque de valor es ahora «016 abortada - 1 bloqueos; primera: tb_metodos_pago.nombre (dup)» (64 caracteres), medido en Utf8mb4MariaDbTest.

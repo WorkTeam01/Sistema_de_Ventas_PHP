@@ -1,0 +1,62 @@
+PASO 1 - Base nueva con schema.sql (2026-12-16)
+Base temporal: demo006_new (MariaDB 10.4.32, PHP 8.2.12). Esquema: database/schema.sql + database/seeder.sql (PDO::exec).
+Tablas resultantes: 20 en utf8mb4_spanish_ci; columnas con colación fuera de utf8mb4/utf8mb4_spanish_ci: 0.
+La contraseña del administrador sembrado se reemplazó en la base temporal por una propia de la demo (no se imprime).
+Método: la app real por HTTP (php -d variables_order=EGPCS -S 127.0.0.1:8099 -t public public/index.php, entorno propio por variables de entorno) con curl; sin usar los modelos directamente.
+PDF generado: comprobante-demo006_new.pdf (24730 bytes).
+==================================================================
+servidor PID 74092 puerto 8099 base demo006_new
+--- login
+POST /auth/login -> 302
+GET /products -> 200
+--- producto con emoji (POST /products)
+POST /products -> 302
+id_producto=11
+SELECT nombre, descripcion, HEX(nombre) en BD:
+Café ☕ DEMO006 😀	Descripción ñandú ☕ 😀 DEMO006
+[OK]   producto guardado con emoji intacto en BD
+--- detalle y edición del producto
+GET /products/show/11 bytes=24938
+[OK]   detalle del producto contiene el nombre con emoji
+[OK]   formulario de edición precarga el nombre con emoji
+--- guardar edición (reenvía todos los campos de la fila)
+fila antes: 1	1	50	5.00	12.50	2026-12-16
+POST /products/update -> 302
+fila después:
+Café ☕ DEMO006 😀 editado 🍺	Descripción editada ñandú ☕ 😀 DEMO006	10	12.50
+[OK]   edición conserva emoji (☕ y 🍺)
+--- cliente con emoji (POST /clients/store, JSON)
+respuesta: {"success":true,"message":"El cliente se registr\u00f3 exitosamente.","data":{"id_cliente":9,"nombre_cliente":"Cliente \u00f1and\u00fa \ud83d\ude00 DEMO006","nit_ci_cliente":"90068099","celular_cliente":"70006006","email_cliente":"demo006-demo006_new@example.com"}}
+id_cliente=9
+[OK]   cliente guardado con emoji intacto en BD
+--- detalle del cliente (GET /clients/show/9, JSON)
+{"success":true,"data":{"id_cliente":9,"nombre_cliente":"Cliente \u00f1and\u00fa \ud83d\ude00 DEMO006","nit_ci_cliente":"90068099","celular_cliente":"70006006","email_cliente":"demo006-demo006_new@example.com","fyh_creacion":"2026-12-16 12:53:48","fyh_actualizacion":null}}
+[OK]   detalle del cliente devuelve el emoji intacto
+--- edición del cliente (reenvía todos los campos)
+respuesta: {"success":true,"message":"El cliente se actualiz\u00f3 exitosamente."}
+Cliente ñandú 😀 DEMO006 editado 🍺
+[OK]   edición del cliente conserva emoji
+--- venta y comprobante PDF
+nro_venta=30
+POST /sales/cart/add -> 302
+carrito:
+59	30	11	2	NULL
+método efectivo id=1
+POST /sales -> 302
+id_venta=30
+30	30	9	25.00
+[OK]   venta registrada con el producto y el cliente DEMO006
+[OK]   detalle de la venta muestra el cliente (ñandú)
+cabeceras del comprobante:
+HTTP/1.1 200 OK
+X-Content-Type-Options: nosniff
+Content-Type: application/pdf
+Content-Length: 24730
+primeros bytes: %PDF-1.7 ; tamaño=24730 bytes
+[OK]   comprobante PDF generado (HTTP 200, %PDF)
+marcador %%EOF al final: sí
+--- log de errores del servidor (líneas con error/exception/warning/fatal)
+coincidencias=0
+[OK]   log del servidor sin errores
+servidor PID 74092 detenido
+FAILS=0
