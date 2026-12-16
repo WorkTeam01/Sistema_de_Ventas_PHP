@@ -29,7 +29,7 @@ CREATE TABLE IF NOT EXISTS `tb_almacen` (
   UNIQUE KEY `codigo` (`codigo`),
   KEY `id_usuario` (`id_usuario`),
   KEY `id_categoria` (`id_categoria`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 -- --------------------------------------------------------
 -- Tabla: tb_carrito
@@ -45,7 +45,7 @@ CREATE TABLE IF NOT EXISTS `tb_carrito` (
   PRIMARY KEY (`id_carrito`),
   KEY `id_venta` (`nro_venta`),
   KEY `id_producto` (`id_producto`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 -- --------------------------------------------------------
 -- Tabla: tb_categorias
@@ -56,7 +56,7 @@ CREATE TABLE IF NOT EXISTS `tb_categorias` (
   `fyh_creacion` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `fyh_actualizacion` datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id_categoria`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 -- --------------------------------------------------------
 -- Tabla: tb_clientes
@@ -72,7 +72,7 @@ CREATE TABLE IF NOT EXISTS `tb_clientes` (
   PRIMARY KEY (`id_cliente`),
   UNIQUE KEY `nit_ci_cliente` (`nit_ci_cliente`),
   UNIQUE KEY `email_cliente` (`email_cliente`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 -- --------------------------------------------------------
 -- Tabla: tb_compras
@@ -94,7 +94,7 @@ CREATE TABLE IF NOT EXISTS `tb_compras` (
   KEY `id_producto` (`id_producto`),
   KEY `id_proveedor` (`id_proveedor`),
   KEY `id_usuario` (`id_usuario`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 -- --------------------------------------------------------
 -- Tabla: tb_proveedores
@@ -110,7 +110,7 @@ CREATE TABLE IF NOT EXISTS `tb_proveedores` (
   `fyh_creacion` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `fyh_actualizacion` datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id_proveedor`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 -- --------------------------------------------------------
 -- Tabla: tb_roles
@@ -122,7 +122,7 @@ CREATE TABLE IF NOT EXISTS `tb_roles` (
   `fyh_creacion` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `fyh_actualizacion` datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id_rol`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 -- --------------------------------------------------------
 -- Tabla: tb_usuarios
@@ -145,7 +145,7 @@ CREATE TABLE IF NOT EXISTS `tb_usuarios` (
   UNIQUE KEY `email` (`email`),
   KEY `id_rol` (`id_rol`),
   KEY `idx_usuarios_remember_token` (`remember_token`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 -- --------------------------------------------------------
 -- Tabla: tb_ventas
@@ -162,7 +162,7 @@ CREATE TABLE IF NOT EXISTS `tb_ventas` (
   KEY `id_cliente` (`id_cliente`),
   UNIQUE KEY `uq_venta_nro` (`nro_venta`),
   KEY `id_usuario` (`id_usuario`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 -- --------------------------------------------------------
 -- Tabla: tb_activity_log (auditoría de operaciones sensibles)
@@ -187,7 +187,7 @@ CREATE TABLE IF NOT EXISTS `tb_activity_log` (
   CONSTRAINT `tb_activity_log_ibfk_1`
     FOREIGN KEY (`id_usuario`) REFERENCES `tb_usuarios` (`id_usuario`)
     ON DELETE SET NULL ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 -- --------------------------------------------------------
 -- Tabla: tb_ajustes_stock (auditoría de ajustes de inventario)
@@ -207,7 +207,7 @@ CREATE TABLE IF NOT EXISTS `tb_ajustes_stock` (
   KEY `idx_ajuste_producto` (`id_producto`),
   KEY `idx_ajuste_tipo`     (`tipo`),
   KEY `idx_ajuste_fecha`    (`fyh_creacion`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 -- --------------------------------------------------------
 -- Tabla: tb_devoluciones
@@ -226,7 +226,7 @@ CREATE TABLE IF NOT EXISTS `tb_devoluciones` (
   UNIQUE KEY `uq_devolucion_token` (`token_formulario`),
   KEY `idx_devolucion_venta` (`id_venta`),
   KEY `idx_devolucion_usuario` (`id_usuario`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 -- --------------------------------------------------------
 -- Tabla: tb_devolucion_items
@@ -240,7 +240,7 @@ CREATE TABLE IF NOT EXISTS `tb_devolucion_items` (
   PRIMARY KEY (`id_detalle`),
   KEY `idx_dev_item_devolucion` (`id_devolucion`),
   KEY `idx_dev_item_producto` (`id_producto`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 -- --------------------------------------------------------
 -- Tabla: tb_metodos_pago (catálogo configurable de métodos de cobro)
@@ -254,7 +254,7 @@ CREATE TABLE IF NOT EXISTS `tb_metodos_pago` (
   `fyh_actualizacion` datetime     DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id_metodo_pago`),
   UNIQUE KEY `uq_metodo_nombre` (`nombre`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 -- --------------------------------------------------------
 -- Tabla: tb_pagos (una línea de pago por método por venta)
@@ -273,7 +273,7 @@ CREATE TABLE IF NOT EXISTS `tb_pagos` (
     ON DELETE CASCADE ON UPDATE NO ACTION,
   CONSTRAINT `fk_pago_metodo` FOREIGN KEY (`id_metodo_pago`) REFERENCES `tb_metodos_pago` (`id_metodo_pago`)
     ON DELETE NO ACTION ON UPDATE NO ACTION
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 -- --------------------------------------------------------
 -- Tabla: tb_permisos
@@ -286,7 +286,7 @@ CREATE TABLE IF NOT EXISTS `tb_permisos` (
   `fyh_creacion` DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id_permiso`),
   UNIQUE KEY `uq_permiso_clave` (`clave`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 -- --------------------------------------------------------
 -- Tabla: tb_rol_permiso
@@ -297,7 +297,7 @@ CREATE TABLE IF NOT EXISTS `tb_rol_permiso` (
   PRIMARY KEY (`id_rol`, `id_permiso`),
   CONSTRAINT `fk_rp_rol`     FOREIGN KEY (`id_rol`)     REFERENCES `tb_roles`(`id_rol`)     ON DELETE CASCADE,
   CONSTRAINT `fk_rp_permiso` FOREIGN KEY (`id_permiso`) REFERENCES `tb_permisos`(`id_permiso`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 -- --------------------------------------------------------
 -- Tabla: tb_pos_reservas (id_reserva ES el nro_venta del POS)
@@ -310,7 +310,7 @@ CREATE TABLE IF NOT EXISTS `tb_pos_reservas` (
   PRIMARY KEY (`id_reserva`),
   KEY `idx_reserva_usuario` (`id_usuario`, `fyh_liberacion`),
   CONSTRAINT `fk_reserva_usuario` FOREIGN KEY (`id_usuario`) REFERENCES `tb_usuarios` (`id_usuario`) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 -- --------------------------------------------------------
 -- Tabla: tb_intentos_auth (intentos de login y de restablecimiento)
@@ -325,7 +325,7 @@ CREATE TABLE IF NOT EXISTS `tb_intentos_auth` (
   PRIMARY KEY (`id_intento`),
   KEY `idx_intento_correo` (`tipo`, `correo`, `fyh_creacion`),
   KEY `idx_intento_ip` (`tipo`, `ip`, `fyh_creacion`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 -- --------------------------------------------------------
 -- Tabla: tb_sesiones_recordadas (un "recordarme" por dispositivo)
@@ -344,7 +344,7 @@ CREATE TABLE IF NOT EXISTS `tb_sesiones_recordadas` (
   UNIQUE KEY `uq_sesion_selector` (`selector`),
   KEY `idx_sesion_usuario` (`id_usuario`),
   CONSTRAINT `fk_sesion_usuario` FOREIGN KEY (`id_usuario`) REFERENCES `tb_usuarios` (`id_usuario`) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci;
 
 -- --------------------------------------------------------
 -- Restricciones (Foreign Keys)

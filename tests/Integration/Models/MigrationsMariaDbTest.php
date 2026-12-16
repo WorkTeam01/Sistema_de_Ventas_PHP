@@ -56,11 +56,12 @@ final class MigrationsMariaDbTest extends TestCase
         $q = fn(string $sql) => $this->pdo->query($sql)->fetchAll();
         return [
             'tables' => $q(
-                "SELECT TABLE_NAME, ENGINE FROM information_schema.TABLES
+                "SELECT TABLE_NAME, ENGINE, TABLE_COLLATION FROM information_schema.TABLES
                  WHERE TABLE_SCHEMA = DATABASE() AND TABLE_TYPE = 'BASE TABLE' ORDER BY TABLE_NAME"
             ),
             'columns' => $q(
-                "SELECT TABLE_NAME, COLUMN_NAME, ORDINAL_POSITION, COLUMN_TYPE, IS_NULLABLE, COLUMN_DEFAULT, EXTRA
+                "SELECT TABLE_NAME, COLUMN_NAME, ORDINAL_POSITION, COLUMN_TYPE, IS_NULLABLE, COLUMN_DEFAULT, EXTRA,
+                        CHARACTER_SET_NAME, COLLATION_NAME
                  FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE()
                  ORDER BY TABLE_NAME, ORDINAL_POSITION"
             ),

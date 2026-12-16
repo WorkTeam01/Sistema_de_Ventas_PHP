@@ -13,8 +13,10 @@ Guía para publicar el sistema fuera de XAMPP. Instalación local: [README](../.
 | **VPS Linux** (Ubuntu + Nginx + PHP-FPM + MariaDB) | Recomendada: control total, HTTPS con Let's Encrypt, backups propios | Pide más administración                                      |
 | **Hosting compartido** (Hostinger, cPanel)         | El más simple y barato; Apache con `.htaccess`                       | Comprueba que puedes apuntar el docroot a `public/` (ver §3) |
 
-Requisitos: PHP 8.2 o superior (CI prueba 8.2 y 8.3) con `pdo_mysql`, `gd`, `mbstring`, `json`;
-MySQL 5.7+ / MariaDB 10.4+ (CI usa 10.11).
+Requisitos: PHP 8.2 o superior (CI prueba 8.2) con `pdo_mysql`, `gd`, `mbstring`, `json`;
+MariaDB 10.4 o superior (verificado en 10.4 local y 10.11 en CI). MySQL 8.4 es objetivo de compatibilidad
+(las migraciones 012, 014 y 016 están escritas para ambos motores) pero no tiene verificación automática
+ni se ha probado: pruébalo en un entorno de pruebas antes de usarlo en producción.
 
 ## 2. Qué subir
 
@@ -22,7 +24,7 @@ Solo el artefacto de producción, sin `docs/`, `specs/`, `tests/`, `.github/` ni
 (`.gitattributes` ya los marca con `export-ignore`):
 
 ```bash
-git archive --format=tar.gz -o sistema.tar.gz 1.21.1   # tag sin prefijo v
+git archive --format=tar.gz -o sistema.tar.gz 1.22.0   # tag sin prefijo v
 ```
 
 En el servidor: `composer install --no-dev --optimize-autoloader`. No subas `vendor/` de desarrollo ni `.env`.
@@ -76,7 +78,25 @@ usuarios de Vendedor y Comprador.
 
 **Migraciones:** una instalación nueva con `schema.sql` ya las incluye; no las ejecutes. Al actualizar,
 aplica en orden solo las posteriores a tu versión (lista y reglas en el README, § Actualización). La `015`
-se ejecuta una sola vez.
+se ejecuta una sola vez y aparte.
+
+La `016` pasa las 20 tablas a `utf8mb4` con colación `utf8mb4_spanish_ci` (acepta emojis y otros caracteres de
+4 bytes):
+
+- Ejecútala después de la `011` a la `014` (sin ellas aborta sin tocar nada) y con las tablas ya existentes.
+- Haz un respaldo antes y ejecútala con la app detenida o sin ventas en curso: reescribe las tablas y las bloquea
+  mientras dura la conversión. El usuario de la BD necesita privilegios sobre todas las tablas.
+- Es reejecutable: una base ya convertida no cambia y una interrumpida retoma lo pendiente.
+- Lee el mensaje si aborta. Antes de modificar nada comprueba que cada índice sobre texto quepa en el límite del
+  servidor y que ningún valor único choque con la nueva colación; el aviso indica cuántas tablas lo impiden y la
+  primera con su motivo. El motivo es una de estas palabras:
+  - `indice`: un índice sobre texto no cabe en el límite del servidor (tabla con formato de fila antiguo,
+    `COMPACT`/`REDUNDANT`). Conviértela a mano con `ALTER TABLE <tabla> ROW_FORMAT=DYNAMIC` y reejecuta.
+  - `dup`: dos valores distintos de una columna única pasarían a ser iguales con la colación nueva (por ejemplo
+    `ß` y `ss`). El aviso da `tabla.columna`; busca esos valores, corrígelos o elimina el duplicado y reejecuta.
+  - Si la base no tiene aplicadas la `011` a la `014`, el aviso lo dice con todas las letras (`aplica primero 011 a 014`).
+- Efecto visible: `ñ` y `n` pasan a distinguirse en las tablas que usaban una colación general (por ejemplo el
+  nombre de un método de pago). Revertirla a `utf8` solo es seguro si no se guardó ningún carácter de 4 bytes.
 
 ## 5. `.env` de producción
 
@@ -93,7 +113,7 @@ APP_NAME=Operta                       # nombre en el menú, el título, los PDF 
 BUSINESS_ADDRESS="Av. Ejemplo 123"     # dirección, teléfonos y ciudad del encabezado del comprobante de venta y de compra (entre comillas si llevan espacios)
 BUSINESS_PHONES="3000000 - 70000000"
 BUSINESS_CITY="SANTA CRUZ - BOLIVIA"
-APP_VERSION=1.21.1                    # súbela en cada despliegue: invalida la caché de CSS/JS
+APP_VERSION=1.22.0                    # súbela en cada despliegue: invalida la caché de CSS/JS
 APP_DEBUG=false
 HSTS_MAX_AGE=86400                    # opcional; solo se envía si APP_URL es https://
 ```

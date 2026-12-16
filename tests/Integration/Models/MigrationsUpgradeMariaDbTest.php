@@ -9,7 +9,7 @@ use Tests\TestCase;
 
 /**
  * Actualización de una instalación en el estado de 1.18.3 (esquema en tests/fixtures/schema_1.18.3.sql,
- * copia de `git show 1.18.3:database/schema.sql`) con datos representativos: las migraciones 011-014
+ * copia de `git show 1.18.3:database/schema.sql`) con datos representativos: las migraciones 011-014 y 016
  * no deben perder ni reescribir filas de negocio.
  */
 final class MigrationsUpgradeMariaDbTest extends TestCase
@@ -25,6 +25,7 @@ final class MigrationsUpgradeMariaDbTest extends TestCase
         '012_integridad_unicos.sql',
         '013_tokens_y_auth.sql',
         '014_portabilidad_mysql84.sql',
+        '016_utf8mb4.sql',
     ];
 
     /** Columnas de negocio por tabla (sin fyh_actualizacion, que el motor actualiza solo). */
@@ -160,6 +161,29 @@ final class MigrationsUpgradeMariaDbTest extends TestCase
         );
 
         return "{$cols}/{$idx}/{$fks}";
+    }
+
+    public function testEveryTableAndTextColumnEndsInSpanishUtf8mb4(): void
+    {
+        $this->seedRepresentativeData();
+
+        $this->runAll();
+
+        $tables = $this->pdo->query(
+            "SELECT TABLE_NAME FROM information_schema.TABLES
+             WHERE TABLE_SCHEMA = DATABASE() AND TABLE_TYPE = 'BASE TABLE' AND TABLE_COLLATION <> 'utf8mb4_spanish_ci'"
+        )->fetchAll(\PDO::FETCH_COLUMN);
+        $columns = $this->pdo->query(
+            "SELECT CONCAT(TABLE_NAME, '.', COLUMN_NAME) FROM information_schema.COLUMNS
+             WHERE TABLE_SCHEMA = DATABASE() AND COLLATION_NAME IS NOT NULL
+               AND (CHARACTER_SET_NAME <> 'utf8mb4' OR COLLATION_NAME <> 'utf8mb4_spanish_ci')"
+        )->fetchAll(\PDO::FETCH_COLUMN);
+
+        $this->assertSame([], $tables, 'Tablas fuera de utf8mb4_spanish_ci');
+        $this->assertSame([], $columns, 'Columnas fuera de utf8mb4_spanish_ci');
+        $this->assertGreaterThan(0, (int)$this->scalar(
+            "SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND COLLATION_NAME IS NOT NULL"
+        ));
     }
 
     public function testMigrationsKeepEveryBusinessRowAndTotal(): void

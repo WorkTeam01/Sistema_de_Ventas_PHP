@@ -33,6 +33,7 @@ composer test:coverage    # con reporte de cobertura (requiere PCOV)
   | `INT(11)`                     | `INTEGER`          |
   | `ON UPDATE CURRENT_TIMESTAMP` | (omitir)           |
   | `ENGINE=InnoDB CHARSET=`      | (omitir)           |
+  | `COLLATE utf8mb4_spanish_ci`  | (omitir)           |
 
 ## Análisis estático
 
@@ -51,6 +52,12 @@ composer test:coverage    # con reporte de cobertura (requiere PCOV)
   cuyas columnas existen en `tests/fixtures/schema.sqlite.sql`. Al añadir un modelo, declara sus listas.
 
 ## Tests contra MariaDB real (`RefreshMariaDatabase`)
+
+- `Utf8mb4MariaDbTest` comprueba el juego de caracteres y la colación (`utf8mb4_spanish_ci`) del esquema nuevo, que un
+  carácter de 4 bytes se guarda y se lee igual, los abortos de la migración 016 (índice largo, choque de unicidad,
+  migraciones previas ausentes) y que migrar desde `tests/fixtures/schema_1.21.1.sql` (el esquema de 1.21.1, aún
+  en `utf8`) produce las mismas columnas que `schema.sql` y es reejecutable. Si cambia la versión anterior de
+  referencia, regenera ese fixture a partir del `schema.sql` de esa versión.
 
 - Solo para casos que dependen de funciones de fecha del motor MySQL/MariaDB (`CURDATE()`, `NOW()`, `YEAR()`,
   `DATE_FORMAT()`, etc.) que SQLite no soporta o soporta con semántica distinta.
