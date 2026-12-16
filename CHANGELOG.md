@@ -9,18 +9,41 @@ y este proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [1.22.0] - 2026-12-16
+
+Todas las tablas pasan a `utf8mb4` con colación `utf8mb4_spanish_ci`: ya se guardan emojis y otros caracteres de 4 bytes en nombres, observaciones y direcciones. Incluye la migración `016_utf8mb4.sql`.
+
+### Actualización desde 1.21.1
+
+1. Haz un respaldo de la base y ejecuta la migración con la app detenida o sin ventas en curso, porque reescribe las tablas: `database/migrations/016_utf8mb4.sql`. Requiere haber aplicado antes la `011` a la `014` (la `015` es de una sola vez y no es requisito). Es reejecutable: una base ya convertida no cambia y una interrumpida retoma lo pendiente.
+2. Si aborta, el aviso dice cuántas tablas lo impiden y la primera: `tabla (indice)` es un índice sobre texto que no cabe en el servidor (tabla con formato de fila antiguo; conviértela con `ALTER TABLE <tabla> ROW_FORMAT=DYNAMIC` y reejecuta); `tabla.columna (dup)` son dos valores únicos que pasarían a ser iguales con la colación nueva (corrígelos y reejecuta). Hasta entonces no se toca ninguna tabla.
+3. Sube `APP_VERSION` a `1.22.0` en `.env`.
+
+Efectos a tener en cuenta: `ñ` y `n` pasan a distinguirse en las 4 tablas que usaban una colación general (por ejemplo el nombre de un método de pago); los emojis comparan iguales entre sí; revertir a `utf8` solo es seguro si no se guardó ningún carácter de 4 bytes. MariaDB 10.4 y 10.11 verificados; MySQL 8.4 no se ha probado.
+
 ### Corregido
 
 - Devoluciones: el formulario emite un token de un solo uso ligado a la sesión y a la venta, y el servidor solo acepta uno que él emitió o que ya pertenece a una devolución de esa venta (el reenvío sigue mostrando la original). Un token inventado o de otra venta se rechaza con un mensaje que pide reabrir el formulario, sin crear nada ni tocar el stock; antes un token de otra venta se informaba como «conflicto de cantidades».
 
 ### Cambiado
 
+- Nuevo logotipo de Operta (un recibo cuya ventana es la O): menú, encabezado móvil, login, favicon, icono para iOS, PDF de comprobantes y README. Las fuentes (SVG, PNG, iconos web y guía de uso) pasan de `docs/brand/` a `brand/`, que no se despliega. El menú lateral muestra el nombre del producto en lugar de «Página principal», el login usa el logotipo horizontal (solo con el nombre «Operta»), las páginas 403, 404 y 500 muestran el símbolo el correo de restablecimiento lleva el logotipo incrustado en la cabecera (con los colores de la marca), los reportes en PDF llevan el símbolo sobre el título; en modo oscuro el símbolo se aclara para contrastar con el menú. Se añaden `public/favicon.ico`, `public/img/apple-touch-icon.png` y, en `brand/`, el social preview del repositorio y la miniatura de LinkedIn; los navegadores pueden mostrar el icono anterior hasta recargar sin caché.
+- Esquema nuevo (`schema.sql`): las 20 tablas declaran `utf8mb4` y `utf8mb4_spanish_ci`; antes 16 estaban en `utf8` y 4 en `utf8mb4` con una colación general que trataba la `ñ` como `n`.
+- Requisitos de motor: README y guía de despliegue pasan de «MySQL 5.7+» a MariaDB 10.4+ (verificado en 10.4 y 10.11); la guía ya no dice que el CI prueba PHP 8.3.
 - CI en dos jobs: `Calidad y Unit` (validación de composer, audit, PHPStan, sintaxis de JS con `node --check` y tests unitarios, sin base de datos) e `Integración (PHP 8.2)` (suite de integración con MariaDB, solo si el primero pasa). `master` queda protegida contra force-push y borrado y exige esos checks.
 - Dependencias: `tecnickcom/tcpdf` 6.11.3 → 6.11.4 y `vlucas/phpdotenv` 5.6.3 → 5.8.1 (Dependabot).
+- Capturas del README renovadas (dashboard, ventas, almacén y compras) con el nuevo logotipo y los datos de demostración.
+
+### Eliminado
+
+- `public/img/mendocina.jpg`: imagen de ejemplo que ninguna vista usaba.
 
 ### Agregado
 
+- Migración `016_utf8mb4.sql`: convierte las tablas y columnas de texto, conserva los datos, los índices y las claves, y se detiene sin tocar nada si falta la `011` a la `014`, si un índice no cabe o si un valor único chocaría con la colación nueva.
+- Pruebas contra MariaDB de la conversión, la reejecución, los abortos y el emoji de ida y vuelta, y un fixture con el esquema de 1.21.1.
 - `.editorconfig` (UTF-8, LF, 4 espacios; 2 en json, yml y md).
+- `SECURITY.md` (reporte privado de vulnerabilidades), plantillas de issue (error y mejora) y de pull request, y sección «Inicio rápido» en el README.
 
 ## [1.21.1] - 2026-12-09
 
@@ -1233,7 +1256,8 @@ Opcionales en `.env` (valores por defecto si faltan): `LOGIN_MAX_PER_EMAIL`,
 - XSS almacenado por falta de `htmlspecialchars()` en varias vistas.
 - Contraseñas mostradas en texto plano en formularios de usuarios.
 
-[Unreleased]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.21.1...HEAD
+[Unreleased]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.22.0...HEAD
+[1.22.0]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.21.1...1.22.0
 [1.21.1]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.21.0...1.21.1
 [1.21.0]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.20.0...1.21.0
 [1.20.0]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.19.4...1.20.0

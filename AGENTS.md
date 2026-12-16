@@ -11,7 +11,7 @@
 Sistema de gestión de ventas con control de inventario, facturación, gestión de clientes y acceso por roles.
 Permite registrar ventas, compras a proveedores, gestionar el almacén y emitir comprobantes de venta en PDF.
 
-**Estado actual:** 1.21.1 — MVC completo, RBAC granular con gestión por UI, ventas/compras/dashboard scopeados por permiso y por usuario, devoluciones parciales, formas de pago + pago mixto, audit log, hardening de seguridad y accesibilidad (WCAG AA, claro y oscuro), moneda y zona horaria configurables por `.env`. Historial completo en [CHANGELOG.md](CHANGELOG.md); despliegue en [docs/guides/despliegue.md](docs/guides/despliegue.md).
+**Estado actual:** 1.22.0 — MVC completo, RBAC granular con gestión por UI, ventas/compras/dashboard scopeados por permiso y por usuario, devoluciones parciales, formas de pago + pago mixto, audit log, hardening de seguridad y accesibilidad (WCAG AA, claro y oscuro), moneda y zona horaria configurables por `.env`. Historial completo en [CHANGELOG.md](CHANGELOG.md); despliegue en [docs/guides/despliegue.md](docs/guides/despliegue.md).
 
 ---
 
@@ -267,4 +267,4 @@ Comandos: `/sdd:constitution` · `/sdd:spec` · `/sdd:clarify` · `/sdd:plan` ·
 
 ---
 
-_Última actualización: 2026-12-09 — 1.21.1. Historial completo en [CHANGELOG.md](CHANGELOG.md)._
+_Última actualización: 2026-12-16 — 1.22.0. Historial completo en [CHANGELOG.md](CHANGELOG.md)._

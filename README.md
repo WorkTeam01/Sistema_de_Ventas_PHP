@@ -11,7 +11,7 @@
 
 Cubre el ciclo completo: punto de venta con comprobantes en PDF, compras a proveedores, control de inventario, reportes por período y acceso por roles y permisos.
 
-![Versión](https://img.shields.io/badge/Versión-1.21.1-blue)
+![Versión](https://img.shields.io/badge/Versión-1.22.0-blue)
 ![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)
 ![MariaDB](https://img.shields.io/badge/MariaDB-10.4%2B-003545?logo=mariadb&logoColor=white)
 ![AdminLTE](https://img.shields.io/badge/AdminLTE-3.2.0-3c8dbc)

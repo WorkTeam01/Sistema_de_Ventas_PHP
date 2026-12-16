@@ -285,5 +285,5 @@ Los colaboradores que mergeen features significativas serán agregados a `README
 
 ---
 
-_Última actualización: 2026-12-09 — 1.21.1_
+_Última actualización: 2026-12-16 — 1.22.0_
 _Sigue las prácticas de AGENTS.md y CLAUDE.md — son la fuente de verdad._

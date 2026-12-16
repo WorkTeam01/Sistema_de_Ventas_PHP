@@ -17,4 +17,4 @@ Features nuevas siguen Spec-Driven Development (`/sdd:constitution`, `/sdd:spec`
 
 ---
 
-_Última actualización: 2026-12-09 — 1.21.1 (+ cambios sin publicar)_
+_Última actualización: 2026-12-16 — 1.22.0_
