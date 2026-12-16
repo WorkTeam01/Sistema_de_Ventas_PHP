@@ -315,7 +315,8 @@ final class Utf8mb4MariaDbTest extends TestCase
 
         $collations = $this->tableCollations();
         $this->assertSame(self::COLLATION, $collations['tb_ventas']);
-        $this->assertSame('utf8_spanish_ci', $collations['tb_clientes']);
+        // MariaDB 10.6+ informa el alias `utf8` como `utf8mb3`.
+        $this->assertSame('utf8_spanish_ci', str_replace('utf8mb3_', 'utf8_', $collations['tb_clientes']));
         $convertedAt = $this->tableCreationTimes()['tb_ventas'];
 
         sleep(1);

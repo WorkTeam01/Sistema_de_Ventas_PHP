@@ -58,6 +58,8 @@ composer test:coverage    # con reporte de cobertura (requiere PCOV)
   migraciones previas ausentes) y que migrar desde `tests/fixtures/schema_1.21.1.sql` (el esquema de 1.21.1, aún
   en `utf8`) produce las mismas columnas que `schema.sql` y es reejecutable. Si cambia la versión anterior de
   referencia, regenera ese fixture a partir del `schema.sql` de esa versión.
+  Los tests no deben comparar el nombre literal de una colación `utf8`: MariaDB 10.6 y posteriores (el CI usa 10.11) lo informan
+  como `utf8mb3`, y MariaDB 10.4 (local) como `utf8`.
 
 - Solo para casos que dependen de funciones de fecha del motor MySQL/MariaDB (`CURDATE()`, `NOW()`, `YEAR()`,
   `DATE_FORMAT()`, etc.) que SQLite no soporta o soporta con semántica distinta.
