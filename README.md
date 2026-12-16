@@ -20,11 +20,30 @@ Cubre el ciclo completo: punto de venta con comprobantes en PDF, compras a prove
 ![Tests](https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/actions/workflows/tests.yml/badge.svg)
 ![Licencia](https://img.shields.io/badge/Licencia-MIT-green)
 
-[Características](#características) · [Capturas](#capturas) · [Instalación](#instalación) · [Seguridad](#seguridad) · [Documentación](#documentación-para-desarrolladores) · [Changelog](CHANGELOG.md)
+[Inicio rápido](#inicio-rápido) · [Características](#características) · [Capturas](#capturas) · [Instalación](#instalación) · [Seguridad](#seguridad) · [Documentación](#documentación-para-desarrolladores) · [Changelog](CHANGELOG.md)
 
 </div>
 
 > **Operta** es el nombre del producto y se configura con `APP_NAME` en `.env`; el repositorio se llama `Sistema_de_Ventas_PHP`.
+
+---
+
+## Inicio rápido
+
+Con XAMPP (Apache y MariaDB) ya instalado y arrancado:
+
+```bash
+git clone https://github.com/WorkTeam01/Sistema_de_Ventas_PHP.git /opt/lampp/htdocs/Sistema_de_Ventas_PHP
+cd /opt/lampp/htdocs/Sistema_de_Ventas_PHP
+composer install
+cp .env.example .env     # completa DB_NAME=sistemadeventas, DB_USER y DB_PASS
+mysql -u root -p -e "CREATE DATABASE sistemadeventas;"
+mysql -u root -p sistemadeventas < database/schema.sql
+mysql -u root -p sistemadeventas < database/seeder.sql
+php database/seed_demo.php   # opcional: un minimarket con 6 meses de historial
+```
+
+Abre `http://localhost/Sistema_de_Ventas_PHP/public/` e ingresa con `admin@sistema.com` / `admin123` (o `demo.admin@demo.local` / `demo1234` si cargaste la demo). Rutas de Windows y macOS, variables de entorno y correo: [Instalación](#instalación).
 
 ---
 
@@ -320,6 +339,8 @@ esos permisos queda scopeado a sus propios registros sin tocar código.
 - **"Recordarme"** — cookie httponly/samesite=Strict con token SHA-256 rotado en cada auto-login
 - **Timeout de sesión** — expiración por inactividad configurable (default: 60 minutos)
 - **Restablecimiento de contraseña** — token `bin2hex(random_bytes(32))`, expiración 1 hora, un solo uso
+
+Para reportar una vulnerabilidad, sigue [SECURITY.md](SECURITY.md).
 
 ---
 
