@@ -13,7 +13,7 @@ Cubre el ciclo completo: punto de venta con comprobantes en PDF, compras a prove
 
 ![Versión](https://img.shields.io/badge/Versión-1.21.1-blue)
 ![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-5.7%2B-4479A1?logo=mysql&logoColor=white)
+![MariaDB](https://img.shields.io/badge/MariaDB-10.4%2B-003545?logo=mariadb&logoColor=white)
 ![AdminLTE](https://img.shields.io/badge/AdminLTE-3.2.0-3c8dbc)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-4-7952B3?logo=bootstrap&logoColor=white)
 ![PHPUnit](https://img.shields.io/badge/PHPUnit-11.x-6C6EAA?logo=php&logoColor=white)
@@ -87,7 +87,7 @@ Historial de compras a proveedores, con actualización automática de stock al r
 | Capa              | Tecnología                                                                     |
 | ----------------- | ------------------------------------------------------------------------------ |
 | **Backend**       | PHP 8.2+ — MVC custom con PSR-4 vía Composer (sin framework)                   |
-| **Base de datos** | MySQL 5.7+ / MariaDB 10.4+ con PDO y prepared statements                       |
+| **Base de datos** | MariaDB 10.4+ con PDO y prepared statements (MySQL 8.4 sin probar)             |
 | **Frontend**      | AdminLTE 3.2.0, Bootstrap 4, jQuery, DataTables, SweetAlert2                   |
 | **PDF**           | TCPDF (`tecnickcom/tcpdf`) — comprobantes y reportes                           |
 | **Email**         | PHPMailer (`phpmailer/phpmailer`) — SMTP Gmail con App Password                |
@@ -98,7 +98,7 @@ Historial de compras a proveedores, con actualización automática de stock al r
 ## Requisitos
 
 - PHP 8.2 o superior con extensiones `pdo_mysql`, `gd`, `mbstring`, `fileinfo`, `json`
-- MySQL 5.7+ / MariaDB 10.4+
+- MariaDB 10.4+ (verificado en 10.4 y 10.11). MySQL 8.4 está previsto pero sin verificar
 - Apache 2.4+ (incluido en XAMPP)
 - Composer
 
@@ -247,6 +247,7 @@ mysql -u root -p sistemadeventas < database/migrations/012_integridad_unicos.sql
 mysql -u root -p sistemadeventas < database/migrations/013_tokens_y_auth.sql
 mysql -u root -p sistemadeventas < database/migrations/014_portabilidad_mysql84.sql
 mysql -u root -p sistemadeventas < database/migrations/015_decodificar_entidades_html.sql
+mysql -u root -p sistemadeventas < database/migrations/016_utf8mb4.sql
 ```
 
 **Windows** (desde `C:\xampp\mysql\bin\`):
@@ -267,6 +268,7 @@ mysql -u root -p sistemadeventas < C:\xampp\htdocs\Sistema_de_Ventas_PHP\databas
 mysql -u root -p sistemadeventas < C:\xampp\htdocs\Sistema_de_Ventas_PHP\database\migrations\013_tokens_y_auth.sql
 mysql -u root -p sistemadeventas < C:\xampp\htdocs\Sistema_de_Ventas_PHP\database\migrations\014_portabilidad_mysql84.sql
 mysql -u root -p sistemadeventas < C:\xampp\htdocs\Sistema_de_Ventas_PHP\database\migrations\015_decodificar_entidades_html.sql
+mysql -u root -p sistemadeventas < C:\xampp\htdocs\Sistema_de_Ventas_PHP\database\migrations\016_utf8mb4.sql
 ```
 
 > Si instalaste desde cero con la versión actual, la BD ya incluye todos los
@@ -275,6 +277,10 @@ mysql -u root -p sistemadeventas < C:\xampp\htdocs\Sistema_de_Ventas_PHP\databas
 > La `015` (decodifica las entidades HTML que guardaban versiones anteriores) se ejecuta
 > **una sola vez** y solo en bases que vienen de 1.19.0 o anteriores; a diferencia de las
 > demás no es reejecutable.
+>
+> La `016` convierte las 20 tablas a `utf8mb4` / `utf8mb4_spanish_ci` (acepta emojis). Se ejecuta
+> después de la `011` a la `014`, con respaldo y sin ventas en curso, y es reejecutable. Si el servidor
+> no admite los índices más largos, aborta sin tocar nada.
 
 ---
 

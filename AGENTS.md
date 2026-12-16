@@ -68,6 +68,8 @@ Todo pasa por `public/index.php` → `Router` → middleware → controller → 
 
 `Database::connect()` fija `time_zone` de la sesión al desplazamiento UTC de `APP_TIMEZONE` (`+HH:MM`, no el nombre: no exige tablas de zonas en el servidor), así `NOW()`/`CURDATE()`/`fyh_creacion` usan el mismo reloj que `date()` de PHP. Al desplegar en un servidor MySQL cuya zona difiera de `APP_TIMEZONE`, las filas anteriores quedaron guardadas en la hora del servidor y se leerán desplazadas.
 
+Juego de caracteres: las 20 tablas están en `utf8mb4` con colación `utf8mb4_spanish_ci` declarada explícitamente en `schema.sql` (no depende del valor por defecto del servidor, que difiere entre MariaDB y MySQL); la migración 016 convierte las instalaciones existentes con `CONVERT TO` y redeclara las columnas `TEXT` para que no pasen a `MEDIUMTEXT`. Las comparaciones y los campos únicos ignoran mayúsculas y tildes pero distinguen `ñ` de `n`; los emojis comparan iguales entre sí (propiedad de toda colación no binaria, aceptada). Un esquema nuevo debe declarar `CHARSET=utf8mb4 COLLATE=utf8mb4_spanish_ci` en cada tabla.
+
 Estructura completa de tablas, campos, claves y relaciones: [docs/schema.md](docs/schema.md) (vista derivada de `database/schema.sql` y `database/migrations/`; se regenera con `/sdd:docs schema`).
 
 Invariantes que el esquema no deja ver:

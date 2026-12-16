@@ -45,12 +45,13 @@ retroactivos. El detalle vive en [CHANGELOG.md](../CHANGELOG.md)._
 27. **Interruptor de tema en la barra superior** — reemplaza el panel de configuración; botón sol/luna accesible. Sin spec. → CHANGELOG 1.21.0
 28. **Encabezado de factura y compra por `.env`** — `BUSINESS_ADDRESS`, `BUSINESS_PHONES` y `BUSINESS_CITY`. Sin spec. → CHANGELOG 1.21.0
 29. **Ronda 1.21.1** — entradas con forma de array sin 500, tests de arquitectura (CSRF en todo POST), PDF «Comprobante de venta» sin datos fiscales, KPI del dashboard por rango de fechas, y PHPStan, `composer audit` y Dependabot en CI (solo desarrollo, no se despliegan). Sin spec. → CHANGELOG 1.21.1
+30. **Juego de caracteres utf8mb4** — las 20 tablas en `utf8mb4` / `utf8mb4_spanish_ci` (acepta emojis), migración 016 reejecutable que aborta sin tocar nada si el servidor no admite los índices más largos o un valor único chocaría con la colación, con el aviso completo y la columna. → `specs/006-utf8mb4/`
 
 ## Siguiente 🔜
 
 - **En curso**
-  - `utf8` → `utf8mb4` → [specs/006-utf8mb4/](../specs/006-utf8mb4/): spec, plan y 13 tareas aprobados (colación `utf8mb4_spanish_ci`, migración 016 reejecutable que aborta si el servidor no admite los índices más largos); falta implementar desde T1.
-- **Hecho y sin publicar** (para la próxima versión, ver `[Unreleased]` del CHANGELOG)
+  - Ninguna.
+- **Hecho y sin publicar** (incluido en la 1.22.0 del CHANGELOG; el tag aún no se publica)
   - Token de devolución emitido por el servidor → cambio CHG-1 de [specs/004-auditoria-seguridad-integridad/](../specs/004-auditoria-seguridad-integridad/) (T65): `validation.md` re-validada, 66 de 66 requisitos.
   - CI en dos jobs (`Calidad y Unit`, `Integración`), lint de sintaxis de JS, `.editorconfig` y protección de `master`.
   - Dependabot: `tecnickcom/tcpdf` 6.11.4 y `vlucas/phpdotenv` 5.8.1 fusionadas.
