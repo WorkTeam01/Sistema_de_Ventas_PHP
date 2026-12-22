@@ -93,9 +93,9 @@
                         <div class="card-body p-0">
                             <?php
                             $rows    = $rowsBefore;
-                            $panelId = 'before';
-                            include __DIR__ . '/partial/_data-panel.php';
-                            ?>
+                        $panelId = 'before';
+                        include __DIR__ . '/partial/_data-panel.php';
+                        ?>
                         </div>
                     </div>
 
@@ -106,10 +106,10 @@
                         </div>
                         <div class="card-body p-0">
                             <?php
-                            $rows    = $rowsAfter;
-                            $panelId = 'after';
-                            include __DIR__ . '/partial/_data-panel.php';
-                            ?>
+                        $rows    = $rowsAfter;
+                        $panelId = 'after';
+                        include __DIR__ . '/partial/_data-panel.php';
+                        ?>
                         </div>
                     </div>
                 </div>

@@ -8,7 +8,9 @@ use App\Core\Middleware;
 
 class PermissionMiddleware implements Middleware
 {
-    public function __construct(private string $permiso) {}
+    public function __construct(private string $permiso)
+    {
+    }
 
     public function handle(): bool
     {

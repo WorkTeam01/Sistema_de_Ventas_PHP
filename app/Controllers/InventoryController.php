@@ -52,7 +52,7 @@ class InventoryController extends Controller
             'id_producto' => isset($_GET['id_producto']) && $_GET['id_producto'] !== '' ? (int)$_GET['id_producto'] : 0,
         ];
 
-        $filters = array_filter($filtros, fn($v) => $v !== '' && $v !== 0 && $v !== false && $v !== null);
+        $filters = array_filter($filtros, fn ($v) => $v !== '' && $v !== 0 && $v !== false && $v !== null);
 
         $ajustes        = (new StockAdjustment())->history($filters);
         $todosProductos = (new Product())->all();

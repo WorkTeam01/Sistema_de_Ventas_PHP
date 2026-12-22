@@ -22,9 +22,9 @@
             <!-- Filtros -->
             <?php
             $action       = BASE_URL . '/reports/top-products';
-            $dateColClass = 'col-lg-2';
+                        $dateColClass = 'col-lg-2';
 
-            ob_start(); ?>
+                        ob_start(); ?>
             <div class="col-sm-6 col-lg-2">
                 <div class="form-group mb-0">
                     <label for="categoria">Categoría</label>
@@ -61,8 +61,8 @@
                 </div>
             </div>
             <?php $extraFields = [ob_get_clean()];
-            include __DIR__ . '/partial/_date_filter.php';
-            ?>
+                        include __DIR__ . '/partial/_date_filter.php';
+                        ?>
 
             <div class="row">
                 <div class="col-12">
@@ -77,15 +77,15 @@
                                 </h3>
                                 <div class="card-tools">
                                     <?php
-                                    $pdfParams = http_build_query([
-                                        'fecha_desde' => $filters['desde_display'],
-                                        'fecha_hasta' => $filters['hasta_display'],
-                                        'top'         => $top,
-                                        'orden'       => $orden,
-                                        'categoria'   => $categoria ?: '',
-                                        'export'      => 'pdf',
-                                    ]);
-                                    ?>
+                                                $pdfParams = http_build_query([
+                                                    'fecha_desde' => $filters['desde_display'],
+                                                    'fecha_hasta' => $filters['hasta_display'],
+                                                    'top'         => $top,
+                                                    'orden'       => $orden,
+                                                    'categoria'   => $categoria ?: '',
+                                                    'export'      => 'pdf',
+                                                ]);
+                        ?>
                                     <a href="<?= BASE_URL ?>/reports/top-products?<?= $pdfParams ?>"
                                         class="btn btn-sm btn-danger" title="Exportar PDF" target="_blank">
                                         <i class="fas fa-file-pdf mr-1"></i> PDF

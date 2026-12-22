@@ -24,7 +24,7 @@ final class RoutesAuthOrderTest extends TestCase
 
         foreach ($matches[1] as $list) {
             $checked++;
-            $items = array_map(static fn(string $item): string => trim($item, " \t\r\n'\""), explode(',', $list));
+            $items = array_map(static fn (string $item): string => trim($item, " \t\r\n'\""), explode(',', $list));
             $auth  = array_search('auth', $items, true);
             $can   = null;
             foreach ($items as $index => $item) {

@@ -27,7 +27,7 @@
                                                     <?php $i = 0;
                                                     foreach ($cart_items as $item) :
                                                         $i++;
-                                                    ?>
+                                                        ?>
                                                         <tr>
                                                             <td class="text-center d-none d-sm-table-cell"><?= $i ?></td>
                                                             <td><?= htmlspecialchars($item['nombre'], ENT_QUOTES, 'UTF-8') ?></td>

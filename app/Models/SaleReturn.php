@@ -378,7 +378,7 @@ class SaleReturn extends Model
         array $lines
     ): void {
         $user = Auth::user();
-        $detail = array_map(static fn(array $line): array => [
+        $detail = array_map(static fn (array $line): array => [
             'id_producto' => $line['id_producto'],
             'cantidad' => $line['cantidad'],
             'precio_unitario' => $line['precio_unitario'],

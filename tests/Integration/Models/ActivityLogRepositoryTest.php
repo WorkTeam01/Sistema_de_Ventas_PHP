@@ -60,12 +60,12 @@ final class ActivityLogRepositoryTest extends TestCase
 
         $row = $this->log->find($id);
         $this->assertNotFalse($row);
-        $this->assertSame('delete',          $row['accion']);
-        $this->assertSame('sale',            $row['entidad']);
-        $this->assertSame(10,                (int)$row['entidad_id']);
-        $this->assertSame('Admin Test',      $row['usuario_nombre']);
-        $this->assertSame(1,                 (int)$row['id_usuario']);
-        $this->assertSame('127.0.0.1',       $row['ip_address']);
+        $this->assertSame('delete', $row['accion']);
+        $this->assertSame('sale', $row['entidad']);
+        $this->assertSame(10, (int)$row['entidad_id']);
+        $this->assertSame('Admin Test', $row['usuario_nombre']);
+        $this->assertSame(1, (int)$row['id_usuario']);
+        $this->assertSame('127.0.0.1', $row['ip_address']);
         $this->assertNotNull($row['datos_anteriores']);
         $this->assertNull($row['datos_nuevos']);
         $this->assertNotNull($row['fyh_creacion']);
@@ -93,8 +93,8 @@ final class ActivityLogRepositoryTest extends TestCase
         $row = $this->log->find($id);
 
         $decoded = json_decode($row['datos_anteriores'], true);
-        $this->assertSame(5,       $decoded['nro_venta']);
-        $this->assertSame('Juan',  $decoded['nombre_cliente']);
+        $this->assertSame(5, $decoded['nro_venta']);
+        $this->assertSame('Juan', $decoded['nombre_cliente']);
     }
 
     // -------------------------------------------------------------------------
@@ -145,7 +145,7 @@ final class ActivityLogRepositoryTest extends TestCase
         // Log sin usuario (como quedaría en MySQL tras ON DELETE SET NULL)
         $idOrfan = $this->insertLog(['id_usuario' => null, 'usuario_nombre' => 'Admin Test']);
         $rowOrfan = $this->log->find($idOrfan);
-        $this->assertNull($rowOrfan['id_usuario'],              'id_usuario puede ser NULL');
+        $this->assertNull($rowOrfan['id_usuario'], 'id_usuario puede ser NULL');
         $this->assertSame('Admin Test', $rowOrfan['usuario_nombre'], 'usuario_nombre se conserva');
     }
 
@@ -174,7 +174,7 @@ final class ActivityLogRepositoryTest extends TestCase
 
     public function test_record_rethrows_a_whitelist_violation_instead_of_logging_it(): void
     {
-        $restricted = new class extends ActivityLog {
+        $restricted = new class () extends ActivityLog {
             public function __construct()
             {
                 parent::__construct();

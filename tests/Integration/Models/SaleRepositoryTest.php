@@ -635,7 +635,7 @@ final class SaleRepositoryTest extends TestCase
      */
     private function saleWithStaleFirstRead(): Sale
     {
-        return new class extends Sale {
+        return new class () extends Sale {
             private int $reads = 0;
 
             protected function findFinalized(int $nroVenta): ?array

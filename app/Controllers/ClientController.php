@@ -218,7 +218,9 @@ class ClientController extends Controller
         if ($deleted) {
             if ($snapshot) {
                 ActivityLog::record(
-                    'delete', 'client', $id,
+                    'delete',
+                    'client',
+                    $id,
                     "Cliente '{$snapshot['nombre_cliente']}' (NIT/CI: {$snapshot['nit_ci_cliente']}) eliminado.",
                     ['nombre_cliente' => $snapshot['nombre_cliente'], 'nit_ci_cliente' => $snapshot['nit_ci_cliente'], 'email_cliente' => $snapshot['email_cliente']]
                 );

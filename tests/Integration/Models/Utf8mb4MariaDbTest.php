@@ -634,7 +634,7 @@ final class Utf8mb4MariaDbTest extends TestCase
         )->fetchAll(\PDO::FETCH_COLUMN);
 
         $columns = array_merge([$column], $others);
-        $quoted = implode(', ', array_map(static fn(string $c): string => "`{$c}`", $columns));
+        $quoted = implode(', ', array_map(static fn (string $c): string => "`{$c}`", $columns));
         $rows = [];
         foreach (['ß', 'ss'] as $i => $value) {
             $values = ["'{$value}'"];

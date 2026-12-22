@@ -237,7 +237,7 @@ final class StockAdjustmentTest extends TestCase
     public function test_register_rethrows_a_whitelist_violation_and_rolls_back(): void
     {
         $id = $this->createProduct();
-        $restricted = new class extends StockAdjustment {
+        $restricted = new class () extends StockAdjustment {
             public function __construct()
             {
                 parent::__construct();

@@ -365,7 +365,7 @@ final class SaleReturnTest extends TestCase
         )->execute([$token]);
 
         // Simula la carrera: la comprobación previa no ve la fila, el INSERT choca con el UNIQUE
-        $racing = new class extends SaleReturn {
+        $racing = new class () extends SaleReturn {
             private bool $first = true;
 
             protected function findByToken(int $idVenta, string $token): ?array
@@ -414,7 +414,7 @@ final class SaleReturnTest extends TestCase
 
         // El perdedor pasó la comprobación previa antes del commit del ganador; al obtener
         // el bloqueo de la venta ya no queda pendiente, pero debe recibir la original y no un conflicto
-        $racing = new class extends SaleReturn {
+        $racing = new class () extends SaleReturn {
             private bool $first = true;
 
             protected function findByToken(int $idVenta, string $token): ?array

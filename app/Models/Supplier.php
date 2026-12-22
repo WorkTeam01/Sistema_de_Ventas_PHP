@@ -57,7 +57,7 @@ class Supplier extends Model
             'empresa'          => $empresa,
             'celular'          => $celular,
             'telefono'         => ($telefono !== null && trim($telefono) !== '') ? trim($telefono) : null,
-            'email'            => ($email    !== null && trim($email)    !== '') ? trim($email)    : null,
+            'email'            => ($email    !== null && trim($email)    !== '') ? trim($email) : null,
             'direccion'        => $direccion,
         ]);
     }
@@ -82,7 +82,7 @@ class Supplier extends Model
             'empresa'          => $empresa,
             'celular'          => $celular,
             'telefono'         => ($telefono !== null && trim($telefono) !== '') ? trim($telefono) : null,
-            'email'            => ($email    !== null && trim($email)    !== '') ? trim($email)    : null,
+            'email'            => ($email    !== null && trim($email)    !== '') ? trim($email) : null,
             'direccion'        => $direccion,
         ]);
     }

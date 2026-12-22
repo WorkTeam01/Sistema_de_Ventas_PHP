@@ -147,10 +147,10 @@
 
             <!-- ===== Gráficos ===== -->
             <?php if (!empty($chartData['datasets'])) :
-                $chartLabelsList = array_map(static fn($d) => mb_strtolower($d['label']), $chartData['datasets']);
+                $chartLabelsList = array_map(static fn ($d) => mb_strtolower($d['label']), $chartData['datasets']);
                 $chartTitle      = implode(' vs ', array_map('ucfirst', $chartLabelsList));
                 $chartDescriptor = implode(' y ', $chartLabelsList);
-            ?>
+                ?>
                 <div class="row align-items-stretch mb-3">
                     <div class="col-lg-8 col-12">
                         <div class="card card-outline card-success h-100">

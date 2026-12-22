@@ -58,11 +58,11 @@
                                 <tbody>
                                     <?php
                                     $contador = 0;
-                                    foreach ($purchases_datos as $purchase) :
-                                        $id_compra = $purchase['id_compra'];
-                                        $id_producto = $purchase['id_producto'];
-                                        $cantidad = (int)$purchase['cantidad'];
-                                    ?>
+                        foreach ($purchases_datos as $purchase) :
+                            $id_compra = $purchase['id_compra'];
+                            $id_producto = $purchase['id_producto'];
+                            $cantidad = (int)$purchase['cantidad'];
+                            ?>
                                         <tr>
                                             <td class="text-center"><?= $contador += 1; ?></td>
                                             <td class="text-center"><?= htmlspecialchars($purchase['nro_compra'], ENT_QUOTES, 'UTF-8'); ?></td>

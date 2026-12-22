@@ -53,7 +53,7 @@ final class MigrationsMariaDbTest extends TestCase
     /** @return array<string, array<int, array<string, mixed>>> */
     private function structure(): array
     {
-        $q = fn(string $sql) => $this->pdo->query($sql)->fetchAll();
+        $q = fn (string $sql) => $this->pdo->query($sql)->fetchAll();
         return [
             'tables' => $q(
                 "SELECT TABLE_NAME, ENGINE, TABLE_COLLATION FROM information_schema.TABLES

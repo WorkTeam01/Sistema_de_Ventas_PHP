@@ -60,7 +60,7 @@ final class ReportReturnsMariaDbTest extends TestCase
         $this->createReturn(2, $current, 50.00);
 
         $rows    = $this->report->salesByPeriod($this->from, $this->to);
-        $listed  = array_sum(array_map(fn($r) => (float)$r['total_pagado'] - (float)$r['monto_devuelto'], $rows));
+        $listed  = array_sum(array_map(fn ($r) => (float)$r['total_pagado'] - (float)$r['monto_devuelto'], $rows));
         $outside = $this->report->returnsOutsideListed($this->from, $this->to);
         $total   = (float)$this->report->salesTotals($this->from, $this->to)['total_ingresos'];
 

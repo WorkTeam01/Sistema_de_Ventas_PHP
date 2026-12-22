@@ -77,11 +77,11 @@
                         <div class="col-sm-4">
                             <?php
                             $s = (int)$stock;
-                            $sn = (int)$stock_minimo;
-                            $sx = (int)$stock_maximo;
-                            $stockColor = ['low' => 'bg-danger', 'high' => 'bg-primary', 'ok' => 'bg-info'][$stockStatus['level']];
-                            $stockLabel = ['low' => 'Stock actual (bajo mínimo)', 'high' => 'Stock actual (sobre máximo)', 'ok' => 'Stock actual'][$stockStatus['level']];
-                            ?>
+                        $sn = (int)$stock_minimo;
+                        $sx = (int)$stock_maximo;
+                        $stockColor = ['low' => 'bg-danger', 'high' => 'bg-primary', 'ok' => 'bg-info'][$stockStatus['level']];
+                        $stockLabel = ['low' => 'Stock actual (bajo mínimo)', 'high' => 'Stock actual (sobre máximo)', 'ok' => 'Stock actual'][$stockStatus['level']];
+                        ?>
                             <div class="info-box shadow-sm">
                                 <span class="info-box-icon <?= $stockColor ?>"><i class="fas fa-boxes"></i></span>
                                 <div class="info-box-content">
@@ -144,10 +144,10 @@
                                 <!-- Tab: Nivel de stock -->
                                 <div class="tab-pane fade" id="pill-stock" role="tabpanel">
                                     <?php
-                                    $pct      = $stockStatus['pct'];
-                                    $barColor = ['low' => 'bg-danger', 'high' => 'bg-primary', 'ok' => 'bg-success'][$stockStatus['level']];
-                                    $barLabel = ['low' => 'bajo mínimo', 'high' => 'sobre máximo', 'ok' => 'normal'][$stockStatus['level']];
-                                    ?>
+                                $pct      = $stockStatus['pct'];
+                        $barColor = ['low' => 'bg-danger', 'high' => 'bg-primary', 'ok' => 'bg-success'][$stockStatus['level']];
+                        $barLabel = ['low' => 'bajo mínimo', 'high' => 'sobre máximo', 'ok' => 'normal'][$stockStatus['level']];
+                        ?>
                                     <dl class="row mb-3">
                                         <dt class="col-sm-4 text-muted">Stock mínimo</dt>
                                         <dd class="col-sm-8"><?= $sn ?> uds.</dd>

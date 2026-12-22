@@ -57,8 +57,8 @@
                                 <tbody>
                                     <?php
                                     $contador = 0;
-                                    foreach ($usuarios_datos as $usuarios_dato) :
-                                        $id_usuario = $usuarios_dato['id_usuario']; ?>
+                        foreach ($usuarios_datos as $usuarios_dato) :
+                            $id_usuario = $usuarios_dato['id_usuario']; ?>
                                         <tr>
                                             <td class="text-center"><?= $contador += 1; ?></td>
                                             <td><?= htmlspecialchars($usuarios_dato['nombres'], ENT_QUOTES, 'UTF-8'); ?></td>

@@ -62,12 +62,12 @@
                                 <tbody>
                                     <?php
                                     $contador = 0;
-                                    foreach ($products_datos as $product) :
-                                        $id_producto = $product['id_producto'];
-                                        $stock_actual = (int)$product['stock'];
-                                        $stock_minimo = (int)$product['stock_minimo'];
-                                        $stock_maximo = (int)$product['stock_maximo'];
-                                    ?>
+                        foreach ($products_datos as $product) :
+                            $id_producto = $product['id_producto'];
+                            $stock_actual = (int)$product['stock'];
+                            $stock_minimo = (int)$product['stock_minimo'];
+                            $stock_maximo = (int)$product['stock_maximo'];
+                            ?>
                                         <tr>
                                             <td class="text-center"><?= $contador += 1; ?></td>
                                             <td class="text-center">

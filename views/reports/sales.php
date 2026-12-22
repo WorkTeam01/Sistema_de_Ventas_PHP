@@ -22,9 +22,9 @@
             <!-- Filtros -->
             <?php
             $action      = BASE_URL . '/reports/sales';
-            $extraFields = [];
-            include __DIR__ . '/partial/_date_filter.php';
-            ?>
+                        $extraFields = [];
+                        include __DIR__ . '/partial/_date_filter.php';
+                        ?>
 
             <!-- Totalizadores -->
             <div class="row report-totals">
@@ -70,12 +70,12 @@
                                 </h3>
                                 <div class="card-tools">
                                     <?php
-                                    $pdfParams = http_build_query([
-                                        'fecha_desde' => $filters['desde_display'],
-                                        'fecha_hasta' => $filters['hasta_display'],
-                                        'export'      => 'pdf',
-                                    ]);
-                                    ?>
+                                                $pdfParams = http_build_query([
+                                                    'fecha_desde' => $filters['desde_display'],
+                                                    'fecha_hasta' => $filters['hasta_display'],
+                                                    'export'      => 'pdf',
+                                                ]);
+                        ?>
                                     <a href="<?= BASE_URL ?>/reports/sales?<?= $pdfParams ?>"
                                         class="btn btn-sm btn-danger" title="Exportar PDF" target="_blank">
                                         <i class="fas fa-file-pdf mr-1"></i> PDF

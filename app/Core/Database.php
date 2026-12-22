@@ -15,7 +15,9 @@ class Database
     private static ?self $instance = null;
     private ?PDO $connection = null;
 
-    private function __construct() {}
+    private function __construct()
+    {
+    }
 
     /**
      * Devuelve la instancia única, creando la conexión si aún no existe.

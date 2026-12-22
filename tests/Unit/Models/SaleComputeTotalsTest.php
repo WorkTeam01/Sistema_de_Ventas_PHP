@@ -19,7 +19,7 @@ final class SaleComputeTotalsTest extends TestCase
         $result = $this->sale->computeInvoiceTotals([]);
 
         $this->assertSame(0.0, $result['precio_total']);
-        $this->assertSame(0,   $result['cantidad_total']);
+        $this->assertSame(0, $result['cantidad_total']);
         $this->assertSame(0.0, $result['total_unitarios']);
     }
 
@@ -27,8 +27,8 @@ final class SaleComputeTotalsTest extends TestCase
     {
         $result = $this->sale->computeInvoiceTotals([]);
 
-        $this->assertArrayHasKey('precio_total',    $result);
-        $this->assertArrayHasKey('cantidad_total',  $result);
+        $this->assertArrayHasKey('precio_total', $result);
+        $this->assertArrayHasKey('cantidad_total', $result);
         $this->assertArrayHasKey('total_unitarios', $result);
     }
 
@@ -41,7 +41,7 @@ final class SaleComputeTotalsTest extends TestCase
         $result = $this->sale->computeInvoiceTotals($items);
 
         $this->assertSame(20.0, $result['precio_total']);
-        $this->assertSame(2,    $result['cantidad_total']);
+        $this->assertSame(2, $result['cantidad_total']);
         $this->assertSame(10.0, $result['total_unitarios']);
     }
 
@@ -55,8 +55,8 @@ final class SaleComputeTotalsTest extends TestCase
         $result = $this->sale->computeInvoiceTotals($items);
 
         $this->assertSame(12.0, $result['precio_total']);    // 1*5 + 2*3.5
-        $this->assertSame(3,    $result['cantidad_total']);   // 1 + 2
-        $this->assertSame(8.5,  $result['total_unitarios']); // 5 + 3.5
+        $this->assertSame(3, $result['cantidad_total']);   // 1 + 2
+        $this->assertSame(8.5, $result['total_unitarios']); // 5 + 3.5
     }
 
     public function test_decimal_precision(): void
@@ -78,8 +78,8 @@ final class SaleComputeTotalsTest extends TestCase
 
         $result = $this->sale->computeInvoiceTotals($items);
 
-        $this->assertSame(0.0,  $result['precio_total']);
-        $this->assertSame(0,    $result['cantidad_total']);
+        $this->assertSame(0.0, $result['precio_total']);
+        $this->assertSame(0, $result['cantidad_total']);
         $this->assertSame(50.0, $result['total_unitarios']); // precio_venta se suma igual
     }
 

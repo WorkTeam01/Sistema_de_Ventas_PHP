@@ -104,7 +104,7 @@ final class ModelWhitelistTest extends TestCase
 
     public function test_a_model_without_declared_lists_writes_nothing(): void
     {
-        $model = new class extends Model {
+        $model = new class () extends Model {
             protected string $table = 'tb_demo';
         };
 

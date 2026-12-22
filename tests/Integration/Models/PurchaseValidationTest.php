@@ -63,7 +63,7 @@ final class PurchaseValidationTest extends TestCase
             'nro_compra'   => ['nro_compra'],
             'fecha_compra' => ['fecha_compra'],
             'comprobante'  => ['comprobante'],
-            'precio_compra'=> ['precio_compra'],
+            'precio_compra' => ['precio_compra'],
             'cantidad'     => ['cantidad'],
         ];
     }

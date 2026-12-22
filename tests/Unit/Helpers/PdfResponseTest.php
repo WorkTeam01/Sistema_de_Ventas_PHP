@@ -12,7 +12,7 @@ final class PdfResponseTest extends TestCase
     {
         return array_values(array_filter(
             $headers,
-            static fn(string $line): bool => stripos($line, $name . ':') === 0
+            static fn (string $line): bool => stripos($line, $name . ':') === 0
         ));
     }
 

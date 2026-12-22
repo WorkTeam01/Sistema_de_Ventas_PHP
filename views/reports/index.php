@@ -87,22 +87,22 @@
             <?php if ($salesSummary !== null || $purchaseSummary !== null || $clientesActivos !== null || $can['view_top_products_report']): ?>
             <?php
             $mesLabel = date('F Y');
-            $localeMonths = [
-                'January' => 'Enero',
-                'February' => 'Febrero',
-                'March' => 'Marzo',
-                'April'   => 'Abril',
-                'May'       => 'Mayo',
-                'June'  => 'Junio',
-                'July'    => 'Julio',
-                'August'    => 'Agosto',
-                'September' => 'Septiembre',
-                'October' => 'Octubre',
-                'November' => 'Noviembre',
-                'December' => 'Diciembre',
-            ];
-            $mesLabel = strtr($mesLabel, $localeMonths);
-            ?>
+                $localeMonths = [
+                    'January' => 'Enero',
+                    'February' => 'Febrero',
+                    'March' => 'Marzo',
+                    'April'   => 'Abril',
+                    'May'       => 'Mayo',
+                    'June'  => 'Junio',
+                    'July'    => 'Julio',
+                    'August'    => 'Agosto',
+                    'September' => 'Septiembre',
+                    'October' => 'Octubre',
+                    'November' => 'Noviembre',
+                    'December' => 'Diciembre',
+                ];
+                $mesLabel = strtr($mesLabel, $localeMonths);
+                ?>
             <div class="row">
                 <div class="col-12">
                     <div class="card card-outline card-secondary">

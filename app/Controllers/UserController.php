@@ -119,7 +119,9 @@ class UserController extends Controller
         if ($newUserId !== false) {
             $nuevo = $userModel->findWithRoleById($newUserId);
             ActivityLog::record(
-                'create', 'user', $newUserId,
+                'create',
+                'user',
+                $newUserId,
                 "Usuario '{$nombres}' ({$email}) creado — rol: " . ($nuevo['rol'] ?? ''),
                 null,
                 ['nombres' => $nombres, 'email' => $email, 'rol' => $nuevo['rol'] ?? null]
@@ -235,7 +237,9 @@ class UserController extends Controller
             if ($usuarioActual && (int)$usuarioActual['id_rol'] !== $rol) {
                 $usuarioNuevo = $userModel->findWithRoleById($id_usuario);
                 ActivityLog::record(
-                    'role_change', 'user', $id_usuario,
+                    'role_change',
+                    'user',
+                    $id_usuario,
                     "Cambio de rol para '{$usuarioActual['nombres']}'",
                     [
                         'nombres' => $usuarioActual['nombres'],
@@ -542,7 +546,9 @@ class UserController extends Controller
         if ($userModel->delete($id_usuario)) {
             if ($snapshot) {
                 ActivityLog::record(
-                    'delete', 'user', $id_usuario,
+                    'delete',
+                    'user',
+                    $id_usuario,
                     "Usuario '{$snapshot['nombres']}' ({$snapshot['email']}) eliminado — rol: {$snapshot['rol']}",
                     ['nombres' => $snapshot['nombres'], 'email' => $snapshot['email'], 'rol' => $snapshot['rol']]
                 );

@@ -2,7 +2,9 @@
 // Extraer el path relativo a la base: "/users/create", "/products", etc.
 $_basePath    = rtrim(parse_url(BASE_URL, PHP_URL_PATH) ?? '', '/');
 $_currentPath = substr(strtok($_SERVER['REQUEST_URI'], '?'), strlen($_basePath));
-if ($_currentPath === '' || $_currentPath === false) $_currentPath = '/';
+if ($_currentPath === '' || $_currentPath === false) {
+    $_currentPath = '/';
+}
 
 // — Dashboard —
 $dashboardActive = $_currentPath === '/';
@@ -48,14 +50,14 @@ $inventoryActive = str_starts_with($_currentPath, '/inventory');
 $reportsActive = str_starts_with($_currentPath, '/reports');
 
 $can      = $can ?? [];
-$has = fn(string $slug) => (bool)($can[$slug] ?? false);
+$has = fn (string $slug) => (bool)($can[$slug] ?? false);
 
 $showAdminSection     = $has('manage_users') || $has('manage_roles') || $has('view_activity_log');
 $showInventorySection = $has('view_categories') || $has('view_products') || $has('manage_inventory');
 $showPurchasesSection = $has('view_suppliers') || $has('view_purchases');
 $showSalesSection     = $has('view_clients') || $has('view_sales') || $has('manage_payment_methods');
 
-$link = fn(bool $on) => $on ? ' active' : '';
+$link = fn (bool $on) => $on ? ' active' : '';
 ?>
 <!-- Main Sidebar Container -->
 <aside class="main-sidebar sidebar-light-primary elevation-2">

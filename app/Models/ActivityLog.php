@@ -54,7 +54,7 @@ class ActivityLog extends Model
                 'entidad_id'       => $entityId,
                 'descripcion'      => mb_substr($description, 0, 255),
                 'datos_anteriores' => $before !== null ? json_encode($before, JSON_UNESCAPED_UNICODE) : null,
-                'datos_nuevos'     => $after  !== null ? json_encode($after,  JSON_UNESCAPED_UNICODE) : null,
+                'datos_nuevos'     => $after  !== null ? json_encode($after, JSON_UNESCAPED_UNICODE) : null,
                 'ip_address'       => $_SERVER['REMOTE_ADDR'] ?? null,
             ]);
         } catch (\Throwable $e) {

@@ -49,7 +49,7 @@ class Role extends Model
     public function getAssignedPermissionIds(int $roleId): array
     {
         $rows = $this->query('SELECT id_permiso FROM tb_rol_permiso WHERE id_rol = ?', [$roleId]);
-        return array_map(static fn(array $row) => (int) $row['id_permiso'], $rows);
+        return array_map(static fn (array $row) => (int) $row['id_permiso'], $rows);
     }
 
     /**

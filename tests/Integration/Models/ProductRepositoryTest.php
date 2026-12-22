@@ -478,7 +478,7 @@ final class ProductRepositoryTest extends TestCase
 
     public function test_create_product_rethrows_a_whitelist_violation_instead_of_returning_false(): void
     {
-        $restricted = new class extends Product {
+        $restricted = new class () extends Product {
             public function __construct()
             {
                 parent::__construct();

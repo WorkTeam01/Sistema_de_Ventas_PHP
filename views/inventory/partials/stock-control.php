@@ -1,5 +1,5 @@
 <?php
-$alertas = array_filter($productos, fn($p) => (int)$p['stock'] <= (int)$p['stock_minimo']);
+$alertas = array_filter($productos, fn ($p) => (int)$p['stock'] <= (int)$p['stock_minimo']);
 ?>
 
 <!-- Alertas de Stock Bajo -->

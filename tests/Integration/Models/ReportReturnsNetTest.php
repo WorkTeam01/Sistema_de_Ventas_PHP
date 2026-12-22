@@ -82,11 +82,11 @@ final class ReportReturnsNetTest extends TestCase
 
         $this->assertCount(2, $rows);
         // La venta devuelta tiene monto_devuelto = 30
-        $devuelta = array_filter($rows, fn($r) => (int)$r['id_venta'] === 1);
+        $devuelta = array_filter($rows, fn ($r) => (int)$r['id_venta'] === 1);
         $devuelta = reset($devuelta);
         $this->assertEqualsWithDelta(30.00, (float)$devuelta['monto_devuelto'], 0.01);
         // La otra venta no tiene devoluciones
-        $otra = array_filter($rows, fn($r) => (int)$r['id_venta'] === 2);
+        $otra = array_filter($rows, fn ($r) => (int)$r['id_venta'] === 2);
         $otra = reset($otra);
         $this->assertEqualsWithDelta(0.00, (float)$otra['monto_devuelto'], 0.01);
     }
@@ -189,7 +189,7 @@ final class ReportReturnsNetTest extends TestCase
         $to   = '2025-06-30 23:59:59';
 
         $rows  = $this->report->salesByPeriod($from, $to);
-        $listed = array_sum(array_map(fn($r) => (float)$r['total_pagado'] - (float)$r['monto_devuelto'], $rows));
+        $listed = array_sum(array_map(fn ($r) => (float)$r['total_pagado'] - (float)$r['monto_devuelto'], $rows));
         $total = (float)$this->report->salesTotals($from, $to)['total_ingresos'];
 
         $this->assertEqualsWithDelta($total, $listed - $this->report->returnsOutsideListed($from, $to), 0.01);

@@ -198,7 +198,7 @@ class Product extends Model
      */
     public function getReferenceCount(int $id): array
     {
-        $count = fn(string $table): int => (int)($this->query(
+        $count = fn (string $table): int => (int)($this->query(
             "SELECT COUNT(*) AS total FROM {$table} WHERE id_producto = ?",
             [$id]
         )[0]['total'] ?? 0);

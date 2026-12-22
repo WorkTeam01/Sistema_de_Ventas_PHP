@@ -110,7 +110,7 @@ class Sale extends Model
     public function storeWithStock(array $data, array $payments, int $userId): array
     {
         $db = $this->db;
-        $fail = static fn(string $error, ?float $faltante = null): array => [
+        $fail = static fn (string $error, ?float $faltante = null): array => [
             'ok'          => false,
             'id_venta'    => null,
             'vuelto'      => 0.0,

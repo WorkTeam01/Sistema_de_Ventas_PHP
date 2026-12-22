@@ -104,7 +104,7 @@ final class MigrationsUpgradeMariaDbTest extends TestCase
         $this->pdo->exec('SET SESSION group_concat_max_len = 1048576');
         $result = [];
         foreach (self::BUSINESS_COLUMNS as $table => $columns) {
-            $concat = implode(", '|', ", array_map(fn($c) => "IFNULL(`{$c}`, '~')", $columns));
+            $concat = implode(", '|', ", array_map(fn ($c) => "IFNULL(`{$c}`, '~')", $columns));
             $row = $this->pdo->query(
                 "SELECT COUNT(*) AS n, MD5(IFNULL(GROUP_CONCAT(CONCAT({$concat}) ORDER BY `{$columns[0]}` SEPARATOR ';'), '')) AS h
                  FROM `{$table}`"

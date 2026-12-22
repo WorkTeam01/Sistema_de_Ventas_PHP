@@ -123,7 +123,7 @@ final class ReportTopProductsTest extends TestCase
                               (codigo, nombre, stock, precio_compra, precio_venta, fecha_ingreso, id_usuario, id_categoria)
                               VALUES ('P{$code}', 'Producto {$i}', 10, 10.00, 20.00, '2025-01-01', 1, 1)");
         }
-        $items = array_map(fn($id) => [$id, 1], range(1, 15));
+        $items = array_map(fn ($id) => [$id, 1], range(1, 15));
         $this->seedVentaConItems(1, '2025-06-10 10:00:00', $items);
 
         // top=99 no está en whitelist → debe usar 10

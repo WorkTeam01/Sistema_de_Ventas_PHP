@@ -57,7 +57,7 @@
                                 <select name="tipo" class="form-control select2">
                                     <option value="">Todos</option>
                                     <option value="entrada" <?= ($filtros['tipo'] ?? '') === 'entrada' ? 'selected' : '' ?>>Entrada</option>
-                                    <option value="salida" <?= ($filtros['tipo'] ?? '') === 'salida'  ? 'selected' : '' ?>>Salida</option>
+                                    <option value="salida" <?= ($filtros['tipo'] ?? '') === 'salida' ? 'selected' : '' ?>>Salida</option>
                                 </select>
                             </div>
                         </div>

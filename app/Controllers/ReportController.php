@@ -197,7 +197,7 @@ class ReportController extends Controller
     {
         $currency = '(' . APP_CURRENCY_SYMBOL . ')';
         $headers  = ['N° Venta', 'Fecha', 'Cliente', "Total $currency", "Devuelto $currency", "Neto $currency"];
-        $data = array_map(fn($r) => [
+        $data = array_map(fn ($r) => [
             $r['nro_venta'],
             date('d/m/Y H:i', strtotime($r['fyh_creacion'])),
             $r['cliente'] ?? 'Consumidor final',
@@ -222,7 +222,7 @@ class ReportController extends Controller
     private function exportPurchases(string $format, array $filters, array $rows, array $totals): void
     {
         $headers = ['N° Compra', 'Fecha', 'Proveedor', 'Registrado por', 'Total (' . APP_CURRENCY_SYMBOL . ')'];
-        $data = array_map(fn($r) => [
+        $data = array_map(fn ($r) => [
             $r['nro_compra'],
             date('d/m/Y', strtotime($r['fecha_compra'])),
             $r['proveedor'],
@@ -242,7 +242,7 @@ class ReportController extends Controller
     private function exportTopProducts(string $format, array $filters, array $rows): void
     {
         $headers = ['Producto', 'Categoría', 'Unidades Vendidas', 'Ingresos (' . APP_CURRENCY_SYMBOL . ')'];
-        $data = array_map(fn($r) => [
+        $data = array_map(fn ($r) => [
             $r['nombre'],
             $r['categoria'] ?? '—',
             $r['unidades_vendidas'],
@@ -257,7 +257,7 @@ class ReportController extends Controller
     private function exportClients(string $format, array $filters, array $rows): void
     {
         $headers = ['Cliente', 'NIT/CI', 'Email', 'N° Compras', 'Monto Acumulado (' . APP_CURRENCY_SYMBOL . ')', 'Última Compra'];
-        $data = array_map(fn($r) => [
+        $data = array_map(fn ($r) => [
             $r['cliente'],
             $r['nit_ci'],
             $r['email'],
@@ -297,16 +297,16 @@ class ReportController extends Controller
         // Las celdas numéricas se pasan en bruto y se formatean según destino:
         // el CSV/Excel necesita punto decimal y sin separador de miles, porque
         // la coma partiría la celda y desordenaría las columnas.
-        $decimals = static fn(float $value): string => $isPdf
+        $decimals = static fn (float $value): string => $isPdf
             ? number_format($value, 2)
             : number_format($value, 2, '.', '');
 
         $rows = array_map(
-            fn($row) => array_map(fn($cell) => is_float($cell) ? $decimals($cell) : $cell, $row),
+            fn ($row) => array_map(fn ($cell) => is_float($cell) ? $decimals($cell) : $cell, $row),
             $rows
         );
         $totals = array_map(
-            fn($value) => is_float($value) ? APP_CURRENCY_SYMBOL . ' ' . $decimals($value) : $value,
+            fn ($value) => is_float($value) ? APP_CURRENCY_SYMBOL . ' ' . $decimals($value) : $value,
             $totals
         );
 

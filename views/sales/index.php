@@ -59,9 +59,9 @@
                                 <tbody>
                                     <?php
                                     $contador = 0;
-                                    foreach ($sales_data as $sale) :
-                                        $id_venta = (int)$sale['id_venta'];
-                                    ?>
+                            foreach ($sales_data as $sale) :
+                                $id_venta = (int)$sale['id_venta'];
+                                ?>
                                         <tr>
                                             <td class="text-center"><?= $contador += 1; ?></td>
                                             <td class="text-center"><?= htmlspecialchars($sale['nro_venta'], ENT_QUOTES, 'UTF-8'); ?></td>

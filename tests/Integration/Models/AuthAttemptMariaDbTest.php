@@ -118,7 +118,7 @@ final class AuthAttemptMariaDbTest extends TestCase
 
         $allowed = array_filter(
             $ids,
-            fn(int $id) => !$this->attempts->isBlocked('login', $id, '2.2.2.2', 'victima@b.com')
+            fn (int $id) => !$this->attempts->isBlocked('login', $id, '2.2.2.2', 'victima@b.com')
         );
 
         $this->assertSame(array_slice($ids, 0, 5), array_values($allowed));

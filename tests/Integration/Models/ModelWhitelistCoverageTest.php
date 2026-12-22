@@ -44,18 +44,18 @@ final class ModelWhitelistCoverageTest extends TestCase
         ];
 
         return array_combine(
-            array_map(static fn(string $class): string => substr($class, strrpos($class, '\\') + 1), $classes),
-            array_map(static fn(string $class): array => [$class], $classes)
+            array_map(static fn (string $class): string => substr($class, strrpos($class, '\\') + 1), $classes),
+            array_map(static fn (string $class): array => [$class], $classes)
         );
     }
 
     public function test_the_provider_lists_every_concrete_model(): void
     {
         $declared = array_map(
-            static fn(string $file): string => 'App\\Models\\' . basename($file, '.php'),
+            static fn (string $file): string => 'App\\Models\\' . basename($file, '.php'),
             glob(dirname(__DIR__, 3) . '/app/Models/*.php')
         );
-        $concrete = array_filter($declared, static fn(string $class): bool => is_subclass_of($class, Model::class));
+        $concrete = array_filter($declared, static fn (string $class): bool => is_subclass_of($class, Model::class));
 
         $this->assertEqualsCanonicalizing($concrete, array_column(self::models(), 0));
     }

@@ -360,7 +360,9 @@ class ProductController extends Controller
 
                 if ($changed) {
                     ActivityLog::record(
-                        'update', 'product', $id_producto,
+                        'update',
+                        'product',
+                        $id_producto,
                         "Producto '{$actual['nombre']}' actualizado",
                         array_intersect_key($before, array_flip($changed)),
                         array_intersect_key($after, array_flip($changed))
@@ -372,7 +374,9 @@ class ProductController extends Controller
                 (float)$actual['precio_compra'] !== (float)$precio_compra
             )) {
                 ActivityLog::record(
-                    'price_change', 'product', $id_producto,
+                    'price_change',
+                    'product',
+                    $id_producto,
                     "Cambio de precio en '{$actual['nombre']}'",
                     ['precio_venta' => $actual['precio_venta'], 'precio_compra' => $actual['precio_compra']],
                     ['precio_venta' => $precio_venta,           'precio_compra' => $precio_compra]

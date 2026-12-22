@@ -21,8 +21,8 @@
                     <td class="p-0">
                         <?php
                         $items = $row['value'];
-                        include __DIR__ . '/_item-accordion.php';
-                        ?>
+                include __DIR__ . '/_item-accordion.php';
+                ?>
                     </td>
                 </tr>
             <?php else: ?>

@@ -189,7 +189,9 @@ class SupplierController extends Controller
         if ($deleted) {
             if ($snapshot) {
                 ActivityLog::record(
-                    'delete', 'supplier', $id,
+                    'delete',
+                    'supplier',
+                    $id,
                     "Proveedor '{$snapshot['nombre_proveedor']}' (empresa: {$snapshot['empresa']}) eliminado.",
                     ['nombre_proveedor' => $snapshot['nombre_proveedor'], 'empresa' => $snapshot['empresa'], 'email' => $snapshot['email']]
                 );

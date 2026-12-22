@@ -35,7 +35,7 @@ final class PostRoutesCsrfAuditTest extends TestCase
             PREG_SET_ORDER
         );
 
-        return array_map(static fn(array $m): string => $m[1] . '::' . $m[2], $matches);
+        return array_map(static fn (array $m): string => $m[1] . '::' . $m[2], $matches);
     }
 
     /** Cuerpo aproximado del método: desde su firma hasta la siguiente función de la clase. */

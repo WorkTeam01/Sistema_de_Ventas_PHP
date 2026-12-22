@@ -118,7 +118,9 @@ class RoleController extends Controller
 
         if ($roleModel->update($id, ['rol' => $rol])) {
             ActivityLog::record(
-                'update', 'role', $id,
+                'update',
+                'role',
+                $id,
                 "Rol '{$previousRole['rol']}' renombrado a '{$rol}'",
                 ['rol' => $previousRole['rol']],
                 ['rol' => $rol]
@@ -242,7 +244,9 @@ class RoleController extends Controller
         }
 
         ActivityLog::record(
-            'permission_change', 'role', $id,
+            'permission_change',
+            'role',
+            $id,
             "Permisos actualizados para el rol '{$role['rol']}'",
             ['permisos' => $permissionModel->findClavesByIds($previousPermissionIds)],
             ['permisos' => $permissionModel->findClavesByIds($permisos)]
