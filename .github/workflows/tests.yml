@@ -56,6 +56,9 @@ jobs:
       - name: Auditar dependencias
         run: composer audit
 
+      - name: Estilo (PSR-12)
+        run: composer lint -- --show-progress=none
+
       - name: Análisis estático
         run: composer analyse -- --no-progress
 
