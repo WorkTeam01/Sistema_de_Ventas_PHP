@@ -45,25 +45,25 @@ retroactivos. El detalle vive en [CHANGELOG.md](../CHANGELOG.md)._
 27. **Interruptor de tema en la barra superior** — reemplaza el panel de configuración; botón sol/luna accesible. Sin spec. → CHANGELOG 1.21.0
 28. **Encabezado de factura y compra por `.env`** — `BUSINESS_ADDRESS`, `BUSINESS_PHONES` y `BUSINESS_CITY`. Sin spec. → CHANGELOG 1.21.0
 29. **Ronda 1.21.1** — entradas con forma de array sin 500, tests de arquitectura (CSRF en todo POST), PDF «Comprobante de venta» sin datos fiscales, KPI del dashboard por rango de fechas, y PHPStan, `composer audit` y Dependabot en CI (solo desarrollo, no se despliegan). Sin spec. → CHANGELOG 1.21.1
-30. **Juego de caracteres utf8mb4** — las 20 tablas en `utf8mb4` / `utf8mb4_spanish_ci` (acepta emojis), migración 016 reejecutable que aborta sin tocar nada si el servidor no admite los índices más largos o un valor único chocaría con la colación, con el aviso completo y la columna. → `specs/006-utf8mb4/`
+30. **Juego de caracteres utf8mb4** — las 20 tablas en `utf8mb4` / `utf8mb4_spanish_ci` (acepta emojis), migración 016 reejecutable que aborta sin tocar nada si el servidor no admite los índices más largos o un valor único chocaría con la colación, con el aviso completo y la columna. → `specs/006-utf8mb4/` · CHANGELOG 1.22.0
+31. **Token de devolución emitido por el servidor** — solo se acepta el emitido para esa venta o ya registrado en ella (66 de 66 requisitos re-validados). → `specs/004-auditoria-seguridad-integridad/` · CHANGELOG 1.22.0
+32. **Nuevo logotipo, CI y comunidad 1.22.0** — logotipo en `brand/` y en la app, CI en dos jobs con lint de JS, `master` protegida, `.editorconfig`, `SECURITY.md`, plantillas de issue y PR, y `tcpdf` 6.11.4 y `phpdotenv` 5.8.1. Sin spec. → CHANGELOG 1.22.0
 
 ## Siguiente 🔜
 
 - **En curso**
   - Ninguna.
-- **Hecho y sin publicar** (incluido en la 1.22.0 del CHANGELOG; el tag aún no se publica)
-  - Token de devolución emitido por el servidor → cambio CHG-1 de [specs/004-auditoria-seguridad-integridad/](../specs/004-auditoria-seguridad-integridad/) (T65): `validation.md` re-validada, 66 de 66 requisitos.
-  - CI en dos jobs (`Calidad y Unit`, `Integración`), lint de sintaxis de JS, `.editorconfig` y protección de `master`.
-  - Dependabot: `tecnickcom/tcpdf` 6.11.4 y `vlucas/phpdotenv` 5.8.1 fusionadas.
 
 ## Descartado ❌
 
-- **Saltos de major de jQuery, DataTables y Chart.js** — jQuery 4 y DataTables 2 no funcionan con AdminLTE 3.2 ni
-  Bootstrap 4, y migrar a AdminLTE 4/Bootstrap 5 queda fuera de alcance. Chart.js 2.9.4 no lo usa AdminLTE (solo dos
+- **Saltos de major de jQuery, DataTables y Chart.js** — jQuery 4 no funciona con AdminLTE 3.2 ni Bootstrap 4, y
+  migrar a AdminLTE 4/Bootstrap 5 queda fuera de alcance. DataTables publica integración con Bootstrap 4 también en
+  3.x, pero no se ha probado aquí y la 1.13 cubre lo necesario. Chart.js 2.9.4 no lo usa AdminLTE (solo dos
   gráficos del dashboard) y la 4.x obligaría a reescribir su configuración sin beneficio visible ni de seguridad.
   Quedan fijadas (ver `AGENTS.md`).
 
-- **Pint** — 1.32 exige PHP ^8.3 y rompería el job con 8.2. Reabrir si el mínimo sube a 8.3.
+- **Pint** — desde 1.31 exige PHP ^8.3 (1.30.7 aún admite 8.2). Reabrir junto con la decisión de estilo de abajo;
+  PHP 8.2 deja de recibir parches de seguridad el 2026-12-31.
 - **PHP-CS-Fixer (PSR-12, solo comprobación)** — medido: `v3.95.33` se instala con `platform.php = 8.2.0`, pero 55 de 210
   archivos PHP incumplen (≈530 líneas: `function_declaration`, `statement_indentation`, `method_argument_space`…). Pendiente
   de decidir: corregirlos en un commit propio (con `.git-blame-ignore-revs`) y dejar el check estricto, o no adoptarlo.
