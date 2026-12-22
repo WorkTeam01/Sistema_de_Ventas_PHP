@@ -15,6 +15,8 @@ composer test             # todas las suites
 composer test:unit        # solo Unit (rápido, ideal pre-commit)
 composer test:integration # solo Integration
 composer test:coverage    # con reporte de cobertura (requiere PCOV)
+composer lint             # comprueba PSR-12 (PHP-CS-Fixer)
+composer format           # corrige el estilo
 ```
 
 ## Convenciones de testing
@@ -36,6 +38,8 @@ composer test:coverage    # con reporte de cobertura (requiere PCOV)
   | `COLLATE utf8mb4_spanish_ci`  | (omitir)           |
 
 ## Análisis estático
+
+`composer lint` comprueba PSR-12 con PHP-CS-Fixer (`.php-cs-fixer.dist.php`, solo reglas no arriesgadas; las librerías copiadas en `public/` quedan fuera) y `composer format` lo corrige. CI falla si un archivo incumple.
 
 `composer analyse` corre PHPStan nivel 1 sobre `app/` (`phpstan.neon`; las constantes del front controller viven en `phpstan-bootstrap.php`). `phpstan-baseline.neon` solo guarda lo deliberado; un error nuevo se corrige. CI lo ejecuta junto con `composer audit` antes de los tests.
 
@@ -87,7 +91,7 @@ composer test:coverage    # con reporte de cobertura (requiere PCOV)
 
 Dos jobs en PHP 8.2 (el mínimo declarado; sin matriz por decisión de costo), en cada push a `master`, cada PR y cada lunes (para detectar avisos de seguridad nuevos):
 
-- **`Calidad y Unit`** (sin BD, ~1 min): `composer validate` (detecta un `composer.lock` desfasado), `composer audit`, `composer analyse`, `node --check` sobre `public/js/core` y `public/js/modules` (solo sintaxis; las librerías copiadas no se revisan) y `composer test:unit` (~0,6 s, 417 tests). Falla antes de levantar MariaDB.
+- **`Calidad y Unit`** (sin BD, ~1 min): `composer validate` (detecta un `composer.lock` desfasado), `composer audit`, `composer lint` (PSR-12), `composer analyse`, `node --check` sobre `public/js/core` y `public/js/modules` (solo sintaxis; las librerías copiadas no se revisan) y `composer test:unit` (~0,6 s, 417 tests). Falla antes de levantar MariaDB.
 - **`Integración (PHP 8.2)`** (`needs: quality`): `composer test:integration` con el servicio `mariadb:10.11`. Son ~620 tests y ~2 min, casi todo por MariaDB; no se filtra por diff ni se paraleliza — el coste real del pipeline es el provisioning del runner, no los tests.
 - Separar Unit en un tercer job se descartó: arrancar otro runner (~30 s) costaba más que los 0,6 s de la suite.
 - `timeout-minutes` (10 y 15) evita que un servicio colgado consuma minutos.

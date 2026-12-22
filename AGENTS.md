@@ -190,6 +190,8 @@ composer test:unit        # solo Unit (rápido, ideal pre-commit)
 composer test:integration # solo Integration (SQLite in-memory)
 composer test:coverage    # requiere PCOV o Xdebug
 composer analyse          # PHPStan nivel 1 sobre app/, con baseline
+composer lint             # comprueba PSR-12 (PHP-CS-Fixer)
+composer format           # corrige el estilo
 ```
 
 - Versión mínima de PHP: `config.platform.php = 8.2.0` en `composer.json` hace que `composer update` y Dependabot solo resuelvan paquetes instalables en 8.2 (p. ej. PHPUnit 12 o Pint 1.32 exigen 8.3 y quedan fuera). Al subir el mínimo, cambia `platform.php`, `require.php` y la matriz del CI a la vez. `tecnickcom/tcpdf` 7.x es un paquete obsoleto que solo redirige a `tc-lib-pdf` (otra API): Dependabot lo ignora en major. Por eso `composer audit` ignora en `config.policy.advisories.ignore-id` de `composer.json` (Composer 2.11 o superior; el antiguo `config.audit` está obsoleto) el aviso PKSA-2q83-1815-s24b (SSRF al cargar recursos remotos, afecta a toda la 6.x): los PDF solo incrustan el logo local y el texto de usuario va escapado. Si algún PDF llega a cargar una imagen por URL, el ignore deja de valer y hay que migrar a `tc-lib-pdf`.
@@ -198,8 +200,8 @@ composer analyse          # PHPStan nivel 1 sobre app/, con baseline
 - Al cambiar `database/schema.sql`, actualiza `tests/fixtures/schema.sqlite.sql` (tabla de equivalencias en [docs/guides/testing.md](docs/guides/testing.md)).
 - Todo test que resetee el singleton debe dejar SQLite inyectado (`Database::set(...)`), nunca solo `Database::reset()`.
 - Los tests `*MariaDbTest` usan MariaDB real solo para funciones de fecha del motor; no se ejecutan en paralelo (BD de test fija). Nunca calcules fechas límite con `date()` de PHP contra `NOW()` de la BD.
-- CI: dos jobs en PHP 8.2 (el mínimo declarado) en cada push a `master`, cada PR y una vez por semana: `Calidad y Unit` (`composer validate`, `composer audit`, `composer analyse`, `node --check` de `public/js/core` y `public/js/modules`, y la suite Unit, sin BD) e `Integración (PHP 8.2)` (suite Integration con `mariadb:10.11`, solo si el primero pasa). `master` está protegida: no admite force-push ni borrado y exige esos dos checks (el propietario puede hacer push directo). Detalle: [docs/guides/testing.md](docs/guides/testing.md).
-- Estilo: `.editorconfig` (UTF-8, LF, 4 espacios; 2 en json/yml/md; excluye las librerías copiadas en `public/`). No hay formateador automático: PHP-CS-Fixer con PSR-12 se midió (55 de 210 archivos PHP incumplen) y queda sin aplicar; ver `docs/roadmap.md`.
+- CI: dos jobs en PHP 8.2 (el mínimo declarado) en cada push a `master`, cada PR y una vez por semana: `Calidad y Unit` (`composer validate`, `composer audit`, `composer lint`, `composer analyse`, `node --check` de `public/js/core` y `public/js/modules`, y la suite Unit, sin BD) e `Integración (PHP 8.2)` (suite Integration con `mariadb:10.11`, solo si el primero pasa). `master` está protegida: no admite force-push ni borrado y exige esos dos checks (el propietario puede hacer push directo). Detalle: [docs/guides/testing.md](docs/guides/testing.md).
+- Estilo: `.editorconfig` (UTF-8, LF, 4 espacios; 2 en json/yml/md; excluye las librerías copiadas en `public/`). El PHP sigue PSR-12 con PHP-CS-Fixer (`.php-cs-fixer.dist.php`, solo reglas no arriesgadas) y el CI falla si un archivo incumple.
 
 ---
 
@@ -267,4 +269,4 @@ Comandos: `/sdd:constitution` · `/sdd:spec` · `/sdd:clarify` · `/sdd:plan` ·
 
 ---
 
-_Última actualización: 2026-12-16 — 1.22.0. Historial completo en [CHANGELOG.md](CHANGELOG.md)._
+_Última actualización: 2026-12-22 — 1.22.0. Historial completo en [CHANGELOG.md](CHANGELOG.md)._

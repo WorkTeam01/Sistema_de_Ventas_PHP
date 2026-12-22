@@ -76,6 +76,7 @@ Para nuevo módulo [nombre]:
 
 **Convenciones de código:**
 
+- **Estilo PHP:** PSR-12; `composer format` lo corrige y el CI falla si un archivo incumple
 - **SQL:** Siempre usar placeholders `?` con `execute([$var])`; nunca concatenación; enteros interpolados (LIMIT, INTERVAL) con cast `(int)` explícito
 - **Controladores:** Usar los métodos estándar del proyecto: `index()`, `create()`, `store()`, `edit()`, `update()`,
   `destroy()` y los auxiliares documentados (`show()`, `check()`, `delete()`, `checkNombre()`, etc.). No inventar
@@ -118,6 +119,7 @@ Ver más detalles en **Convenciones de Seguridad** de [AGENTS.md](AGENTS.md).
 ```bash
 composer test:unit        # suite Unit (rápida, lógica pura sin BD)
 composer test             # todas las suites (Unit + Integration)
+composer lint             # PSR-12; `composer format` lo corrige
 composer analyse          # PHPStan nivel 1; antes del PR, sin errores nuevos
 find public/js/core public/js/modules -name '*.js' -print0 | xargs -0 -n1 node --check   # sintaxis de JS, igual que el CI
 ```

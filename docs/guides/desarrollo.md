@@ -121,6 +121,8 @@ composer test:unit        # solo Unit (rápido, ideal pre-commit)
 composer test:integration # solo Integration (SQLite in-memory)
 composer test:coverage    # con reporte de cobertura (requiere PCOV o Xdebug)
 composer analyse          # PHPStan nivel 1 sobre app/ (con baseline)
+composer lint             # comprueba PSR-12 (PHP-CS-Fixer)
+composer format           # corrige el estilo
 ```
 
 > Convenciones de testing (suites, `RefreshDatabase`, sincronización del schema

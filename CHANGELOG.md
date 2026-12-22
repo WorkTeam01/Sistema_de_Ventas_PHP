@@ -9,6 +9,10 @@ y este proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+### Cambiado
+
+- El código PHP sigue PSR-12: `composer lint` lo comprueba (también en CI) y `composer format` lo corrige, con PHP-CS-Fixer como dependencia de desarrollo.
+
 ## [1.22.0] - 2026-12-16
 
 Todas las tablas pasan a `utf8mb4` con colación `utf8mb4_spanish_ci`: ya se guardan emojis y otros caracteres de 4 bytes en nombres, observaciones y direcciones. Incluye la migración `016_utf8mb4.sql`.

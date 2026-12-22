@@ -20,6 +20,8 @@ git status                       # cambios sin commitear
 git diff master --name-only      # archivos de la rama
 git diff master                  # diff completo
 composer test                    # la suite debe estar en verde
+composer lint                    # PSR-12 sin archivos pendientes
+composer analyse                 # PHPStan sin errores nuevos
 ```
 
 Revisar cada archivo contra el checklist y agrupar los hallazgos por severidad antes de reportar.

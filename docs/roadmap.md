@@ -48,6 +48,7 @@ retroactivos. El detalle vive en [CHANGELOG.md](../CHANGELOG.md)._
 30. **Juego de caracteres utf8mb4** — las 20 tablas en `utf8mb4` / `utf8mb4_spanish_ci` (acepta emojis), migración 016 reejecutable que aborta sin tocar nada si el servidor no admite los índices más largos o un valor único chocaría con la colación, con el aviso completo y la columna. → `specs/006-utf8mb4/` · CHANGELOG 1.22.0
 31. **Token de devolución emitido por el servidor** — solo se acepta el emitido para esa venta o ya registrado en ella (66 de 66 requisitos re-validados). → `specs/004-auditoria-seguridad-integridad/` · CHANGELOG 1.22.0
 32. **Nuevo logotipo, CI y comunidad 1.22.0** — logotipo en `brand/` y en la app, CI en dos jobs con lint de JS, `master` protegida, `.editorconfig`, `SECURITY.md`, plantillas de issue y PR, y `tcpdf` 6.11.4 y `phpdotenv` 5.8.1. Sin spec. → CHANGELOG 1.22.0
+33. **Estilo PSR-12** — PHP-CS-Fixer como dependencia de desarrollo, 56 archivos corregidos y comprobación en CI. Sin spec.
 
 ## Siguiente 🔜
 
@@ -62,11 +63,7 @@ retroactivos. El detalle vive en [CHANGELOG.md](../CHANGELOG.md)._
   gráficos del dashboard) y la 4.x obligaría a reescribir su configuración sin beneficio visible ni de seguridad.
   Quedan fijadas (ver `AGENTS.md`).
 
-- **Pint** — desde 1.31 exige PHP ^8.3 (1.30.7 aún admite 8.2). Reabrir junto con la decisión de estilo de abajo;
-  PHP 8.2 deja de recibir parches de seguridad el 2026-12-31.
-- **PHP-CS-Fixer (PSR-12, solo comprobación)** — medido: `v3.95.33` se instala con `platform.php = 8.2.0`, pero 55 de 210
-  archivos PHP incumplen (≈530 líneas: `function_declaration`, `statement_indentation`, `method_argument_space`…). Pendiente
-  de decidir: corregirlos en un commit propio (con `.git-blame-ignore-revs`) y dejar el check estricto, o no adoptarlo.
+- **Pint** — cumple la misma función que PHP-CS-Fixer, ya adoptado, y desde 1.31 exige PHP ^8.3.
 - **Un tercer job de CI solo para Unit** — la suite tarda 0,6 s; otro runner (~30 s) cuesta más. Unit corre dentro de
   `Calidad y Unit`.
 - **Base común de PDF** — solo `InvoicePdf` y `PurchaseReportPdf` comparten configuración (≈13 líneas); `ReportPdf`

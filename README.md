@@ -352,6 +352,8 @@ composer test:unit        # Unit — lógica pura, sin BD (rápido, ideal pre-co
 composer test:integration # Integration — SQLite in-memory
 composer test:coverage    # con reporte de cobertura (requiere PCOV)
 composer analyse          # PHPStan nivel 1 sobre app/ (con baseline)
+composer lint             # comprueba PSR-12 (PHP-CS-Fixer)
+composer format           # corrige el estilo
 ```
 
 CI con GitHub Actions en PHP 8.2 (el mínimo declarado): un job de calidad con la suite Unit y otro de integración con MariaDB. Ver [docs/guides/testing.md](docs/guides/testing.md) para convenciones de testing.
