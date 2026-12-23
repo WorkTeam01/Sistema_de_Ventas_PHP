@@ -81,6 +81,8 @@ trait RefreshMariaDatabase
             $pdo->exec("DROP DATABASE IF EXISTS `{$this->mariaDbTestDatabase}`");
             $pdo->exec("CREATE DATABASE `{$this->mariaDbTestDatabase}` CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci");
             $pdo->exec("USE `{$this->mariaDbTestDatabase}`");
+            // NOW() debe usar el mismo reloj que date() de PHP, como hace Database::connect().
+            $pdo->exec("SET time_zone = '" . date('P') . "'");
         } catch (PDOException $e) {
             $this->mariaDbUnavailable('No se pudo conectar a la BD de test MariaDB: ' . $e->getMessage());
         }
