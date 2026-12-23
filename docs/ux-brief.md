@@ -20,7 +20,7 @@
 
 ## Platforms and constraints
 
-- Servidor — PHP 8.2/8.3 con MariaDB 10.4+ o MySQL 8.4; sin librerías nuevas.
+- Servidor — PHP 8.4 con MariaDB 10.4+ o MySQL 8.4; sin librerías nuevas.
 - Navegadores — un mismo vendedor puede usar varios (dos navegadores retoman el mismo carrito) y, con "recordarme", varios dispositivos; las IP móviles cambian, por lo que la IP no se exige para "recordarme".
 - Interfaz — AdminLTE 3.2 sobre Bootstrap 4 con `viewport` responsive; DataTables sin AJAX y exportación (PDF/Excel/CSV/Imprimir). Dispositivos: escritorio o laptop como referencia, más tablet y celular (decisión del dueño, 2026-11-09); las verificaciones con navegador se hacen a 1280 px y a 420 px.
 

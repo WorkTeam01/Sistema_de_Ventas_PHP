@@ -8,7 +8,7 @@ principio está respaldado por una regla ya vigente en `AGENTS.md` o en el códi
    un negocio único. **NO es**: multi-empresa / multi-sucursal, no expone API
    pública, no maneja contabilidad ni facturación fiscal electrónica.
 
-2. **Stack fijo**: PHP 8.2+ sin framework, MVC custom con PSR-4 vía Composer,
+2. **Stack fijo**: PHP 8.4+ sin framework, MVC custom con PSR-4 vía Composer,
    MySQL/MariaDB por PDO, AdminLTE 3.2 + Bootstrap 4 + jQuery + DataTables +
    SweetAlert2. No se introducen librerías nuevas sin decisión explícita
    justificada en el `plan.md`.

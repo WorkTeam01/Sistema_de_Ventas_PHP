@@ -11,8 +11,8 @@
 
 Cubre el ciclo completo: punto de venta con comprobantes en PDF, compras a proveedores, control de inventario, reportes por período y acceso por roles y permisos.
 
-![Versión](https://img.shields.io/badge/Versión-1.22.0-blue)
-![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)
+![Versión](https://img.shields.io/badge/Versión-1.23.0-blue)
+![PHP](https://img.shields.io/badge/PHP-8.4.1%2B-777BB4?logo=php&logoColor=white)
 ![MariaDB](https://img.shields.io/badge/MariaDB-10.4%2B-003545?logo=mariadb&logoColor=white)
 ![AdminLTE](https://img.shields.io/badge/AdminLTE-3.2.0-3c8dbc)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-4-7952B3?logo=bootstrap&logoColor=white)
@@ -105,7 +105,7 @@ Historial de compras a proveedores, con actualización automática de stock al r
 
 | Capa              | Tecnología                                                                     |
 | ----------------- | ------------------------------------------------------------------------------ |
-| **Backend**       | PHP 8.2+ — MVC custom con PSR-4 vía Composer (sin framework)                   |
+| **Backend**       | PHP 8.4+ — MVC custom con PSR-4 vía Composer (sin framework)                   |
 | **Base de datos** | MariaDB 10.4+ con PDO y prepared statements (MySQL 8.4 sin probar)             |
 | **Frontend**      | AdminLTE 3.2.0, Bootstrap 4, jQuery, DataTables, SweetAlert2                   |
 | **PDF**           | TCPDF (`tecnickcom/tcpdf`) — comprobantes y reportes                           |
@@ -116,7 +116,7 @@ Historial de compras a proveedores, con actualización automática de stock al r
 
 ## Requisitos
 
-- PHP 8.2 o superior con extensiones `pdo_mysql`, `gd`, `mbstring`, `fileinfo`, `json`
+- PHP 8.4.1 o superior con extensiones `curl`, `pdo_mysql`, `gd`, `mbstring`, `fileinfo`, `json`
 - MariaDB 10.4+ (verificado en 10.4 y 10.11). MySQL 8.4 está previsto pero sin verificar
 - Apache 2.4+ (incluido en XAMPP)
 - Composer
@@ -242,6 +242,9 @@ Crea `demo.admin@demo.local` y `demo.vendedor@demo.local` (contraseña `demo1234
 
 ## Actualización
 
+Desde la 1.23.0 se necesita PHP 8.4.1 o superior con la extensión `curl`: actualiza PHP antes de desplegar y ejecuta
+`composer install`.
+
 Si ya tienes una versión anterior del sistema instalada, aplica las migraciones
 pendientes sobre tu base de datos existente, en orden. Los archivos 003, 005,
 006, 007, 008 y 009 son repetibles sin efectos; 001, 002, 004 y 010 se ejecutan
@@ -356,7 +359,7 @@ composer lint             # comprueba PSR-12 (PHP-CS-Fixer)
 composer format           # corrige el estilo
 ```
 
-CI con GitHub Actions en PHP 8.2 (el mínimo declarado): un job de calidad con la suite Unit y otro de integración con MariaDB. Ver [docs/guides/testing.md](docs/guides/testing.md) para convenciones de testing.
+CI con GitHub Actions en PHP 8.4 (el mínimo declarado): un job de calidad con la suite Unit y otro de integración con MariaDB. Ver [docs/guides/testing.md](docs/guides/testing.md) para convenciones de testing.
 
 ---
 

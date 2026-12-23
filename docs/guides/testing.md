@@ -63,7 +63,7 @@ composer format           # corrige el estilo
   en `utf8`) produce las mismas columnas que `schema.sql` y es reejecutable. Si cambia la versión anterior de
   referencia, regenera ese fixture a partir del `schema.sql` de esa versión.
   Los tests no deben comparar el nombre literal de una colación `utf8`: MariaDB 10.6 y posteriores (el CI usa 10.11) lo informan
-  como `utf8mb3`, y MariaDB 10.4 (local) como `utf8`.
+  como `utf8mb3`, y MariaDB 10.4 (ya sin cobertura: el XAMPP actual trae 10.11) como `utf8`.
 
 - Solo para casos que dependen de funciones de fecha del motor MySQL/MariaDB (`CURDATE()`, `NOW()`, `YEAR()`,
   `DATE_FORMAT()`, etc.) que SQLite no soporta o soporta con semántica distinta.
@@ -77,7 +77,7 @@ composer format           # corrige el estilo
 - **Nunca calcular la fecha límite con `date()`/`strtotime()` de PHP y comparar contra `NOW()`/`CURDATE()` de la
   BD** — el reloj/timezone del proceso PHP y el del servidor MariaDB pueden diferir. Calcular la fecha límite con
   una expresión SQL evaluada por el propio motor (`NOW() - INTERVAL 1 HOUR`, etc.).
-- En CI (`tests.yml`), el job `Integración (PHP 8.2)` levanta un servicio `mariadb:10.11` (root sin contraseña, efímero) y copia
+- En CI (`tests.yml`), el job `Integración (MariaDB)` levanta un servicio `mariadb:10.11` (root sin contraseña, efímero) y copia
   `.env.testing.example` a `.env.testing`: las credenciales de test no se repiten en el workflow. Si cambias los
   valores por defecto del ejemplo, el servicio del workflow debe seguir aceptándolos.
 
@@ -89,12 +89,12 @@ composer format           # corrige el estilo
 
 ## CI (`.github/workflows/tests.yml`)
 
-Dos jobs en PHP 8.2 (el mínimo declarado; sin matriz por decisión de costo), en cada push a `master`, cada PR y cada lunes (para detectar avisos de seguridad nuevos):
+Dos jobs en PHP 8.4 (el mínimo declarado; sin matriz por decisión de costo), en cada push a `master`, cada PR y cada lunes (para detectar avisos de seguridad nuevos):
 
 - **`Calidad y Unit`** (sin BD, ~1 min): `composer validate` (detecta un `composer.lock` desfasado), `composer audit`, `composer lint` (PSR-12), `composer analyse`, `node --check` sobre `public/js/core` y `public/js/modules` (solo sintaxis; las librerías copiadas no se revisan) y `composer test:unit` (~0,6 s, 417 tests). Falla antes de levantar MariaDB.
-- **`Integración (PHP 8.2)`** (`needs: quality`): `composer test:integration` con el servicio `mariadb:10.11`. Son ~620 tests y ~2 min, casi todo por MariaDB; no se filtra por diff ni se paraleliza — el coste real del pipeline es el provisioning del runner, no los tests.
+- **`Integración (MariaDB)`** (`needs: quality`): `composer test:integration` con el servicio `mariadb:10.11`. Son ~620 tests y ~2 min, casi todo por MariaDB; no se filtra por diff ni se paraleliza — el coste real del pipeline es el provisioning del runner, no los tests.
 - Separar Unit en un tercer job se descartó: arrancar otro runner (~30 s) costaba más que los 0,6 s de la suite.
 - `timeout-minutes` (10 y 15) evita que un servicio colgado consuma minutos.
-- **Protección de `master`:** sin force-push ni borrado, y los checks `Calidad y Unit` e `Integración (PHP 8.2)` son obligatorios; si renombras un job, actualiza la protección (`gh api repos/WorkTeam01/Sistema_de_Ventas_PHP/branches/master/protection`) o las PR quedarán bloqueadas esperando un check que ya no existe.
+- **Protección de `master`:** sin force-push ni borrado, y los checks `Calidad y Unit` e `Integración (MariaDB)` son obligatorios; si renombras un job, actualiza la protección (`gh api repos/WorkTeam01/Sistema_de_Ventas_PHP/branches/master/protection`) o las PR quedarán bloqueadas esperando un check que ya no existe.
 - `concurrency` con `cancel-in-progress` descarta runs obsoletos cuando llegan pushes seguidos.
 - Levanta el servicio `mariadb:10.11` para los tests `*MariaDbTest.php`; el resto corre contra SQLite.

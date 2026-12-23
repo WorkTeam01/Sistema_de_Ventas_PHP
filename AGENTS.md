@@ -11,13 +11,13 @@
 Sistema de gestión de ventas con control de inventario, facturación, gestión de clientes y acceso por roles.
 Permite registrar ventas, compras a proveedores, gestionar el almacén y emitir comprobantes de venta en PDF.
 
-**Estado actual:** 1.22.0 — MVC completo, RBAC granular con gestión por UI, ventas/compras/dashboard scopeados por permiso y por usuario, devoluciones parciales, formas de pago + pago mixto, audit log, hardening de seguridad y accesibilidad (WCAG AA, claro y oscuro), moneda y zona horaria configurables por `.env`. Historial completo en [CHANGELOG.md](CHANGELOG.md); despliegue en [docs/guides/despliegue.md](docs/guides/despliegue.md).
+**Estado actual:** 1.23.0 — MVC completo, RBAC granular con gestión por UI, ventas/compras/dashboard scopeados por permiso y por usuario, devoluciones parciales, formas de pago + pago mixto, audit log, hardening de seguridad y accesibilidad (WCAG AA, claro y oscuro), moneda y zona horaria configurables por `.env`. Historial completo en [CHANGELOG.md](CHANGELOG.md); despliegue en [docs/guides/despliegue.md](docs/guides/despliegue.md).
 
 ---
 
 ## Stack Tecnológico
 
-- **Backend:** PHP 8.2+ (sin framework — MVC custom con PSR-4 via Composer)
+- **Backend:** PHP 8.4.1+ (sin framework — MVC custom con PSR-4 via Composer)
 - **Frontend:** AdminLTE 3.2.0, Bootstrap 4, jQuery 3.7.1, DataTables 1.13.11 (+ Buttons 2.4.3, Responsive 2.5.1, integración bs4), JSZip 3.10.2, Chart.js 2.9.4, SweetAlert2
 - **Base de datos:** MySQL / MariaDB (PDO)
 - **PDF:** TCPDF (`tecnickcom/tcpdf` vía Composer)
@@ -194,13 +194,15 @@ composer lint             # comprueba PSR-12 (PHP-CS-Fixer)
 composer format           # corrige el estilo
 ```
 
-- Versión mínima de PHP: `config.platform.php = 8.2.0` en `composer.json` hace que `composer update` y Dependabot solo resuelvan paquetes instalables en 8.2 (p. ej. PHPUnit 12 o Pint 1.32 exigen 8.3 y quedan fuera). Al subir el mínimo, cambia `platform.php`, `require.php` y la matriz del CI a la vez. `tecnickcom/tcpdf` 7.x es un paquete obsoleto que solo redirige a `tc-lib-pdf` (otra API): Dependabot lo ignora en major. Por eso `composer audit` ignora en `config.policy.advisories.ignore-id` de `composer.json` (Composer 2.11 o superior; el antiguo `config.audit` está obsoleto) el aviso PKSA-2q83-1815-s24b (SSRF al cargar recursos remotos, afecta a toda la 6.x): los PDF solo incrustan el logo local y el texto de usuario va escapado. Si algún PDF llega a cargar una imagen por URL, el ignore deja de valer y hay que migrar a `tc-lib-pdf`.
+- Versión mínima de PHP: `config.platform.php = 8.4.1` en `composer.json` (igual que `require.php`) hace que `composer update` y Dependabot solo resuelvan paquetes instalables en esa versión. Al subir el mínimo, cambia `platform.php`, `require.php` y la matriz del CI a la vez. `tecnickcom/tcpdf` 7.x es un paquete obsoleto que solo redirige a `tc-lib-pdf` (otra API): Dependabot lo ignora en major. Por eso `composer audit` ignora en `config.policy.advisories.ignore-id` de `composer.json` (Composer 2.11 o superior; el antiguo `config.audit` está obsoleto) el aviso PKSA-2q83-1815-s24b (SSRF al cargar recursos remotos, afecta a toda la 6.x): los PDF solo incrustan el logo local y el texto de usuario va escapado. Si algún PDF llega a cargar una imagen por URL, el ignore deja de valer y hay que migrar a `tc-lib-pdf`.
 - PHPStan 2.x (nivel 1, `phpstan.neon`): `phpstan-baseline.neon` solo recoge lo que es deliberado (hoy el `new static()` de `ActivityLog::record()`, que un test subclasea); un error nuevo se corrige, no se añade al baseline. Las constantes de `public/index.php` se declaran en `phpstan-bootstrap.php`: si añades una, replícala allí. Los archivos nuevos llevan `declare(strict_types=1)`; no se aplica en bloque a los existentes.
+- Obsolescencias: el `php.ini` de XAMPP excluye `E_DEPRECATED`, así que un recorrido sin avisos no prueba nada. Antes de subir de versión de PHP, corre con `php -d error_reporting=E_ALL vendor/bin/phpunit --display-deprecations --fail-on-deprecation` y recorre la app también con `E_ALL`.
+- El coste de bcrypt (`User::PASSWORD_COST`) debe ser el mismo que el del hash ficticio del login: si el predeterminado de PHP cambia, la diferencia de tiempo delata qué correos existen.
 - PHPUnit 11 con atributos (`#[DataProvider(...)]`). No se testean Controllers, Middleware, Vistas ni Router.
 - Al cambiar `database/schema.sql`, actualiza `tests/fixtures/schema.sqlite.sql` (tabla de equivalencias en [docs/guides/testing.md](docs/guides/testing.md)).
 - Todo test que resetee el singleton debe dejar SQLite inyectado (`Database::set(...)`), nunca solo `Database::reset()`.
 - Los tests `*MariaDbTest` usan MariaDB real solo para funciones de fecha del motor; no se ejecutan en paralelo (BD de test fija). Nunca calcules fechas límite con `date()` de PHP contra `NOW()` de la BD.
-- CI: dos jobs en PHP 8.2 (el mínimo declarado) en cada push a `master`, cada PR y una vez por semana: `Calidad y Unit` (`composer validate`, `composer audit`, `composer lint`, `composer analyse`, `node --check` de `public/js/core` y `public/js/modules`, y la suite Unit, sin BD) e `Integración (PHP 8.2)` (suite Integration con `mariadb:10.11`, solo si el primero pasa). `master` está protegida: no admite force-push ni borrado y exige esos dos checks (el propietario puede hacer push directo). Detalle: [docs/guides/testing.md](docs/guides/testing.md).
+- CI: dos jobs en PHP 8.4 (el mínimo declarado) en cada push a `master`, cada PR y una vez por semana: `Calidad y Unit` (`composer validate`, `composer audit`, `composer lint`, `composer analyse`, `node --check` de `public/js/core` y `public/js/modules`, y la suite Unit, sin BD) e `Integración (MariaDB)` (suite Integration con `mariadb:10.11`, solo si el primero pasa). `master` está protegida: no admite force-push ni borrado y exige esos dos checks (el propietario puede hacer push directo). Detalle: [docs/guides/testing.md](docs/guides/testing.md).
 - Estilo: `.editorconfig` (UTF-8, LF, 4 espacios; 2 en json/yml/md; excluye las librerías copiadas en `public/`). El PHP sigue PSR-12 con PHP-CS-Fixer (`.php-cs-fixer.dist.php`, solo reglas no arriesgadas) y el CI falla si un archivo incumple.
 
 ---
@@ -269,4 +271,4 @@ Comandos: `/sdd:constitution` · `/sdd:spec` · `/sdd:clarify` · `/sdd:plan` ·
 
 ---
 
-_Última actualización: 2026-12-22 — 1.22.0. Historial completo en [CHANGELOG.md](CHANGELOG.md)._
+_Última actualización: 2026-12-22 — 1.23.0. Historial completo en [CHANGELOG.md](CHANGELOG.md)._

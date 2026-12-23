@@ -13,8 +13,8 @@ Guía para publicar el sistema fuera de XAMPP. Instalación local: [README](../.
 | **VPS Linux** (Ubuntu + Nginx + PHP-FPM + MariaDB) | Recomendada: control total, HTTPS con Let's Encrypt, backups propios | Pide más administración                                      |
 | **Hosting compartido** (Hostinger, cPanel)         | El más simple y barato; Apache con `.htaccess`                       | Comprueba que puedes apuntar el docroot a `public/` (ver §3) |
 
-Requisitos: PHP 8.2 o superior (CI prueba 8.2) con `pdo_mysql`, `gd`, `mbstring`, `json`;
-MariaDB 10.4 o superior (verificado en 10.4 local y 10.11 en CI). MySQL 8.4 es objetivo de compatibilidad
+Requisitos: PHP 8.4.1 o superior (CI prueba 8.4) con `curl`, `pdo_mysql`, `gd`, `mbstring`, `fileinfo`, `json`;
+MariaDB 10.4 o superior (las pruebas actuales usan 10.11, en local y en CI; 10.4 ya no tiene cobertura). MySQL 8.4 es objetivo de compatibilidad
 (las migraciones 012, 014 y 016 están escritas para ambos motores) pero no tiene verificación automática
 ni se ha probado: pruébalo en un entorno de pruebas antes de usarlo en producción.
 
@@ -24,7 +24,7 @@ Solo el artefacto de producción, sin `docs/`, `specs/`, `tests/`, `.github/` ni
 (`.gitattributes` ya los marca con `export-ignore`):
 
 ```bash
-git archive --format=tar.gz -o sistema.tar.gz 1.22.0   # tag sin prefijo v
+git archive --format=tar.gz -o sistema.tar.gz 1.23.0   # tag sin prefijo v
 ```
 
 En el servidor: `composer install --no-dev --optimize-autoloader`. No subas `vendor/` de desarrollo ni `.env`.
@@ -64,7 +64,7 @@ No uses `database/seeder.sql` en producción: es para desarrollo y crea usuarios
 del shell y crea el usuario:
 
 ```bash
-php -r 'echo password_hash(trim(fgets(STDIN)), PASSWORD_DEFAULT), "\n";'   # escribe la contraseña y Enter
+php -r 'echo password_hash(trim(fgets(STDIN)), PASSWORD_DEFAULT, ["cost" => 10]), "\n";'   # escribe la contraseña y Enter
 ```
 
 ```sql
@@ -113,7 +113,7 @@ APP_NAME=Operta                       # nombre en el menú, el título, los PDF 
 BUSINESS_ADDRESS="Av. Ejemplo 123"     # dirección, teléfonos y ciudad del encabezado del comprobante de venta y de compra (entre comillas si llevan espacios)
 BUSINESS_PHONES="3000000 - 70000000"
 BUSINESS_CITY="SANTA CRUZ - BOLIVIA"
-APP_VERSION=1.22.0                    # súbela en cada despliegue: invalida la caché de CSS/JS
+APP_VERSION=1.23.0                    # súbela en cada despliegue: invalida la caché de CSS/JS
 APP_DEBUG=false
 HSTS_MAX_AGE=86400                    # opcional; solo se envía si APP_URL es https://
 ```
@@ -149,7 +149,7 @@ server {
     location ~ \.php$ {
         include fastcgi_params;
         fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
-        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+        fastcgi_pass unix:/run/php/php8.4-fpm.sock;
     }
 
     location ~ /\.(?!well-known) { deny all; }

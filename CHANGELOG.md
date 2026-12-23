@@ -9,9 +9,25 @@ y este proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [1.23.0] - 2026-12-22
+
+El mínimo de PHP sube a 8.4.1. **Por qué:** PHP 8.2 deja de recibir parches de seguridad el 31-12-2026; 8.3 los recibe hasta el 31-12-2027 y 8.4 hasta el 31-12-2028, así que se salta a 8.4 para no repetir la migración en un año. Sin cambios de esquema ni migraciones.
+
+### Actualización desde 1.22.0
+
+1. El servidor necesita PHP 8.4.1 o superior con la extensión `curl`; con una versión anterior la aplicación no arranca. Actualiza PHP (y el socket de PHP-FPM en Nginx) antes de desplegar y ejecuta `composer install --no-dev`.
+2. Sube `APP_VERSION` a `1.23.0` en `.env`. No hay migraciones; las contraseñas guardadas siguen valiendo.
+
 ### Cambiado
 
+- El mínimo de PHP pasa de 8.2 a 8.4.1 (`require.php`, `config.platform.php` y CI) y `composer.json` declara `ext-curl`. El job de integración del CI se llama `Integración (MariaDB)`.
+- El coste de bcrypt queda fijado en 10 (PHP 8.4 sube el predeterminado a 12), igual que el del hash ficticio con el que el login iguala los tiempos de respuesta.
 - El código PHP sigue PSR-12: `composer lint` lo comprueba (también en CI) y `composer format` lo corrige, con PHP-CS-Fixer como dependencia de desarrollo.
+
+### Corregido
+
+- Exportación CSV: una celda con `\"` ya no puede partirse en varias (y colar una fórmula). Los campos que contienen `\` y ningún otro carácter especial dejan de ir entrecomillados, con el mismo valor.
+- PHP 8.4: las ventas y productos sin descripción ya no generan avisos de obsolescencia.
 
 ## [1.22.0] - 2026-12-16
 
@@ -1262,7 +1278,8 @@ Opcionales en `.env` (valores por defecto si faltan): `LOGIN_MAX_PER_EMAIL`,
 - XSS almacenado por falta de `htmlspecialchars()` en varias vistas.
 - Contraseñas mostradas en texto plano en formularios de usuarios.
 
-[Unreleased]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.22.0...HEAD
+[Unreleased]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.23.0...HEAD
+[1.23.0]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.22.0...1.23.0
 [1.22.0]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.21.1...1.22.0
 [1.21.1]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.21.0...1.21.1
 [1.21.0]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.20.0...1.21.0

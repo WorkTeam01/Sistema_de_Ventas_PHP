@@ -125,7 +125,7 @@ de aplicaciones MVC y MySQL.
 
 [Contexto]
 Proyecto: Sistema de Ventas — PHP MVC custom (sin framework).
-Stack: PHP 8.2+, MySQL, jQuery, AdminLTE 3.
+Stack: PHP 8.4+, MySQL, jQuery, AdminLTE 3.
 Archivo donde ocurre el error: [ruta completa]
 Método/función afectada: [nombre]
 
@@ -213,7 +213,7 @@ custom, diseño de base de datos y patrones de diseño.
 
 [Contexto]
 Proyecto: Sistema de Ventas — PHP MVC custom (sin framework).
-Estado actual: 1.22.0; módulos: usuarios, roles, categorías, proveedores, clientes, productos, compras, ventas (con venta sin cliente), devoluciones, métodos de pago (catálogo + cobro único/mixto).
+Estado actual: 1.23.0; módulos: usuarios, roles, categorías, proveedores, clientes, productos, compras, ventas (con venta sin cliente), devoluciones, métodos de pago (catálogo + cobro único/mixto).
 BD implementada: tb_usuarios, tb_roles (+ permisos_version desde v1.14.0), tb_categorias, tb_proveedores,
                  tb_clientes, tb_almacen, tb_compras, tb_ventas (+ id_usuario FK desde v1.12.1), tb_carrito,
                  tb_activity_log, tb_ajustes_stock, tb_devoluciones, tb_devolucion_items, tb_permisos, tb_rol_permiso (RBAC granular desde v1.13.0,
@@ -341,7 +341,7 @@ Actúa como desarrollador PHP Senior especializado en testing con PHPUnit 11
 y SQLite in-memory para proyectos MVC custom.
 
 [Contexto]
-Proyecto: Sistema de Ventas — PHP MVC custom, PHP 8.2+, Composer/PSR-4.
+Proyecto: Sistema de Ventas — PHP MVC custom, PHP 8.4+, Composer/PSR-4.
 Testing: PHPUnit 11.x con dos suites: Unit (lógica pura) e Integration (SQLite in-memory;
 tests `*MariaDbTest` corren contra MariaDB real para funciones de fecha del motor).
 Singleton PDO resuelto con Database::set(PDO) en tests/bootstrap.php y trait RefreshDatabase.
@@ -382,5 +382,5 @@ Casos edge a incluir:
 
 ---
 
-_Última actualización: 2026-12-16 — 1.22.0_
+_Última actualización: 2026-12-22 — 1.23.0_
 _Mantener sincronizado con AGENTS.md y CLAUDE.md al iniciar cada sesión._
