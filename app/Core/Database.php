@@ -76,7 +76,7 @@ class Database
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             ]);
             // Sentencia explícita en vez de MYSQL_ATTR_INIT_COMMAND: esa constante está deprecada desde PHP 8.5
-            // y su reemplazo (Pdo\Mysql) no existe en 8.2/8.3. El charset ya va en el DSN.
+            // y así no depende de las constantes propias del driver. El charset ya va en el DSN.
             $this->connection->exec('SET time_zone = ' . $this->quotedUtcOffset());
         } catch (PDOException $e) {
             // El mensaje de PDO incluye host y usuario: solo va al log, nunca a la excepción.

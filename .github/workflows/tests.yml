@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 10
     # Versión mínima declarada en composer.json (require.php y config.platform.php): el CI prueba solo esa.
     env:
-      PHP_VERSION: "8.2"
+      PHP_VERSION: "8.4"
     name: Calidad y Unit
 
     steps:
@@ -32,7 +32,7 @@ jobs:
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: ${{ env.PHP_VERSION }}
-          extensions: pdo, pdo_sqlite, mbstring, gd, json, fileinfo
+          extensions: curl, pdo, pdo_sqlite, mbstring, gd, json, fileinfo
           coverage: none
           tools: composer:v2
 
@@ -75,8 +75,8 @@ jobs:
     timeout-minutes: 15
     # Versión mínima declarada en composer.json (require.php y config.platform.php): el CI prueba solo esa.
     env:
-      PHP_VERSION: "8.2"
-    name: Integración (PHP 8.2)
+      PHP_VERSION: "8.4"
+    name: Integración (MariaDB)
     needs: quality
 
     # MariaDB real: solo la usan los tests *MariaDbTest.php (funciones de fecha
@@ -109,7 +109,7 @@ jobs:
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: ${{ env.PHP_VERSION }}
-          extensions: pdo, pdo_sqlite, pdo_mysql, mbstring, gd, json, fileinfo
+          extensions: curl, pdo, pdo_sqlite, pdo_mysql, mbstring, gd, json, fileinfo
           coverage: none
           tools: composer:v2
 
