@@ -15,6 +15,7 @@ declare(strict_types=1);
 
 use App\Core\Config;
 use App\Core\Database;
+use App\Models\User;
 
 if (PHP_SAPI !== 'cli') {
     exit(1);
@@ -425,7 +426,7 @@ function seedDemo(PDO $pdo, DateTimeImmutable $now): array
     $methods = paymentMethodIds($pdo);
     $data = buildMovements($now, $catalog);
     $startAt = $data['start'] . ' 07:00:00';
-    $hash = password_hash(DEMO_PASSWORD, PASSWORD_DEFAULT);
+    $hash = password_hash(DEMO_PASSWORD, PASSWORD_DEFAULT, ['cost' => User::PASSWORD_COST]);
 
     $userInsert = $pdo->prepare(
         'INSERT INTO tb_usuarios (nombres, email, password_user, id_rol, fyh_creacion) VALUES (?, ?, ?, ?, ?)'

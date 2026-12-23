@@ -154,7 +154,7 @@
                                                         <span class="font-weight-bold"><?= htmlspecialchars($item['nombre'], ENT_QUOTES, 'UTF-8') ?></span><br>
                                                         <small class="text-muted"><?= htmlspecialchars($item['codigo'], ENT_QUOTES, 'UTF-8') ?></small>
                                                     </td>
-                                                    <td class="align-middle text-muted small d-none d-md-table-cell"><?= htmlspecialchars($item['descripcion'], ENT_QUOTES, 'UTF-8') ?></td>
+                                                    <td class="align-middle text-muted small d-none d-md-table-cell"><?= htmlspecialchars($item['descripcion'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
                                                     <td class="text-center align-middle"><?= (int)$item['cantidad'] ?></td>
                                                     <td class="text-center align-middle d-none d-md-table-cell">
                                                         <?= APP_CURRENCY_SYMBOL ?> <?= htmlspecialchars(number_format((float)$item['precio_venta'], 2), ENT_QUOTES, 'UTF-8') ?></td>

@@ -36,7 +36,7 @@
                                             class="btn btn-info btn-sm btn-seleccionar"
                                             data-id="<?= (int)$product['id_producto'] ?>"
                                             data-nombre="<?= htmlspecialchars($product['nombre'], ENT_QUOTES, 'UTF-8') ?>"
-                                            data-descripcion="<?= htmlspecialchars($product['descripcion'], ENT_QUOTES, 'UTF-8') ?>"
+                                            data-descripcion="<?= htmlspecialchars($product['descripcion'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
                                             data-precio="<?= htmlspecialchars($product['precio_venta'], ENT_QUOTES, 'UTF-8') ?>">
                                             Seleccionar
                                         </button>
@@ -48,7 +48,7 @@
                                         <img src="<?= BASE_URL . '/uploads/products/' . htmlspecialchars($product['imagen'], ENT_QUOTES, 'UTF-8') ?>"
                                             width="50" class="rounded" alt="" loading="lazy">
                                     </td>
-                                    <td><?= htmlspecialchars($product['descripcion'], ENT_QUOTES, 'UTF-8') ?></td>
+                                    <td><?= htmlspecialchars($product['descripcion'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
                                     <td class="text-center"><?= (int)$product['stock'] ?></td>
                                     <td class="text-center">
                                         <?= APP_CURRENCY_SYMBOL ?> <?= htmlspecialchars($product['precio_venta'], ENT_QUOTES, 'UTF-8') ?>

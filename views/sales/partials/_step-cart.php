@@ -32,7 +32,7 @@
                                                             <td class="text-center d-none d-sm-table-cell"><?= $i ?></td>
                                                             <td><?= htmlspecialchars($item['nombre'], ENT_QUOTES, 'UTF-8') ?></td>
                                                             <td class="d-none d-md-table-cell">
-                                                                <?= htmlspecialchars($item['descripcion'], ENT_QUOTES, 'UTF-8') ?>
+                                                                <?= htmlspecialchars($item['descripcion'] ?? '', ENT_QUOTES, 'UTF-8') ?>
                                                             </td>
                                                             <td class="text-center"><?= (int)$item['cantidad'] ?></td>
                                                             <td class="text-center">

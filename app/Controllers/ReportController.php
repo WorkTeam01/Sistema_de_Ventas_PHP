@@ -326,14 +326,14 @@ class ReportController extends Controller
         $out = fopen('php://output', 'w');
         // UTF-8 BOM for Excel compatibility
         fwrite($out, "\xEF\xBB\xBF");
-        fputcsv($out, $headers);
+        fputcsv($out, $headers, escape: '');
         foreach ($rows as $row) {
-            fputcsv($out, array_map([$this, 'csvCell'], $row));
+            fputcsv($out, array_map([$this, 'csvCell'], $row), escape: '');
         }
         if (!empty($totals)) {
-            fputcsv($out, []);
+            fputcsv($out, [], escape: '');
             foreach ($totals as $label => $valor) {
-                fputcsv($out, array_map([$this, 'csvCell'], [$label, $valor]));
+                fputcsv($out, array_map([$this, 'csvCell'], [$label, $valor]), escape: '');
             }
         }
         fclose($out);

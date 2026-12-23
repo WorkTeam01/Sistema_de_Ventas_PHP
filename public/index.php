@@ -51,8 +51,8 @@ try {
 $router = require_once BASE_PATH . '/routes/web.php';
 
 // Extraer URI relativa (sin el basePath del proyecto)
-$basePath = rtrim(parse_url($_ENV['APP_URL'], PHP_URL_PATH), '/');
-$uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+$basePath = rtrim((string) parse_url($_ENV['APP_URL'], PHP_URL_PATH), '/');
+$uri = (string) parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $uri = '/' . ltrim(substr($uri, strlen($basePath)), '/');
 
 $router->dispatch($_SERVER['REQUEST_METHOD'], $uri);

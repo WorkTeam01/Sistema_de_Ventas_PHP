@@ -22,6 +22,18 @@ final class UserCredentialsTest extends TestCase
         $this->pdo->exec("INSERT INTO tb_roles (rol) VALUES ('Administrador')");
     }
 
+    public function test_saved_hash_and_login_dummy_hash_have_the_same_cost(): void
+    {
+        $this->user->createUser('A', 'a@b.com', 1, 'secret123');
+
+        $dummy = (new \ReflectionClassConstant(User::class, 'DUMMY_PASSWORD_HASH'))->getValue();
+
+        $this->assertSame(
+            password_get_info($dummy)['options']['cost'],
+            password_get_info($this->user->find(1)['password_user'])['options']['cost']
+        );
+    }
+
     #[DataProvider('emailProvider')]
     public function test_normalizeEmail_trims_and_lowercases(string $input, string $expected): void
     {

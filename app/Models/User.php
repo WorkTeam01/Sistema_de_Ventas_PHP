@@ -23,6 +23,9 @@ class User extends Model
 
     public const MIN_PASSWORD_LENGTH = 8;
 
+    // Fijo para que coincida con el del hash ficticio del login: si difieren, el tiempo de respuesta delata qué correos existen.
+    public const PASSWORD_COST = 10;
+
     /**
      * Normaliza un email (espacios y minúsculas). SQLite distingue mayúsculas y MariaDB no,
      * por eso se normaliza también al escribir.
@@ -189,7 +192,7 @@ class User extends Model
             'nombres' => $nombres,
             'email' => self::normalizeEmail($email),
             'id_rol' => $idRol,
-            'password_user' => password_hash($plainPassword, PASSWORD_DEFAULT),
+            'password_user' => password_hash($plainPassword, PASSWORD_DEFAULT, ['cost' => self::PASSWORD_COST]),
         ]);
     }
 
@@ -299,7 +302,7 @@ class User extends Model
              SET password_user = ?, reset_token = NULL, reset_token_expiracion = NULL
              WHERE $this->primaryKey = ?"
         );
-        $updated = $stmt->execute([password_hash($plainPassword, PASSWORD_DEFAULT), $id]);
+        $updated = $stmt->execute([password_hash($plainPassword, PASSWORD_DEFAULT, ['cost' => self::PASSWORD_COST]), $id]);
         if ($updated) {
             (new RememberToken())->revokeAllFor($id);
         }
@@ -392,7 +395,7 @@ class User extends Model
              WHERE $this->primaryKey = ?"
         );
 
-        $updated = $stmt->execute([$nombres, self::normalizeEmail($email), $idRol, password_hash($plainPassword, PASSWORD_DEFAULT), $id]);
+        $updated = $stmt->execute([$nombres, self::normalizeEmail($email), $idRol, password_hash($plainPassword, PASSWORD_DEFAULT, ['cost' => self::PASSWORD_COST]), $id]);
         if ($updated) {
             (new RememberToken())->revokeAllFor($id);
         }
