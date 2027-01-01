@@ -4,7 +4,7 @@ $pageScripts = ['forgot-password.js'];
 
 ob_start();
 ?>
-<h5 class="login-box-msg">Recuperar contraseña</h5>
+<h1 class="login-box-msg h5">Recuperar contraseña</h1>
 <p class="text-muted text-center" style="font-size:14px;">
     Ingresa tu correo y te enviaremos un enlace para restablecer tu contraseña.
 </p>

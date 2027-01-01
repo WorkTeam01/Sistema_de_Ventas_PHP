@@ -300,3 +300,14 @@ body.login-page {
 .icheck-primary>input:first-child+label::before {
     border-color: var(--auth-border);
 }
+
+/* El rojo de Bootstrap no alcanza 4,5:1 sobre la tarjeta oscura. */
+:root[data-theme="dark"] .invalid-feedback {
+    color: #ea7a85;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .invalid-feedback {
+        color: #ea7a85;
+    }
+}

@@ -34,7 +34,7 @@
             font-size: 8rem;
             font-weight: 700;
             line-height: 1;
-            color: #ffc107;
+            color: #8a6100;
             text-shadow: 2px 4px 0 rgba(0,0,0,.1);
         }
         .error-title {
@@ -44,26 +44,26 @@
             color: #343a40;
         }
         .error-description {
-            color: #6c757d;
+            color: #495057;
             margin-bottom: 2rem;
         }
     </style>
 </head>
 
 <body>
-    <div class="error-wrapper">
+    <main class="error-wrapper">
         <div>
             <img src="<?= BASE_URL ?>/img/operta-mark.svg" width="56" height="56" alt="" class="mb-3">
-            <div class="error-code">404</div>
-            <p class="error-title">
-                <i class="fas fa-exclamation-triangle text-warning mr-2"></i>Página no encontrada
-            </p>
+            <div class="error-code" aria-hidden="true">404</div>
+            <h1 class="error-title">
+                <i class="fas fa-exclamation-triangle text-warning mr-2" aria-hidden="true"></i>Página no encontrada
+            </h1>
             <p class="error-description">No pudimos encontrar la página que buscabas.</p>
             <a href="<?= BASE_URL ?>/" class="btn btn-warning btn-lg">
-                <i class="fas fa-home mr-1"></i> Volver al inicio
+                <i class="fas fa-home mr-1" aria-hidden="true"></i> Volver al inicio
             </a>
         </div>
-    </div>
+    </main>
 </body>
 
 </html>

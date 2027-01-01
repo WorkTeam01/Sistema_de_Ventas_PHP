@@ -53,11 +53,10 @@
 </head>
 
 <body class="hold-transition login-page">
-    <button type="button" id="themeToggle" class="theme-toggle-btn" aria-label="Cambiar a modo oscuro" aria-pressed="false">
-        <i class="fas fa-moon" aria-hidden="true"></i>
-    </button>
-
-    <div class="login-box">
+    <main class="login-box">
+        <button type="button" id="themeToggle" class="theme-toggle-btn" aria-label="Cambiar a modo oscuro" aria-pressed="false">
+            <i class="fas fa-moon" aria-hidden="true"></i>
+        </button>
         <?php $brandLogo = APP_NAME === 'Operta'; ?>
         <?php if (!$brandLogo): ?>
         <div class="login-logo">
@@ -77,7 +76,7 @@
                 <?= $content ?>
             </div>
         </div>
-    </div>
+    </main>
 
     <!-- jQuery -->
     <script src="<?= BASE_URL ?>/js/lib/jquery/jquery.min.js"></script>

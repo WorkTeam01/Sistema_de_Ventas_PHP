@@ -5,7 +5,7 @@ $pageScripts = ['login.js'];
 
 ob_start();
 ?>
-<h5 class="login-box-msg">Iniciar Sesión</h5>
+<h1 class="login-box-msg h5">Iniciar Sesión</h1>
 
 <form id="loginForm" action="<?= BASE_URL ?>/auth/login" method="post">
     <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token']; ?>">

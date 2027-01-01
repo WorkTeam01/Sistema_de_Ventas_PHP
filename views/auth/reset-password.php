@@ -5,7 +5,7 @@ $pageScripts = ['reset-password.js'];
 
 ob_start();
 ?>
-<h5 class="login-box-msg">Nueva contraseña</h5>
+<h1 class="login-box-msg h5">Nueva contraseña</h1>
 <p class="text-muted text-center" style="font-size:14px;">
     Ingresa y confirma tu nueva contraseña.
 </p>
