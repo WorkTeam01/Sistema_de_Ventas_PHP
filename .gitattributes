@@ -12,3 +12,14 @@ PROMPTS.md       export-ignore
 AGENTS.md        export-ignore
 CLAUDE.md        export-ignore
 CHANGELOG.md     export-ignore
+.claude/               export-ignore
+.claudeignore          export-ignore
+.mcp.example.json      export-ignore
+.env.testing.example   export-ignore
+.editorconfig          export-ignore
+phpunit.xml.dist       export-ignore
+phpstan.neon           export-ignore
+phpstan-baseline.neon  export-ignore
+phpstan-bootstrap.php  export-ignore
+.gitignore             export-ignore
+.gitattributes         export-ignore

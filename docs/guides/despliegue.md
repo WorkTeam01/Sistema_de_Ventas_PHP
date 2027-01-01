@@ -20,7 +20,7 @@ ni se ha probado: pruébalo en un entorno de pruebas antes de usarlo en producci
 
 ## 2. Qué subir
 
-Solo el artefacto de producción, sin `docs/`, `specs/`, `tests/`, `.github/` ni los `.md` de desarrollo
+Solo el artefacto de producción, sin `docs/`, `specs/`, `tests/`, `.github/`, los `.md` de desarrollo ni la configuración de herramientas
 (`.gitattributes` ya los marca con `export-ignore`):
 
 ```bash
