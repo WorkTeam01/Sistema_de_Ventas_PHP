@@ -9,7 +9,7 @@
                 </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
-                        <li class="breadcrumb-item"><a href="<?= BASE_URL ?>"><i class="fas fa-home"></i> Inicio</a>
+                        <li class="breadcrumb-item"><a href="<?= $homeUrl ?>"><i class="fas fa-home"></i> Inicio</a>
                         </li>
                         <li class="breadcrumb-item active">Métodos de pago</li>
                     </ol>

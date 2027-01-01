@@ -136,7 +136,7 @@ Si agregas lógica de negocio nueva en un modelo (validación, normalización, c
 - ✅ Eliminar: valida `isReferenced()`, muestra toast/alerta
 - ✅ CSRF: token presente en todos los formularios POST
 - ✅ Seguridad: sin SQL injection, XSS, campos sensibles protegidos
-- ✅ Acceso por permiso: `can:permiso` en ruta restringe correctamente; `/errors/403` si no tiene permiso
+- ✅ Acceso por permiso: `can:permiso` en ruta restringe correctamente; sin permiso, 403 en la misma URL
 - ✅ Datos propios: si el módulo tiene `view_*_all`, probar que un usuario sin ese permiso no vea/edite/elimine
   registros ajenos ni por listado ni por URL directa (`/modulo/show/{id}` de otro usuario)
 - ✅ Anti-escalada: con `manage_users` o `manage_roles` sin `is_superadmin`, intentar crearse/editarse

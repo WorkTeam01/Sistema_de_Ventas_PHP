@@ -32,6 +32,7 @@ Sistema_de_Ventas_PHP/
 │   │   └── PermissionController.php ← index(), store(), show() (JSON), update(), checkClave() — catálogo de permisos
 │   ├── Helpers/              ← PSR-4, namespace App\Helpers
 │   │   ├── NumberToWords.php
+│   │   ├── ErrorPage.php            ← forbidden(): responde 403 con la página de error en la misma URL
 │   │   ├── InvoicePdf.php
 │   │   ├── PurchaseReportPdf.php
 │   │   ├── PdfResponse.php          ← send(): genera el PDF en memoria y lo envía con `Cache-Control: private, no-store`
@@ -73,7 +74,7 @@ Sistema_de_Ventas_PHP/
 │   │   ├── messages.php      ← Mensajes flash (welcome y toasts CRUD)
 │   │   └── partials/
 │   │       └── _sidebar.php  ← Sidebar con control de rol
-│   ├── errors/               ← Páginas de error standalone (404, 403, 500)
+│   ├── errors/               ← Páginas de error standalone (404, 403, 500); la 403 la pinta ErrorPage
 │   ├── auth/                 ← login.php, forgot-password.php, reset-password.php
 │   ├── dashboard/
 │   ├── users/

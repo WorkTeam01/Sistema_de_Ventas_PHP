@@ -24,7 +24,11 @@ Auth::logout()          // limpia sesión, BD y cookie
 - Los permisos se almacenan en `tb_permisos` y se asignan a roles en `tb_rol_permiso`. Se gestionan solo a nivel de
   rol — no hay asignación individual por usuario.
 - Al hacer login, `Auth::loadPermissions()` carga todos los slugs de permisos del rol en `$_SESSION['permisos']`.
-- `PermissionMiddleware` resuelve el prefijo `can:` en rutas — redirige a `/errors/403` si el permiso falta.
+- `PermissionMiddleware` resuelve el prefijo `can:` en rutas — si el permiso falta, responde 403 con la página de error
+  en la misma URL (`App\Helpers\ErrorPage::forbidden()`), sin redirigir. Sin sesión, redirige a `/auth`.
+- La página de entrada (`Auth::landingPath()`) es el dashboard, o `/profile` si el rol no tiene `view_dashboard`: se usa
+  tras el login, al visitar `/auth` con sesión, en «Volver al inicio» de la página 403 y, como `$homeUrl`
+  (`renderWithLayout()`), en el «Inicio» de los breadcrumbs y el logo del menú.
 - En controladores, usar `Auth::can('permiso')` para scoping de datos o restricciones inline.
 - En vistas, el controlador pasa `$can` (array) con los permisos necesarios via `renderWithLayout()` — nunca llamar `Auth::` directamente en vistas.
 - Slugs de permisos en uso: `view_dashboard`, `manage_users`, `manage_roles`, `view_categories`, `manage_categories`, `view_suppliers`, `manage_suppliers`, `view_clients`, `manage_clients`, `view_products`, `manage_products`, `view_purchases`, `manage_purchases`, `view_sales`, `manage_sales`, `manage_returns`, `view_sales_all`, `view_purchases_all`, `view_activity_log`, `manage_inventory`, `manage_payment_methods`, `view_reports`, `view_sales_report`, `view_purchases_report`, `view_top_products_report`, `view_clients_report`, `is_superadmin`.
@@ -38,10 +42,10 @@ Auth::logout()          // limpia sesión, BD y cookie
   y gestiona solo sus propios registros, sin tocar código. **Al agregar un módulo con este patrón, aplicar el
   filtro tanto al listado (`index`) como al detalle/edición/borrado (`show`/`edit`/`update`/`destroy`) — filtrar
   solo el listado deja abierto el acceso a registros ajenos por URL directa.**
-- **`Controller::forbidden(string $mensaje)`:** helper para el chequeo de dueño de arriba — hace flash + redirect a
-  `/errors/403` (mismo mecanismo de toast que `PermissionMiddleware` usa para rutas sin permiso). Usarlo en vez de
-  `flash()` + `redirect()` al listado, así "este registro no es tuyo" se ve igual que "no tienes acceso a esta
-  ruta" en toda la app.
+- **`Controller::forbidden(string $mensaje)`:** helper para el chequeo de dueño de arriba — responde 403 con la página
+  de error en la misma URL y el mensaje en un toast (el mismo helper que `PermissionMiddleware` usa para rutas sin
+  permiso) y termina. Usarlo en vez de `flash()` + `redirect()` al listado, así "este registro no es tuyo" se ve igual
+  que "no tienes acceso a esta ruta" en toda la app.
 - **Portada de reportes (`/reports`):** cada bloque del resumen se carga y se muestra con su propio permiso
   (`view_sales_report`, `view_purchases_report`, `view_clients_report`, `view_top_products_report`), no con
   `view_reports`; el margen solo se calcula si ventas y compras cubren el mismo alcance (`*_all`).

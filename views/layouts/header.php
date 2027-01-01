@@ -86,7 +86,7 @@
                 </li>
                 <!-- Logo visible solo en móvil -->
                 <li class="nav-item d-sm-none">
-                    <a href="<?= BASE_URL ?>" class="nav-link d-flex align-items-center">
+                    <a href="<?= $homeUrl ?>" class="nav-link d-flex align-items-center">
                         <img src="<?= BASE_URL ?>/img/operta-mark.png" alt="" class="brand-mark"
                             style="width: 25px; height: 25px; margin-right: 8px;">
                         <span class="brand-text inter-brand-text"><?= htmlspecialchars(APP_NAME, ENT_QUOTES, 'UTF-8') ?></span>

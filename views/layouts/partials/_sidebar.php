@@ -62,7 +62,7 @@ $link = fn (bool $on) => $on ? ' active' : '';
 <!-- Main Sidebar Container -->
 <aside class="main-sidebar sidebar-light-primary elevation-2">
     <!-- Brand Logo -->
-    <a href="<?= BASE_URL ?>" class="brand-link" aria-label="<?= htmlspecialchars(APP_NAME, ENT_QUOTES, 'UTF-8') ?>, página principal">
+    <a href="<?= $homeUrl ?>" class="brand-link" aria-label="<?= htmlspecialchars(APP_NAME, ENT_QUOTES, 'UTF-8') ?>, página principal">
         <img src="<?= BASE_URL ?>/img/operta-mark.png" alt="" loading="eager"
             class="brand-image brand-mark">
         <span class="brand-text font-weight-bold"><?= htmlspecialchars(APP_NAME, ENT_QUOTES, 'UTF-8') ?></span>
@@ -75,12 +75,14 @@ $link = fn (bool $on) => $on ? ' active' : '';
             <ul class="nav nav-pills nav-sidebar nav-compact flex-column" data-widget="treeview" data-accordion="false">
 
                 <!-- Dashboard -->
-                <li class="nav-item">
-                    <a href="<?= BASE_URL ?>/" class="nav-link<?= $link($dashboardActive) ?>">
-                        <i class="nav-icon fas fa-tachometer-alt"></i>
-                        <p>Dashboard</p>
-                    </a>
-                </li>
+                <?php if ($can['view_dashboard']): ?>
+                    <li class="nav-item">
+                        <a href="<?= BASE_URL ?>/" class="nav-link<?= $link($dashboardActive) ?>">
+                            <i class="nav-icon fas fa-tachometer-alt"></i>
+                            <p>Dashboard</p>
+                        </a>
+                    </li>
+                <?php endif; ?>
 
                 <?php if ($showAdminSection): ?>
                     <!-- SECCIÓN: Administración -->

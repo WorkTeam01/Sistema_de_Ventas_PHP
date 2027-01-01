@@ -256,6 +256,12 @@ class Auth
         return in_array($permiso, $_SESSION['permisos'] ?? [], true);
     }
 
+    /** Página de entrada del usuario en sesión: el dashboard exige permiso; el perfil, no. */
+    public static function landingPath(): string
+    {
+        return self::can('view_dashboard') ? '/' : '/profile';
+    }
+
     public static function isAdmin(): bool
     {
         return self::can('is_superadmin');

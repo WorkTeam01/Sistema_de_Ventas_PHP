@@ -158,17 +158,7 @@ $router->get('/reports/clients', [ReportController::class, 'clients'], ['auth', 
 
 // Error pages
 $router->get('/errors/403', function () {
-    \App\Core\Auth::startSession();
-
-    $mensaje = '';
-    $icono = 'error';
-    if (isset($_SESSION['mensaje'])) {
-        $mensaje = $_SESSION['mensaje'];
-        $icono = $_SESSION['icono'] ?? 'error';
-        unset($_SESSION['mensaje'], $_SESSION['icono']);
-    }
-
-    require_once __DIR__ . '/../views/errors/403.php';
+    \App\Helpers\ErrorPage::forbidden('', \App\Core\Auth::landingPath());
 });
 
 return $router;

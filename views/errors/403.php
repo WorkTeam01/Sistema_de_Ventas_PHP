@@ -67,19 +67,17 @@
                 <i class="fas fa-ban text-danger mr-2" aria-hidden="true"></i>Acceso denegado
             </h1>
             <p class="error-description">No tienes permisos para acceder a esta página.</p>
-            <a href="<?= BASE_URL ?>/" class="btn btn-danger btn-lg">
+            <a href="<?= htmlspecialchars($homeUrl) ?>" class="btn btn-danger btn-lg">
                 <i class="fas fa-home mr-1"></i> Volver al inicio
             </a>
         </div>
     </main>
 
-    <?php if ($mensaje): ?>
+    <?php if ($message !== ''): ?>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            const type = <?= json_encode($icono) ?>;
-            const msg = <?= json_encode($mensaje) ?>;
-            if (typeof ToastUtils !== 'undefined' && typeof ToastUtils[type] === 'function') {
-                ToastUtils[type](msg);
+            if (typeof ToastUtils !== 'undefined') {
+                ToastUtils.error(<?= json_encode($message) ?>);
             }
         });
     </script>

@@ -5,6 +5,7 @@ namespace App\Middleware;
 use App\Core\Auth;
 use App\Core\Config;
 use App\Core\Middleware;
+use App\Helpers\ErrorPage;
 
 class PermissionMiddleware implements Middleware
 {
@@ -26,11 +27,7 @@ class PermissionMiddleware implements Middleware
             return true;
         }
 
-        Auth::startSession();
-        $_SESSION['mensaje'] = 'No tienes permisos para acceder a esta página.';
-        $_SESSION['icono']   = 'error';
-        http_response_code(403);
-        header('Location: ' . rtrim(Config::get('APP_URL', ''), '/') . '/errors/403');
+        ErrorPage::forbidden('No tienes permisos para acceder a esta página.', Auth::landingPath());
         exit();
     }
 }

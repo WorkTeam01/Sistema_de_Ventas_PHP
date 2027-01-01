@@ -63,6 +63,8 @@
 
 - Todas usan `renderWithLayout()` del Controller base (compone header + contenido + footer)
 - Constante `BASE_URL` disponible globalmente — usar para construir URLs en PHP y JS
+- El «Inicio» de los breadcrumbs y el logo del menú enlazan a `$homeUrl` (no a `BASE_URL`), que `renderWithLayout()`
+  calcula según los permisos del usuario
 - Constante `APP_CURRENCY_SYMBOL` disponible globalmente (definida en `public/index.php` desde `.env`, default `"Bs."`) —
   usar siempre esta constante para mostrar montos en vistas, PDFs (`InvoicePdf`, `PurchaseReportPdf`), controllers y
   `NumberToWords::convert()` (recibe `$currencyLabel` opcional, cae a la constante). **No hardcodear `"Bs."`** en

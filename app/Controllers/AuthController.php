@@ -20,7 +20,7 @@ class AuthController extends Controller
         Auth::startSession();
 
         if (Auth::check()) {
-            $this->redirect(BASE_URL . '/');
+            $this->redirect(BASE_URL . Auth::landingPath());
         }
 
         Auth::generateCsrfToken();
@@ -56,7 +56,7 @@ class AuthController extends Controller
             Auth::login($usuario, $remember);
             $_SESSION['welcome_user'] = $usuario['nombres'];
             ActivityLog::record('login', 'auth', (int)$usuario['id_usuario'], "Inicio de sesión exitoso: {$email}");
-            $this->redirect(BASE_URL . '/');
+            $this->redirect(BASE_URL . Auth::landingPath());
             return;
         }
 
