@@ -11,7 +11,7 @@
 
 Cubre el ciclo completo: punto de venta con comprobantes en PDF, compras a proveedores, control de inventario, reportes por período y acceso por roles y permisos.
 
-![Versión](https://img.shields.io/badge/Versión-1.23.0-blue)
+![Versión](https://img.shields.io/badge/Versión-1.23.1-blue)
 ![PHP](https://img.shields.io/badge/PHP-8.4.1%2B-777BB4?logo=php&logoColor=white)
 ![MariaDB](https://img.shields.io/badge/MariaDB-10.4%2B-003545?logo=mariadb&logoColor=white)
 ![AdminLTE](https://img.shields.io/badge/AdminLTE-3.2.0-3c8dbc)
@@ -244,6 +244,8 @@ Crea `demo.admin@demo.local` y `demo.vendedor@demo.local` (contraseña `demo1234
 
 Desde la 1.23.0 se necesita PHP 8.4.1 o superior con la extensión `curl`: actualiza PHP antes de desplegar y ejecuta
 `composer install`.
+
+De la 1.23.0 a la 1.23.1 no hay migraciones: ejecuta `composer install --no-dev` y sube `APP_VERSION` a `1.23.1` en `.env`.
 
 Si ya tienes una versión anterior del sistema instalada, aplica las migraciones
 pendientes sobre tu base de datos existente, en orden. Los archivos 003, 005,

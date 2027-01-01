@@ -88,7 +88,7 @@ Para nuevo módulo [nombre]:
 - **Totales:** Calcular siempre server-side desde la BD — nunca confiar en totales del POST
 - **Operaciones críticas:** Usar datos del snapshot de BD (no del POST) para revertir stock u otras operaciones irreversibles
 - **Guards en destroy:** `isReferenced()` y auto-eliminación del propio usuario siempre server-side — el check cliente (AJAX) es solo UX
-- **Stock:** Decrementos con `AND stock >= ?` + verificación de `rowCount()` para prevenir valores negativos. Solo `Sale`, `SaleReturn`, `Purchase`, `StockAdjustment` y `Product::createProduct` escriben `tb_almacen.stock`, siempre con cambios relativos (`stock = stock ± ?`)
+- **Stock:** Decrementos con `AND stock >= ?` + verificación de `rowCount()` para prevenir valores negativos. Solo `Sale`, `SaleReturn`, `Purchase` y `StockAdjustment` escriben `tb_almacen.stock`, siempre con cambios relativos (`stock = stock ± ?`); `Product::createProduct` inserta la fila con `stock = 0` y el stock inicial entra como ajuste
 - **Borrados y doble envío:** borrar algo que ya no existe es un no-op exitoso, no un error; en borrados AJAX captura `PDOException` entre `isReferenced()` y el `DELETE` (una FK creada en ese intervalo) y responde JSON, no un 500
 - **Salidas:** en JS escapa con `escapeHtml()` todo dato de usuario que vaya a `title`/`html` de SweetAlert2; las exportaciones CSV/Excel neutralizan las celdas que empiezan por `=`, `+`, `-`, `@`, tabulación o retorno de carro y no son numéricas
 - **Cálculos:** totales, subtotales y porcentajes se resuelven en el Controller o el Model y llegan ya calculados a la vista
@@ -287,5 +287,5 @@ Los colaboradores que mergeen features significativas serán agregados a `README
 
 ---
 
-_Última actualización: 2026-12-22 — 1.23.0_
+_Última actualización: 2027-01-01 — 1.23.1_
 _Sigue las prácticas de AGENTS.md y CLAUDE.md — son la fuente de verdad._

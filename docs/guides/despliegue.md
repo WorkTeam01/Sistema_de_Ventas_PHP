@@ -24,7 +24,7 @@ Solo el artefacto de producción, sin `docs/`, `specs/`, `tests/`, `.github/`, l
 (`.gitattributes` ya los marca con `export-ignore`):
 
 ```bash
-git archive --format=tar.gz -o sistema.tar.gz 1.23.0   # tag sin prefijo v
+git archive --format=tar.gz -o sistema.tar.gz 1.23.1   # tag sin prefijo v
 ```
 
 En el servidor: `composer install --no-dev --optimize-autoloader`. No subas `vendor/` de desarrollo ni `.env`.
@@ -113,7 +113,7 @@ APP_NAME=Operta                       # nombre en el menú, el título, los PDF 
 BUSINESS_ADDRESS="Av. Ejemplo 123"     # dirección, teléfonos y ciudad del encabezado del comprobante de venta y de compra (entre comillas si llevan espacios)
 BUSINESS_PHONES="3000000 - 70000000"
 BUSINESS_CITY="SANTA CRUZ - BOLIVIA"
-APP_VERSION=1.23.0                    # súbela en cada despliegue: invalida la caché de CSS/JS
+APP_VERSION=1.23.1                    # súbela en cada despliegue: invalida la caché de CSS/JS
 APP_DEBUG=false
 HSTS_MAX_AGE=86400                    # opcional; solo se envía si APP_URL es https://
 ```

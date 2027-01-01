@@ -316,7 +316,7 @@ Applies to every journey:
 
 Menú lateral (cada enlace aparece solo con su permiso): **Dashboard** (`/`); **Administración** → Usuarios, Roles, Permisos, Auditoría; **Inventario** → Categorías, Almacén, Inventario; **Reportes** → Ventas, Top Productos, Compras, Clientes; **Compras** → Proveedores, Compras; **Ventas** → Clientes, Ventas, Devoluciones, Métodos de pago. El menú del usuario (cabecera) lleva a **Perfil** (`/profile`).
 
-- Dashboard — KPIs y serie de 6 meses; es el inicio (`/`); reached from: menú lateral y migas de pan «Inicio».
+- Dashboard — KPIs y serie de 6 meses; es el inicio (`/`; un rol sin `view_dashboard` empieza en `/profile`); reached from: menú lateral y migas de pan «Inicio».
 - Listado de ventas — DataTables con exportación e indicador de devuelta; reached from: Ventas → Ventas; leads to: Nueva venta, detalle, factura PDF y confirmación de borrado.
 - Nueva venta (`/sales/create`) — wizard de 3 pasos; el paso 3 es **Cobro**: total, un monto por método activo, vuelto y confirmación; reached from: botón «Nueva venta» del listado de ventas; leads to: el listado de ventas al cobrar.
 - Detalle de la venta — muestra devoluciones asociadas, cantidad pendiente por ítem y desglose de pagos; reached from: fila del listado de ventas; leads to: factura PDF, formulario de devolución de esa venta, confirmación de borrado y el listado.

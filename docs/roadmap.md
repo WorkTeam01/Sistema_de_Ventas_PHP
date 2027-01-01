@@ -50,6 +50,7 @@ retroactivos. El detalle vive en [CHANGELOG.md](../CHANGELOG.md)._
 32. **Nuevo logotipo, CI y comunidad 1.22.0** — logotipo en `brand/` y en la app, CI en dos jobs con lint de JS, `master` protegida, `.editorconfig`, `SECURITY.md`, plantillas de issue y PR, y `tcpdf` 6.11.4 y `phpdotenv` 5.8.1. Sin spec. → CHANGELOG 1.22.0
 33. **Estilo PSR-12** — PHP-CS-Fixer como dependencia de desarrollo, 56 archivos corregidos y comprobación en CI. Sin spec. → CHANGELOG 1.23.0
 34. **Migración a PHP 8.4** — mínimo 8.4.1 (8.2 deja de recibir parches de seguridad el 31-12-2026), `ext-curl` declarada, escape del CSV y coste de bcrypt fijados. Sin spec. → CHANGELOG 1.23.0
+35. **Correcciones 1.23.1** — 403 real en la misma URL y perfil como entrada sin `view_dashboard`, `APP_NAME` en las exportaciones, accesibilidad del acceso y de las páginas 404 y 500, PHPMailer 7.5.3 y artefacto de despliegue sin configuración de desarrollo. Sin spec. → CHANGELOG 1.23.1
 
 ## Siguiente 🔜
 

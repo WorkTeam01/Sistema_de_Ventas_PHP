@@ -9,6 +9,33 @@ y este proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [1.23.1] - 2027-01-01
+
+Correcciones de acceso denegado, exportaciones y accesibilidad. Sin cambios de esquema ni migraciones.
+
+### Actualización desde 1.23.0
+
+1. Ejecuta `composer install --no-dev` (cambia PHPMailer).
+2. Sube `APP_VERSION` a `1.23.1` en `.env` para invalidar la caché de JavaScript.
+
+### Corregido
+
+- Acceso denegado: la respuesta es un 403 en la misma URL, con la página de error y el motivo; antes era una redirección (302) a `/errors/403`, que respondía 200.
+- Un usuario cuyo rol no tiene `view_dashboard` ya no cae en «Acceso denegado» al iniciar sesión: entra en su perfil, y «Volver al inicio», el «Inicio» de los breadcrumbs y el logo del menú lo llevan allí; el menú ya no le ofrece «Dashboard».
+- Los títulos y pies de las exportaciones (PDF, Excel e impresión) usan `APP_NAME` en vez de «Sistema de Ventas».
+- Accesibilidad de las páginas 404 y 500: contraste, región principal, encabezado y elementos decorativos ocultos a los lectores de pantalla.
+- Accesibilidad de las pantallas de acceso (login y recuperación de contraseña): región principal y encabezado de primer nivel.
+- Contraste del indicador de fortaleza de la contraseña y de los errores de validación en las pantallas de acceso.
+
+### Cambiado
+
+- El archivo de despliegue (`git archive`) ya no incluye la configuración de herramientas de desarrollo (`.claude/`, PHPUnit, PHPStan, `.editorconfig`, ejemplos de entorno de test, entre otros).
+- Corregidas en la documentación la descripción del enrutamiento, el árbol de archivos y los escritores de stock.
+
+### Seguridad
+
+- PHPMailer 7.5.0 → 7.5.3: corrige un bucle infinito al codificar cabeceras con juegos de caracteres ISO-2022 (GHSA-p23h-7qxh-jj2j). La aplicación envía en UTF-8.
+
 ## [1.23.0] - 2026-12-22
 
 El mínimo de PHP sube a 8.4.1. **Por qué:** PHP 8.2 deja de recibir parches de seguridad el 31-12-2026; 8.3 los recibe hasta el 31-12-2027 y 8.4 hasta el 31-12-2028, así que se salta a 8.4 para no repetir la migración en un año. Sin cambios de esquema ni migraciones.
@@ -1278,7 +1305,8 @@ Opcionales en `.env` (valores por defecto si faltan): `LOGIN_MAX_PER_EMAIL`,
 - XSS almacenado por falta de `htmlspecialchars()` en varias vistas.
 - Contraseñas mostradas en texto plano en formularios de usuarios.
 
-[Unreleased]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.23.0...HEAD
+[Unreleased]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.23.1...HEAD
+[1.23.1]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.23.0...1.23.1
 [1.23.0]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.22.0...1.23.0
 [1.22.0]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.21.1...1.22.0
 [1.21.1]: https://github.com/WorkTeam01/Sistema_de_Ventas_PHP/compare/1.21.0...1.21.1

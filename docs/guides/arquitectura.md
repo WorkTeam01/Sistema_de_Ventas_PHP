@@ -32,6 +32,7 @@ Sistema_de_Ventas_PHP/
 │   │   └── PermissionController.php ← index(), store(), show() (JSON), update(), checkClave() — catálogo de permisos
 │   ├── Helpers/              ← PSR-4, namespace App\Helpers
 │   │   ├── NumberToWords.php
+│   │   ├── BusinessInfo.php         ← datos del negocio (dirección, teléfonos, ciudad) del `.env` para comprobantes
 │   │   ├── ErrorPage.php            ← forbidden(): responde 403 con la página de error en la misma URL
 │   │   ├── InvoicePdf.php
 │   │   ├── PurchaseReportPdf.php
@@ -87,6 +88,7 @@ Sistema_de_Ventas_PHP/
 │   ├── purchases/
 │   ├── sales/
 │   ├── activity-log/         ← index.php, show.php; partial/_data-panel.php, _item-accordion.php
+│   ├── inventory/            ← index.php; partials/
 │   ├── returns/               ← select-sale.php, create.php, index.php (devoluciones)
 │   ├── payment-methods/       ← index.php; partial/_modals.php (catálogo modal+AJAX)
 │   └── reports/               ← index.php, sales.php, purchases.php, top-products.php, clients.php; partial/_date_filter.php
@@ -110,6 +112,8 @@ Sistema_de_Ventas_PHP/
 ├── brand/                    ← Logotipo de Operta: svg/, png/, web/ (iconos), guía de uso, tablero e imágenes para redes (no se despliega)
 └── database/
     ├── schema.sql
+    ├── migrations/           ← cambios de esquema numerados para instalaciones existentes
+    ├── preflight_004.sql     ← comprobación de solo lectura previa a las migraciones 011-014
     ├── seeder.sql            ← desarrollo: catálogo + datos demo + usuarios de prueba
     ├── seeder_produccion.sql ← solo catálogo (roles, permisos, métodos de pago); al cambiar el catálogo en seeder.sql, replicarlo aquí
     └── seed_demo.php         ← datos de demostración de un minimarket (solo local; se niega a correr en producción)
@@ -117,13 +121,9 @@ Sistema_de_Ventas_PHP/
 
 ## Enrutamiento
 
-El proyecto usa **dos sistemas de ruteo en paralelo**:
-
-| Tipo    | Cómo funciona                              | Módulos                                                                                                                             |
-| ------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
-| **MVC** | `public/index.php` → `Router` → Controller | auth, dashboard, users, roles, categories, suppliers, clients, products, purchases, sales, activity-log, inventory, reports (todos) |
-
-Todos los módulos están migrados. No quedan módulos legacy.
+Hay un único sistema de ruteo: `public/index.php` → `Router` → middleware → controlador, con las rutas declaradas en
+`routes/web.php`. Lo usan todos los módulos: auth, dashboard, users, roles, permissions, categories, suppliers, clients,
+products, purchases, sales, returns, payment-methods, activity-log, inventory y reports.
 
 El parámetro `{id}` de una ruta solo admite dígitos (`/products/abc` responde 404); `{token}` admite alfanuméricos, `-` y `_`.
 

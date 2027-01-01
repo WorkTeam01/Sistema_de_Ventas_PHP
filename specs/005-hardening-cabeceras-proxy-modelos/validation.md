@@ -51,7 +51,7 @@ Ninguno.
 
 ## Verdict
 
-Spec fulfilled. Los 25 requisitos vigentes (FR-9 y FR-10 retirados) tienen test o demo registrada y pasan. Los pasos del cierre están completos; falta solo crear el tag 1.20.0.
+Spec fulfilled. Los 25 requisitos vigentes (FR-9 y FR-10 retirados) tienen test o demo registrada y pasan. Los pasos del cierre están completos, con el tag 1.20.0 creado.
 
 ## Notes
 

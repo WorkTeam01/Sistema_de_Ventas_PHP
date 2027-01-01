@@ -1,6 +1,6 @@
 # Plan 005 — Hardening de cabeceras, caché y escritura de modelos
 
-**Spec:** [spec.md](spec.md) · **Status:** draft · **Fecha:** 2026-11-09
+**Spec:** [spec.md](./spec.md) · **Status:** approved · **Fecha:** 2026-11-09
 
 ## Cumplimiento de la constitución
 

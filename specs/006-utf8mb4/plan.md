@@ -1,6 +1,6 @@
 # Plan 006 — Juego de caracteres utf8mb4
 
-**Spec:** [spec.md](spec.md) · **Status:** approved · **Fecha:** 2026-12-09
+**Spec:** [spec.md](./spec.md) · **Status:** approved · **Fecha:** 2026-12-09
 
 ## Cumplimiento de la constitución
 

@@ -47,7 +47,7 @@ Ninguno sin verificación. Puntos a tener en cuenta:
 ## Completion criteria
 
 - [x] Todos los FR con test contra MariaDB (FR-14 a FR-18 y los abortos) o demo manual.
-- [ ] `composer test` verde en local (MariaDB 10.4) y en CI (MariaDB 10.11): local OK (1052 tests); CI sin ejecutar, pendiente de subir los cambios.
+- [x] `composer test` verde en local (MariaDB 10.4) y en CI (MariaDB 10.11): local OK (1052 tests); CI verde en `master` sobre el commit `dcb20c0` (tag 1.22.0).
 - [x] MySQL 8.4: constancia en `evidence/paso4-mysql-8.4.txt` (no se probó).
 - [x] Demo manual con emoji en base nueva y migrada: detalle, edición y comprobante PDF (HTTP 200, `%PDF`) sin error (`evidence/paso1` y `paso2`).
 - [x] Demo manual del aborto: una tabla `COMPACT` detiene la migración sin tocar ninguna otra (`evidence/paso3`, con el aviso anterior a CHG-4; el aviso actual lo cubre `test_abort_notices_fit_in_an_identifier`).
