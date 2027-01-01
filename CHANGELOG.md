@@ -9,6 +9,10 @@ y este proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+### Cambiado
+
+- PHPUnit 11 → 13 (solo desarrollo; no se despliega).
+
 ## [1.23.1] - 2027-01-01
 
 Correcciones de acceso denegado, exportaciones y accesibilidad. Sin cambios de esquema ni migraciones.

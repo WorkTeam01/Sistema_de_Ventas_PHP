@@ -333,16 +333,16 @@ Devuelve en este orden:
 ## Plantilla 5 — Escribir tests para un modelo existente
 
 Usar cuando: se quiere agregar cobertura de tests a un modelo que ya existe,
-siguiendo el patrón PHPUnit 11 del proyecto.
+siguiendo el patrón PHPUnit 13 del proyecto.
 
 ```
 [Rol]
-Actúa como desarrollador PHP Senior especializado en testing con PHPUnit 11
+Actúa como desarrollador PHP Senior especializado en testing con PHPUnit 13
 y SQLite in-memory para proyectos MVC custom.
 
 [Contexto]
 Proyecto: Sistema de Ventas — PHP MVC custom, PHP 8.4+, Composer/PSR-4.
-Testing: PHPUnit 11.x con dos suites: Unit (lógica pura) e Integration (SQLite in-memory;
+Testing: PHPUnit 13.x con dos suites: Unit (lógica pura) e Integration (SQLite in-memory;
 tests `*MariaDbTest` corren contra MariaDB real para funciones de fecha del motor).
 Singleton PDO resuelto con Database::set(PDO) en tests/bootstrap.php y trait RefreshDatabase.
 Trait aliasing para setUp: `use RefreshDatabase { setUp as setUpDatabase; }`.
@@ -365,7 +365,7 @@ Casos edge a incluir:
 - [ej: nextCode cuando la tabla está vacía vs con registros]
 
 [Restricciones]
-- PHPUnit 11: #[\PHPUnit\Framework\Attributes\DataProvider(...)] para DataProviders
+- PHPUnit 13: #[\PHPUnit\Framework\Attributes\DataProvider(...)] para DataProviders
 - Integration tests: usar trait RefreshDatabase con aliasing de setUp
 - Seeders mínimos — solo los registros necesarios por test
 - No testear SQL exacto — probar comportamiento observable (valores retornados, tipos, nulls)

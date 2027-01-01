@@ -52,7 +52,7 @@ final class AuthSettingsTest extends TestCase
     }
 
     #[DataProvider('settings')]
-    public function test_default_when_not_defined(string $var, string $getter, int $default): void
+    public function test_default_when_not_defined(string $var, string $getter, int $default, int $min, int $max): void
     {
         $this->assertSame($default, AuthSettings::$getter());
     }

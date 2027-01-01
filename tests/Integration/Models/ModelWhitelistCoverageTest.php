@@ -57,7 +57,7 @@ final class ModelWhitelistCoverageTest extends TestCase
         );
         $concrete = array_filter($declared, static fn (string $class): bool => is_subclass_of($class, Model::class));
 
-        $this->assertEqualsCanonicalizing($concrete, array_column(self::models(), 0));
+        $this->assertEqualsCanonicalizing(array_values($concrete), array_column(self::models(), 0));
     }
 
     #[DataProvider('models')]

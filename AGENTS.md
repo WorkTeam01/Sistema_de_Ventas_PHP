@@ -198,7 +198,7 @@ composer format           # corrige el estilo
 - PHPStan 2.x (nivel 1, `phpstan.neon`): `phpstan-baseline.neon` solo recoge lo que es deliberado (hoy el `new static()` de `ActivityLog::record()`, que un test subclasea); un error nuevo se corrige, no se añade al baseline. Las constantes de `public/index.php` se declaran en `phpstan-bootstrap.php`: si añades una, replícala allí. Los archivos nuevos llevan `declare(strict_types=1)`; no se aplica en bloque a los existentes.
 - Obsolescencias: el `php.ini` de XAMPP excluye `E_DEPRECATED`, así que un recorrido sin avisos no prueba nada. Antes de subir de versión de PHP, corre con `php -d error_reporting=E_ALL vendor/bin/phpunit --display-deprecations --fail-on-deprecation` y recorre la app también con `E_ALL`.
 - El coste de bcrypt (`User::PASSWORD_COST`) debe ser el mismo que el del hash ficticio del login: si el predeterminado de PHP cambia, la diferencia de tiempo delata qué correos existen.
-- PHPUnit 11 con atributos (`#[DataProvider(...)]`). No se testean Controllers, Middleware, Vistas ni Router.
+- PHPUnit 13 con atributos (`#[DataProvider(...)]`). No se testean Controllers, Middleware, Vistas ni Router.
 - Al cambiar `database/schema.sql`, actualiza `tests/fixtures/schema.sqlite.sql` (tabla de equivalencias en [docs/guides/testing.md](docs/guides/testing.md)).
 - Todo test que resetee el singleton debe dejar SQLite inyectado (`Database::set(...)`), nunca solo `Database::reset()`.
 - Los tests `*MariaDbTest` usan MariaDB real solo para funciones de fecha del motor; no se ejecutan en paralelo (BD de test fija). Nunca calcules fechas límite con `date()` de PHP contra `NOW()` de la BD.

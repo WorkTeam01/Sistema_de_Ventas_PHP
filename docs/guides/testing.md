@@ -21,7 +21,7 @@ composer format           # corrige el estilo
 
 ## Convenciones de testing
 
-- PHPUnit 11: usar `#[\PHPUnit\Framework\Attributes\DataProvider('method')]` — `@dataProvider` en docblock está deprecado
+- PHPUnit 13: usar `#[\PHPUnit\Framework\Attributes\DataProvider('method')]` — `@dataProvider` en docblock ya no se lee
 - Trait `RefreshDatabase`: BD limpia por test via `setUp as setUpDatabase` (trait aliasing — ver `UserRepositoryTest` como referencia)
 - Seeders mínimos por test — solo los registros que el test necesita
 - No testear Controllers, Middleware, Vistas ni Router

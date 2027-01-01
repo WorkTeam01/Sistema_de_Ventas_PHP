@@ -110,7 +110,7 @@ Historial de compras a proveedores, con actualización automática de stock al r
 | **Frontend**      | AdminLTE 3.2.0, Bootstrap 4, jQuery, DataTables, SweetAlert2                   |
 | **PDF**           | TCPDF (`tecnickcom/tcpdf`) — comprobantes y reportes                           |
 | **Email**         | PHPMailer (`phpmailer/phpmailer`) — SMTP Gmail con App Password                |
-| **Testing**       | PHPUnit 11.x — suites Unit e Integration (SQLite in-memory); CI GitHub Actions |
+| **Testing**       | PHPUnit 13.x — suites Unit e Integration (SQLite in-memory); CI GitHub Actions |
 
 ---
 
