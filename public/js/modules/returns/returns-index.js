@@ -18,7 +18,7 @@ $(document).ready(function () {
                 exportOptions: {columns: [0, 1, 2, 3, 4, 5, 6]}
             }, {
                 extend: 'pdf',
-                title: 'Devoluciones - Sistema de Ventas',
+                title: 'Devoluciones - ' + APP_NAME,
                 filename: 'devoluciones_' + new Date().toISOString().slice(0, 10),
                 pageSize: 'LETTER',
                 exportOptions: {columns: [0, 1, 2, 3, 4, 5, 6]},
@@ -29,7 +29,7 @@ $(document).ready(function () {
                     doc.styles.tableHeader.color = '#ffffff';
 
                     doc.content.splice(0, 1, {
-                        text: 'DEVOLUCIONES - SISTEMA DE VENTAS',
+                        text: 'DEVOLUCIONES - ' + APP_NAME.toUpperCase(),
                         style: {
                             fontSize: 16,
                             alignment: 'center',
@@ -60,7 +60,7 @@ $(document).ready(function () {
                     doc.footer = function (currentPage, pageCount) {
                         return {
                             columns: [
-                                {text: 'Sistema de Ventas', alignment: 'left', fontSize: 8},
+                                {text: APP_NAME, alignment: 'left', fontSize: 8},
                                 {text: 'Página ' + currentPage + ' de ' + pageCount, alignment: 'center', fontSize: 8},
                                 {text: 'Confidencial', alignment: 'right', fontSize: 8}
                             ],
@@ -70,7 +70,7 @@ $(document).ready(function () {
                 }
             }, {
                 extend: 'excel',
-                title: 'Devoluciones - Sistema de Ventas',
+                title: 'Devoluciones - ' + APP_NAME,
                 messageTop: 'Registro de devoluciones del sistema',
                 messageBottom: 'Documento generado el ' + new Date().toLocaleDateString('es-BO'),
                 exportOptions: {columns: [0, 1, 2, 3, 4, 5, 6]}
@@ -80,7 +80,7 @@ $(document).ready(function () {
             }, {
                 extend: 'print',
                 text: 'Imprimir',
-                title: 'Devoluciones - Sistema de Ventas',
+                title: 'Devoluciones - ' + APP_NAME,
                 messageTop: 'Reporte generado el ' + new Date().toLocaleDateString('es-BO'),
                 exportOptions: {columns: [0, 1, 2, 3, 4, 5, 6]},
                 customize: function (win) {

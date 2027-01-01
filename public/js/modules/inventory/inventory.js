@@ -21,7 +21,7 @@ $(document).ready(function () {
                     exportOptions: { columns: [0, 1, 2, 3, 4, 5] }
                 }, {
                     extend: 'pdf',
-                    title: 'Ajustes de Stock - Sistema de Ventas',
+                    title: 'Ajustes de Stock - ' + APP_NAME,
                     filename: 'ajustes_stock_' + new Date().toISOString().slice(0, 10),
                     pageSize: 'LETTER',
                     exportOptions: { columns: [0, 1, 2, 3, 4, 5] },
@@ -32,7 +32,7 @@ $(document).ready(function () {
                         doc.styles.tableHeader.color = '#ffffff';
 
                         doc.content.splice(0, 1, {
-                            text: 'AJUSTES DE STOCK - SISTEMA DE VENTAS',
+                            text: 'AJUSTES DE STOCK - ' + APP_NAME.toUpperCase(),
                             style: { fontSize: 16, alignment: 'center', bold: true, margin: [0, 10, 0, 10] }
                         });
 
@@ -49,7 +49,7 @@ $(document).ready(function () {
                         doc.footer = function (currentPage, pageCount) {
                             return {
                                 columns: [
-                                    { text: 'Sistema de Ventas', alignment: 'left', fontSize: 8 },
+                                    { text: APP_NAME, alignment: 'left', fontSize: 8 },
                                     { text: 'Página ' + currentPage + ' de ' + pageCount, alignment: 'center', fontSize: 8 },
                                     { text: 'Confidencial', alignment: 'right', fontSize: 8 }
                                 ],
@@ -59,7 +59,7 @@ $(document).ready(function () {
                     }
                 }, {
                     extend: 'excel',
-                    title: 'Ajustes de Stock - Sistema de Ventas',
+                    title: 'Ajustes de Stock - ' + APP_NAME,
                     messageTop: 'Historial de ajustes manuales de inventario',
                     messageBottom: 'Documento generado el ' + new Date().toLocaleDateString('es-BO'),
                     exportOptions: { columns: [0, 1, 2, 3, 4, 5] }
@@ -69,7 +69,7 @@ $(document).ready(function () {
                 }, {
                     extend: 'print',
                     text: 'Imprimir',
-                    title: 'Ajustes de Stock - Sistema de Ventas',
+                    title: 'Ajustes de Stock - ' + APP_NAME,
                     messageTop: 'Reporte generado el ' + new Date().toLocaleDateString('es-BO'),
                     exportOptions: { columns: [0, 1, 2, 3, 4, 5] },
                     customize: function (win) {

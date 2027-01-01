@@ -49,6 +49,7 @@ composer format           # corrige el estilo
   `StockAdjustment` contiene SQL que escribe `tb_almacen.stock` (`UPDATE … SET stock`, `INSERT … (stock)`, `REPLACE INTO`),
   o si otra clase además de `Product` declara `tb_almacen` como tabla.
 - `PostRoutesCsrfAuditTest`: lee `routes/web.php` y los controladores y falla si una ruta POST no llama a `validateCsrfOrFail()`/`validateCsrfOrFailJson()` (exentos: los `check*` de solo lectura, listados en el test).
+- `ExportBrandNameAuditTest`: falla si el JavaScript propio (`public/js/core` y `modules`) escribe a mano el nombre del producto en vez de usar `APP_NAME`.
 - `ControllerInputAuditTest`: falla si un controlador pasa `input()` directo a `trim()` (usar `postString()`/`getString()`).
 - `RoutesAuthOrderTest`: lee `routes/web.php` y falla si algún arreglo de middleware con `can:` no lleva `auth` antes.
 - `PdfResponseTest` y `SecurityHeadersTest`: cabeceras del PDF y decisión de `Secure`/HSTS (funciones puras; `X-Forwarded-*` no cuenta).
